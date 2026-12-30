@@ -1,0 +1,52 @@
+name: nightly fuzzing
+
+on:
+  schedule:
+    - cron: '35 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parse-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: rustup toolchain install nightly --profile minimal --component rust-src --component llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            fuzz -> target
+      - run: cargo install --locked cargo-fuzz
+      - uses: actions/cache/restore@v6
+        with:
+          path: target/fuzz/corpus
+          key: fuzz-parse-update-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}
+          restore-keys: fuzz-parse-update-v1-${{ runner.os }}-${{ runner.arch }}-
+      - run: mkdir -p target/fuzz
+      - run: cargo xtask fuzz --seconds 600 2>&1 | tee target/fuzz/nightly.log
+      - if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: target/fuzz/corpus
+          key: fuzz-parse-update-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: parse-update-fuzz-${{ github.run_id }}
+          path: |
+            target/fuzz/corpus
+            target/fuzz/artifacts
+            target/fuzz/nightly.log
+          if-no-files-found: warn

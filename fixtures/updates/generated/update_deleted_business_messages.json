@@ -1,0 +1,13 @@
+{
+  "deleted_business_messages": {
+    "business_connection_id": "sample",
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "message_ids": [
+      1
+    ]
+  },
+  "update_id": 1
+}

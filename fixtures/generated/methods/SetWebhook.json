@@ -1,0 +1,11 @@
+{
+  "allowed_updates": [
+    "sample"
+  ],
+  "certificate": "file-id",
+  "drop_pending_updates": false,
+  "ip_address": "sample",
+  "max_connections": 1,
+  "secret_token": "sample",
+  "url": "https://example.org/sample"
+}

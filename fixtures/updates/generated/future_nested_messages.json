@@ -1,0 +1,301 @@
+{
+  "future": true,
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "pinned_message": {
+      "chat": {
+        "id": 1,
+        "type": "private"
+      },
+      "date": 1,
+      "message_id": 1,
+      "pinned_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1,
+        "pinned_message": {
+          "chat": {
+            "id": 1,
+            "type": "private"
+          },
+          "date": 1,
+          "message_id": 1,
+          "pinned_message": {
+            "chat": {
+              "id": 1,
+              "type": "private"
+            },
+            "date": 1,
+            "message_id": 1,
+            "pinned_message": {
+              "chat": {
+                "id": 1,
+                "type": "private"
+              },
+              "date": 1,
+              "message_id": 1,
+              "pinned_message": {
+                "chat": {
+                  "id": 1,
+                  "type": "private"
+                },
+                "date": 1,
+                "message_id": 1,
+                "pinned_message": {
+                  "chat": {
+                    "id": 1,
+                    "type": "private"
+                  },
+                  "date": 1,
+                  "message_id": 1,
+                  "pinned_message": {
+                    "chat": {
+                      "id": 1,
+                      "type": "private"
+                    },
+                    "date": 1,
+                    "message_id": 1,
+                    "pinned_message": {
+                      "chat": {
+                        "id": 1,
+                        "type": "private"
+                      },
+                      "date": 1,
+                      "message_id": 1,
+                      "pinned_message": {
+                        "chat": {
+                          "id": 1,
+                          "type": "private"
+                        },
+                        "date": 1,
+                        "message_id": 1,
+                        "pinned_message": {
+                          "chat": {
+                            "id": 1,
+                            "type": "private"
+                          },
+                          "date": 1,
+                          "message_id": 1,
+                          "pinned_message": {
+                            "chat": {
+                              "id": 1,
+                              "type": "private"
+                            },
+                            "date": 1,
+                            "message_id": 1,
+                            "pinned_message": {
+                              "chat": {
+                                "id": 1,
+                                "type": "private"
+                              },
+                              "date": 1,
+                              "message_id": 1,
+                              "pinned_message": {
+                                "chat": {
+                                  "id": 1,
+                                  "type": "private"
+                                },
+                                "date": 1,
+                                "message_id": 1,
+                                "pinned_message": {
+                                  "chat": {
+                                    "id": 1,
+                                    "type": "private"
+                                  },
+                                  "date": 1,
+                                  "message_id": 1,
+                                  "pinned_message": {
+                                    "chat": {
+                                      "id": 1,
+                                      "type": "private"
+                                    },
+                                    "date": 1,
+                                    "message_id": 1,
+                                    "pinned_message": {
+                                      "chat": {
+                                        "id": 1,
+                                        "type": "private"
+                                      },
+                                      "date": 1,
+                                      "message_id": 1,
+                                      "pinned_message": {
+                                        "chat": {
+                                          "id": 1,
+                                          "type": "private"
+                                        },
+                                        "date": 1,
+                                        "message_id": 1,
+                                        "pinned_message": {
+                                          "chat": {
+                                            "id": 1,
+                                            "type": "private"
+                                          },
+                                          "date": 1,
+                                          "message_id": 1,
+                                          "pinned_message": {
+                                            "chat": {
+                                              "id": 1,
+                                              "type": "private"
+                                            },
+                                            "date": 1,
+                                            "message_id": 1,
+                                            "pinned_message": {
+                                              "chat": {
+                                                "id": 1,
+                                                "type": "private"
+                                              },
+                                              "date": 1,
+                                              "message_id": 1,
+                                              "pinned_message": {
+                                                "chat": {
+                                                  "id": 1,
+                                                  "type": "private"
+                                                },
+                                                "date": 1,
+                                                "message_id": 1,
+                                                "pinned_message": {
+                                                  "chat": {
+                                                    "id": 1,
+                                                    "type": "private"
+                                                  },
+                                                  "date": 1,
+                                                  "message_id": 1,
+                                                  "pinned_message": {
+                                                    "chat": {
+                                                      "id": 1,
+                                                      "type": "private"
+                                                    },
+                                                    "date": 1,
+                                                    "message_id": 1,
+                                                    "pinned_message": {
+                                                      "chat": {
+                                                        "id": 1,
+                                                        "type": "private"
+                                                      },
+                                                      "date": 1,
+                                                      "message_id": 1,
+                                                      "pinned_message": {
+                                                        "chat": {
+                                                          "id": 1,
+                                                          "type": "private"
+                                                        },
+                                                        "date": 1,
+                                                        "message_id": 1,
+                                                        "pinned_message": {
+                                                          "chat": {
+                                                            "id": 1,
+                                                            "type": "private"
+                                                          },
+                                                          "date": 1,
+                                                          "message_id": 1,
+                                                          "pinned_message": {
+                                                            "chat": {
+                                                              "id": 1,
+                                                              "type": "private"
+                                                            },
+                                                            "date": 1,
+                                                            "message_id": 1,
+                                                            "pinned_message": {
+                                                              "chat": {
+                                                                "id": 1,
+                                                                "type": "private"
+                                                              },
+                                                              "date": 1,
+                                                              "message_id": 1,
+                                                              "pinned_message": {
+                                                                "chat": {
+                                                                  "id": 1,
+                                                                  "type": "private"
+                                                                },
+                                                                "date": 1,
+                                                                "message_id": 1,
+                                                                "pinned_message": {
+                                                                  "chat": {
+                                                                    "id": 1,
+                                                                    "type": "private"
+                                                                  },
+                                                                  "date": 1,
+                                                                  "message_id": 1,
+                                                                  "pinned_message": {
+                                                                    "chat": {
+                                                                      "id": 1,
+                                                                      "type": "private"
+                                                                    },
+                                                                    "date": 1,
+                                                                    "message_id": 1,
+                                                                    "text": "sample"
+                                                                  },
+                                                                  "text": "sample"
+                                                                },
+                                                                "text": "sample"
+                                                              },
+                                                              "text": "sample"
+                                                            },
+                                                            "text": "sample"
+                                                          },
+                                                          "text": "sample"
+                                                        },
+                                                        "text": "sample"
+                                                      },
+                                                      "text": "sample"
+                                                    },
+                                                    "text": "sample"
+                                                  },
+                                                  "text": "sample"
+                                                },
+                                                "text": "sample"
+                                              },
+                                              "text": "sample"
+                                            },
+                                            "text": "sample"
+                                          },
+                                          "text": "sample"
+                                        },
+                                        "text": "sample"
+                                      },
+                                      "text": "sample"
+                                    },
+                                    "text": "sample"
+                                  },
+                                  "text": "sample"
+                                },
+                                "text": "sample"
+                              },
+                              "text": "sample"
+                            },
+                            "text": "sample"
+                          },
+                          "text": "sample"
+                        },
+                        "text": "sample"
+                      },
+                      "text": "sample"
+                    },
+                    "text": "sample"
+                  },
+                  "text": "sample"
+                },
+                "text": "sample"
+              },
+              "text": "sample"
+            },
+            "text": "sample"
+          },
+          "text": "sample"
+        },
+        "text": "sample"
+      },
+      "text": "sample"
+    },
+    "text": "sample"
+  },
+  "update_id": 1
+}

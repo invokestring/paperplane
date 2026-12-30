@@ -1,0 +1,24 @@
+error[E0277]: `fn(Database) -> impl Future<Output = Result<(), Box<(dyn std::error::Error + Send + Sync + 'static)>>> {handle}` is not a paperplane handler
+  --> tests/ui/wrong_extractor.rs:11:48
+   |
+11 |     let _router = Router::new().message(any(), handle);
+   |                                 -------        ^^^^^^ unsatisfied trait bound
+   |                                 |
+   |                                 required by a bound introduced by this call
+   |
+   = help: the trait `paperplane_dispatch::Handler<_>` is not implemented for fn item `fn(Database) -> impl Future<Output = Result<(), Box<(dyn std::error::Error + Send + Sync + 'static)>>> {handle}`
+   = note: use an async function or closure returning HandlerResult with up to 16 arguments implementing FromContext; wrap shared dependencies in Data<T> and register them with Dispatcher::data
+help: the trait `paperplane_dispatch::Handler<()>` is implemented for `WithChatAction`
+  --> src/handler.rs
+   |
+   | impl Handler<()> for WithChatAction {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `paperplane_dispatch::generated::observers::<impl Router>::message`
+  --> src/generated/observers.rs
+   |
+   | impl crate::Router {
+...
+   |     pub fn message<F, H, Args>(self, filter: F, handler: H) -> Self
+...
+   |         H: crate::Handler<Args>,
+   |            ^^^^^^^^^^^^^^^^^^^^ required by this bound in `paperplane_dispatch::generated::observers::<impl Router>::message`

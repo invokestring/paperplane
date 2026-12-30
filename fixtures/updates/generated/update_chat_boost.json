@@ -1,0 +1,22 @@
+{
+  "chat_boost": {
+    "boost": {
+      "add_date": 1,
+      "boost_id": "sample",
+      "expiration_date": 1,
+      "source": {
+        "source": "premium",
+        "user": {
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false
+        }
+      }
+    },
+    "chat": {
+      "id": 1,
+      "type": "private"
+    }
+  },
+  "update_id": 1
+}

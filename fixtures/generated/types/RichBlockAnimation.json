@@ -1,0 +1,25 @@
+{
+  "animation": {
+    "duration": 1,
+    "file_id": "sample",
+    "file_name": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample",
+    "height": 1,
+    "mime_type": "sample",
+    "thumbnail": {
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "width": 1
+    },
+    "width": 1
+  },
+  "caption": {
+    "credit": "sample",
+    "text": "sample"
+  },
+  "has_spoiler": true,
+  "type": "animation"
+}

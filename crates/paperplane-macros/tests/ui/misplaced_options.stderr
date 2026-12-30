@@ -1,0 +1,5 @@
+error: attribute is not supported at this location
+ --> tests/ui/misplaced_options.rs:3:5
+  |
+3 |     #[commands(rename_all = "lowercase")]
+  |     ^

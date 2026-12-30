@@ -1,0 +1,8 @@
+{
+  "id": "sample",
+  "mime_type": "sample",
+  "thumbnail_url": "https://example.org/sample",
+  "title": "sample",
+  "type": "video",
+  "video_url": "https://example.org/sample"
+}

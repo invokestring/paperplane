@@ -1,0 +1,10 @@
+{
+  "paperplane_future_payload": [
+    1,
+    true,
+    {
+      "new": "value"
+    }
+  ],
+  "type": "paperplane_future_variant"
+}

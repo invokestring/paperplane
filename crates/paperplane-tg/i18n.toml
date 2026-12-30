@@ -1,0 +1,2 @@
+dir = "../../examples/locales"
+default_locale = "ru"

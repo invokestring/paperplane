@@ -1,0 +1,9 @@
+{
+  "max_quantity": 1,
+  "request_id": 1,
+  "request_name": false,
+  "request_photo": false,
+  "request_username": false,
+  "user_is_bot": false,
+  "user_is_premium": false
+}

@@ -1,0 +1,5 @@
+error: Unknown value: `kebab-case`. Available values: `lowercase`, `snake_case`
+ --> tests/ui/invalid_rename_rule.rs:2:25
+  |
+2 | #[commands(rename_all = "kebab-case")]
+  |                         ^^^^^^^^^^^^

@@ -1,0 +1,21 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "giveaway": {
+      "chats": [
+        {
+          "id": 1,
+          "type": "private"
+        }
+      ],
+      "winner_count": 1,
+      "winners_selection_date": 1
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

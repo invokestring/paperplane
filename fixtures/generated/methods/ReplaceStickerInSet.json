@@ -1,0 +1,21 @@
+{
+  "name": "sample",
+  "old_sticker": "sample",
+  "sticker": {
+    "emoji_list": [
+      "sample"
+    ],
+    "format": "static",
+    "keywords": [
+      "sample"
+    ],
+    "mask_position": {
+      "point": "sample",
+      "scale": 1.25,
+      "x_shift": 1.25,
+      "y_shift": 1.25
+    },
+    "sticker": "sample"
+  },
+  "user_id": 1
+}

@@ -1,0 +1,5 @@
+error: Unexpected type `bool`
+ --> tests/ui/invalid_crate_literal.rs:2:22
+  |
+2 | #[paperplane(crate = true)]
+  |                      ^^^^

@@ -1,0 +1,34 @@
+{
+  "align": "left",
+  "buttons": [
+    {
+      "callback_data": "sample",
+      "copy_text": {
+        "text": "sample"
+      },
+      "disabled": {},
+      "login_url": {
+        "bot_username": "sample",
+        "forward_text": "sample",
+        "request_write_access": false,
+        "url": "https://example.org/sample"
+      },
+      "style": "danger",
+      "switch_inline_query": "sample",
+      "switch_inline_query_chosen_chat": {
+        "allow_bot_chats": false,
+        "allow_channel_chats": false,
+        "allow_group_chats": false,
+        "allow_user_chats": false,
+        "query": "sample"
+      },
+      "switch_inline_query_current_chat": "sample",
+      "text": "sample",
+      "url": "https://example.org/sample",
+      "web_app": {
+        "url": "https://example.org/sample"
+      }
+    }
+  ],
+  "type": "buttons"
+}

@@ -1,0 +1,10 @@
+{
+  "date": "paperplane_future_variant",
+  "paperplane_future_payload": [
+    1,
+    true,
+    {
+      "new": "value"
+    }
+  ]
+}

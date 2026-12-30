@@ -1,0 +1,12 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "forum_topic_edited": {},
+    "message_id": 1
+  },
+  "update_id": 1
+}

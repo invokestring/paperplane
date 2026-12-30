@@ -1,0 +1,19 @@
+{
+  "release": "1.0.0",
+  "tolerance_percent": {
+    "callback_query": 10,
+    "photo": 10,
+    "text": 10,
+    "unknown": 20
+  },
+  "host": "x86_64-unknown-linux-gnu",
+  "compiler": "rustc 1.94.1 (e408947bf 2026-03-25)",
+  "sample_count": 1000,
+  "sample_size": 100,
+  "medians_ns": {
+    "callback_query": 1113,
+    "photo": 11330,
+    "text": 10610,
+    "unknown": 459
+  }
+}

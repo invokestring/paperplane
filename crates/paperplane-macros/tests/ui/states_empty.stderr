@@ -1,0 +1,5 @@
+error: States requires at least one variant
+ --> tests/ui/states_empty.rs:2:6
+  |
+2 | enum Signup {}
+  |      ^^^^^^

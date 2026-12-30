@@ -1,0 +1,8 @@
+{
+  "sign_data": "sample",
+  "type": "sign_data",
+  "wallet": {
+    "address": "sample",
+    "amount": "sample"
+  }
+}

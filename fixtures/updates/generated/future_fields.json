@@ -1,0 +1,20 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "paperplane_future_nested": {
+      "unknown": true
+    },
+    "text": "sample"
+  },
+  "paperplane_future_top_level": [
+    1,
+    2,
+    3
+  ],
+  "update_id": 1
+}

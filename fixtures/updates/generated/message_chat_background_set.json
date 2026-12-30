@@ -1,0 +1,21 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "chat_background_set": {
+      "type": {
+        "dark_theme_dimming": 1,
+        "fill": {
+          "color": 1,
+          "type": "solid"
+        },
+        "type": "fill"
+      }
+    },
+    "date": 1,
+    "message_id": 1
+  },
+  "update_id": 1
+}

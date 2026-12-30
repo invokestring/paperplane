@@ -1,0 +1,8 @@
+{
+  "id": "sample",
+  "input_message_content": {
+    "message_text": "sample"
+  },
+  "title": "sample",
+  "type": "article"
+}

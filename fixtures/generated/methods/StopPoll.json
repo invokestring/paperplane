@@ -1,0 +1,43 @@
+{
+  "business_connection_id": "sample",
+  "chat_id": 1,
+  "message_id": 1,
+  "reply_markup": {
+    "force_reply": false,
+    "inline_keyboard": [
+      [
+        {
+          "callback_data": "sample",
+          "callback_game": {},
+          "copy_text": {
+            "text": "sample"
+          },
+          "disabled": {},
+          "icon_custom_emoji_id": "sample",
+          "login_url": {
+            "bot_username": "sample",
+            "forward_text": "sample",
+            "request_write_access": false,
+            "url": "https://example.org/sample"
+          },
+          "pay": false,
+          "style": "danger",
+          "switch_inline_query": "sample",
+          "switch_inline_query_chosen_chat": {
+            "allow_bot_chats": false,
+            "allow_channel_chats": false,
+            "allow_group_chats": false,
+            "allow_user_chats": false,
+            "query": "sample"
+          },
+          "switch_inline_query_current_chat": "sample",
+          "text": "sample",
+          "url": "https://example.org/sample",
+          "web_app": {
+            "url": "https://example.org/sample"
+          }
+        }
+      ]
+    ]
+  }
+}

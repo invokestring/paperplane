@@ -1,0 +1,148 @@
+{
+  "entities": [
+    {
+      "custom_emoji_id": "sample",
+      "date_time_format": "sample",
+      "language": "sample",
+      "length": 1,
+      "offset": 1,
+      "type": "mention",
+      "unix_time": 1,
+      "url": "https://example.org/sample",
+      "user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    }
+  ],
+  "gift": {
+    "backdrop": {
+      "colors": {
+        "center_color": 1,
+        "edge_color": 1,
+        "symbol_color": 1,
+        "text_color": 1
+      },
+      "name": "sample",
+      "rarity_per_mille": 1
+    },
+    "base_name": "sample",
+    "colors": {
+      "dark_theme_main_color": 1,
+      "dark_theme_other_colors": [
+        1
+      ],
+      "light_theme_main_color": 1,
+      "light_theme_other_colors": [
+        1
+      ],
+      "model_custom_emoji_id": "sample",
+      "symbol_custom_emoji_id": "sample"
+    },
+    "gift_id": "sample",
+    "is_burned": true,
+    "is_from_blockchain": true,
+    "is_premium": true,
+    "model": {
+      "name": "sample",
+      "rarity": "uncommon",
+      "rarity_per_mille": 1,
+      "sticker": {
+        "custom_emoji_id": "sample",
+        "emoji": "sample",
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "is_animated": false,
+        "is_video": false,
+        "mask_position": {
+          "point": "sample",
+          "scale": 1.25,
+          "x_shift": 1.25,
+          "y_shift": 1.25
+        },
+        "needs_repainting": true,
+        "premium_animation": {
+          "file_id": "sample",
+          "file_path": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample"
+        },
+        "set_name": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "type": "regular",
+        "width": 1
+      }
+    },
+    "name": "sample",
+    "number": 1,
+    "publisher_chat": {
+      "first_name": "sample",
+      "id": 1,
+      "is_direct_messages": true,
+      "is_forum": true,
+      "last_name": "sample",
+      "title": "sample",
+      "type": "private",
+      "username": "sample"
+    },
+    "symbol": {
+      "name": "sample",
+      "rarity_per_mille": 1,
+      "sticker": {
+        "custom_emoji_id": "sample",
+        "emoji": "sample",
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "is_animated": false,
+        "is_video": false,
+        "mask_position": {
+          "point": "sample",
+          "scale": 1.25,
+          "x_shift": 1.25,
+          "y_shift": 1.25
+        },
+        "needs_repainting": true,
+        "premium_animation": {
+          "file_id": "sample",
+          "file_path": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample"
+        },
+        "set_name": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "type": "regular",
+        "width": 1
+      }
+    }
+  },
+  "is_private": true,
+  "last_resale_amount": 1,
+  "last_resale_currency": "XTR",
+  "next_transfer_date": 1,
+  "origin": "upgrade",
+  "owned_gift_id": "sample",
+  "text": "sample",
+  "transfer_star_count": 1
+}

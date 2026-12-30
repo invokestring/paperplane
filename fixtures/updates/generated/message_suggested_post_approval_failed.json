@@ -1,0 +1,17 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "suggested_post_approval_failed": {
+      "price": {
+        "amount": 1,
+        "currency": "XTR"
+      }
+    }
+  },
+  "update_id": 1
+}

@@ -1,0 +1,20 @@
+{
+  "request_id": 1,
+  "users": [
+    {
+      "first_name": "sample",
+      "last_name": "sample",
+      "photo": [
+        {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "user_id": 1,
+      "username": "sample"
+    }
+  ]
+}

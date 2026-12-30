@@ -1,0 +1,12 @@
+{
+  "poll_answer": {
+    "option_ids": [
+      1
+    ],
+    "option_persistent_ids": [
+      "sample"
+    ],
+    "poll_id": "sample"
+  },
+  "update_id": 1
+}

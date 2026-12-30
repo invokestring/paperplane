@@ -1,0 +1,10 @@
+{
+  "stopped_message_generation": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "draft_id": 1
+  },
+  "update_id": 1
+}

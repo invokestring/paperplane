@@ -1,0 +1,9 @@
+{
+  "date": 1,
+  "sender_user": {
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false
+  },
+  "type": "user"
+}

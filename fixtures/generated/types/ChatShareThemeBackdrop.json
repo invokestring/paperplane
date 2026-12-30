@@ -1,0 +1,10 @@
+{
+  "colors": {
+    "center_color": 1,
+    "edge_color": 1,
+    "symbol_color": 1,
+    "text_color": 1
+  },
+  "id": 1,
+  "name": "sample"
+}

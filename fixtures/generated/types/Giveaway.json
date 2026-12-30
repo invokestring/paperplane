@@ -1,0 +1,24 @@
+{
+  "chats": [
+    {
+      "first_name": "sample",
+      "id": 1,
+      "is_direct_messages": true,
+      "is_forum": true,
+      "last_name": "sample",
+      "title": "sample",
+      "type": "private",
+      "username": "sample"
+    }
+  ],
+  "country_codes": [
+    "sample"
+  ],
+  "has_public_winners": true,
+  "only_new_members": true,
+  "premium_subscription_month_count": 1,
+  "prize_description": "sample",
+  "prize_star_count": 1,
+  "winner_count": 1,
+  "winners_selection_date": 1
+}

@@ -1,0 +1,11 @@
+{
+  "address": {
+    "city": "sample",
+    "country_code": "sample",
+    "state": "sample",
+    "street": "sample"
+  },
+  "latitude": 1.25,
+  "longitude": 1.25,
+  "type": "location"
+}

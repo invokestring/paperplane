@@ -1,0 +1,12 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "delete_chat_photo": true,
+    "message_id": 1
+  },
+  "update_id": 1
+}

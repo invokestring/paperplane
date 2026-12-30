@@ -1,0 +1,16 @@
+---
+source: crates/paperplane-test/tests/transcript.rs
+expression: bot.transcript()
+---
+→ Иван (Test Group): хочу заявку
+← sendMessage @100: Новая заявка
+← sendMessage @news: Заявок стало больше
+← sendMessage: Заявка принята
+→ Анна (Test Group): и я
+← sendMessage @100: Новая заявка
+← sendMessage @news: Заявок стало больше
+← sendMessage: Заявка принята
+→ Test Channel: новость
+  | в две строки
+← sendMessage: новость
+  | в две строки

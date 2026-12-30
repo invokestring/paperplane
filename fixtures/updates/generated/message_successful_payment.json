@@ -1,0 +1,18 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "successful_payment": {
+      "currency": "sample",
+      "invoice_payload": "sample",
+      "provider_payment_charge_id": "sample",
+      "telegram_payment_charge_id": "sample",
+      "total_amount": 1
+    }
+  },
+  "update_id": 1
+}

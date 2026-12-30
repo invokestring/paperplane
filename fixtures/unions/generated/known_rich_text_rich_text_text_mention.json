@@ -1,0 +1,9 @@
+{
+  "text": "sample",
+  "type": "text_mention",
+  "user": {
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false
+  }
+}

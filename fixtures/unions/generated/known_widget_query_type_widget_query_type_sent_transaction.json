@@ -1,0 +1,8 @@
+{
+  "msg_hash": "sample",
+  "type": "sent_transaction",
+  "wallet": {
+    "address": "sample",
+    "amount": "sample"
+  }
+}

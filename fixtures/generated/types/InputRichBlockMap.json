@@ -1,0 +1,18 @@
+{
+  "caption": {
+    "credit": "sample",
+    "text": "sample"
+  },
+  "height": 1,
+  "location": {
+    "heading": 1,
+    "horizontal_accuracy": 1.25,
+    "latitude": 1.25,
+    "live_period": 1,
+    "longitude": 1.25,
+    "proximity_alert_radius": 1
+  },
+  "type": "map",
+  "width": 1,
+  "zoom": 1
+}

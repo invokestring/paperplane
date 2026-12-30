@@ -1,0 +1,13 @@
+{
+  "commands": [
+    {
+      "command": "sample",
+      "description": "sample",
+      "is_ephemeral": false
+    }
+  ],
+  "language_code": "sample",
+  "scope": {
+    "type": "default"
+  }
+}

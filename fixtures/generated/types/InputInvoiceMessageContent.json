@@ -1,0 +1,29 @@
+{
+  "currency": "sample",
+  "description": "sample",
+  "is_flexible": false,
+  "max_tip_amount": 1,
+  "need_email": false,
+  "need_name": false,
+  "need_phone_number": false,
+  "need_shipping_address": false,
+  "payload": "sample",
+  "photo_height": 1,
+  "photo_size": 1,
+  "photo_url": "https://example.org/sample",
+  "photo_width": 1,
+  "prices": [
+    {
+      "amount": 1,
+      "label": "sample"
+    }
+  ],
+  "provider_data": "sample",
+  "provider_token": "sample",
+  "send_email_to_provider": false,
+  "send_phone_number_to_provider": false,
+  "suggested_tip_amounts": [
+    1
+  ],
+  "title": "sample"
+}

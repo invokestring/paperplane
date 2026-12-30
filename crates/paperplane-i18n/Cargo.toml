@@ -1,0 +1,33 @@
+[package]
+name = "paperplane-i18n"
+description = "Fluent localization for paperplane bots"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+fsm = ["dep:paperplane-fsm", "dep:serde_json"]
+
+[dependencies]
+fluent-bundle.workspace = true
+paperplane-dispatch.workspace = true
+paperplane-fsm = { workspace = true, optional = true }
+paperplane-types.workspace = true
+serde_json = { workspace = true, optional = true }
+thiserror.workspace = true
+tracing.workspace = true
+unic-langid.workspace = true
+
+[dev-dependencies]
+paperplane-client.workspace = true
+paperplane-test.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+mod available_methods;
+mod available_types;
+mod games;
+mod getting_updates;
+mod inline_mode;
+mod passport;
+mod payments;
+mod rich_messages;
+mod stickers;
+pub use available_methods::*;
+pub use available_types::*;
+pub use games::*;
+pub use getting_updates::*;
+pub use inline_mode::*;
+pub use passport::*;
+pub use payments::*;
+pub use rich_messages::*;
+pub use stickers::*;

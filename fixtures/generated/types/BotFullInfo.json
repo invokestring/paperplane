@@ -1,0 +1,22 @@
+{
+  "active_usernames": [
+    "sample"
+  ],
+  "allows_users_to_create_topics": false,
+  "can_connect_to_business": false,
+  "can_join_groups": false,
+  "can_manage_bots": false,
+  "can_read_all_group_messages": false,
+  "first_name": "sample",
+  "has_main_web_app": false,
+  "has_topic_sidebar": false,
+  "has_topics_enabled": false,
+  "id": 1,
+  "inline_query_placeholder": "sample",
+  "is_bot": true,
+  "needs_inline_query_location": false,
+  "supports_guest_queries": false,
+  "supports_inline_queries": false,
+  "supports_join_request_queries": false,
+  "username": "sample"
+}

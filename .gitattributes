@@ -1,0 +1,2 @@
+* text=auto eol=lf
+spec/bot-api.html -diff linguist-generated

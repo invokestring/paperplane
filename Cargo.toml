@@ -1,0 +1,93 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "load", "xtask"]
+exclude = ["fuzz"]
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/invokestring/paperplane"
+keywords = ["telegram", "bot", "telegram-bot", "async", "framework"]
+categories = ["api-bindings", "asynchronous", "web-programming"]
+
+[workspace.dependencies]
+bytes = "1.12.1"
+darling = "0.24.1"
+divan = "0.1.21"
+fastrand = "2.5.0"
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+base64 = "0.23.1"
+ed25519-dalek = "3.0.0"
+hmac = "0.13.0"
+sha2 = "0.11.1"
+metrics = "0.24.6"
+metrics-util = { version = "0.20.4", default-features = false, features = ["debugging"] }
+subtle = "2.6.1"
+fluent-bundle = "0.16.0"
+fluent-syntax = "0.12.0"
+unic-langid = "0.9.6"
+sysinfo = { version = "0.38.4", default-features = false, features = ["system"] }
+tower = { version = "0.5.3", features = ["util"] }
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+futures-timer = "3.0.4"
+insta = { version = "1.49.0", default-features = false }
+find-msvc-tools = "0.1.15"
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+heck = "0.5.0"
+prettyplease = "0.3.0"
+proc-macro2 = "1.0.107"
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+quote = "1.0.47"
+regex = "1.13.1"
+redis = { version = "1.8.1", default-features = false, features = ["tokio-comp"] }
+rusqlite = { version = "0.42.0", default-features = false, features = ["bundled"] }
+testcontainers = "0.15.0"
+paperplane-types = { path = "crates/paperplane-types", version = "1.1.0" }
+paperplane = { package = "paperplane-tg", path = "crates/paperplane-tg", default-features = false }
+paperplane-macros = { path = "crates/paperplane-macros", version = "1.1.0" }
+paperplane-client = { path = "crates/paperplane-client", version = "1.1.0", default-features = false }
+paperplane-dispatch = { path = "crates/paperplane-dispatch", version = "1.1.0" }
+paperplane-fsm = { path = "crates/paperplane-fsm", version = "1.1.0" }
+paperplane-i18n = { path = "crates/paperplane-i18n", version = "1.1.0" }
+paperplane-utils = { path = "crates/paperplane-utils", version = "1.1.0" }
+paperplane-test = { path = "crates/paperplane-test" }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "multipart", "stream"] }
+scraper = { version = "0.29.0", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+sqlx-core = { version = "=0.8.6", default-features = false, features = ["_rt-tokio", "_tls-rustls-ring-webpki", "migrate", "offline"] }
+sqlx-postgres = { version = "=0.8.6", default-features = false, features = ["migrate"] }
+syn = { version = "3.0.10", features = ["full"] }
+thiserror = "2.0.21"
+time = { version = "0.3.55", default-features = false, features = ["std"] }
+tokio = "1.54.1"
+tokio-util = { version = "0.7.20", features = ["io", "rt"] }
+tempfile = "3.27.0"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std"] }
+trybuild = "1.0.122"
+toml = "1.2.1"
+ureq = "3.5.1"
+url = "2.5.9"
+wiremock = "0.6.5"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
+print_stderr = "warn"

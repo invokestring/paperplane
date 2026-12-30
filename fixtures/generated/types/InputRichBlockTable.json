@@ -1,0 +1,19 @@
+{
+  "caption": "sample",
+  "cells": [
+    [
+      {
+        "align": "left",
+        "colspan": 1,
+        "is_header": true,
+        "rowspan": 1,
+        "text": "sample",
+        "valign": "top"
+      }
+    ]
+  ],
+  "is_bordered": true,
+  "is_compact": true,
+  "is_striped": true,
+  "type": "table"
+}

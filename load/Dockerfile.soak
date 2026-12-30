@@ -1,0 +1,13 @@
+FROM rust:1.94.1-slim-bookworm AS build
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY load ./load
+COPY xtask ./xtask
+ENV CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0
+RUN cargo build --locked --release -p paperplane-load --features redis --bin paperplane-soak
+
+FROM debian:bookworm-slim
+COPY --from=build /src/target/release/paperplane-soak /usr/local/bin/paperplane-soak
+USER 10001
+ENTRYPOINT ["/usr/local/bin/paperplane-soak"]

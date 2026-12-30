@@ -1,0 +1,8 @@
+{
+  "active_period": 1,
+  "business_connection_id": "sample",
+  "from_chat_id": 1,
+  "from_story_id": 1,
+  "post_to_chat_page": false,
+  "protect_content": false
+}

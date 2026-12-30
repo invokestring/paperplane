@@ -1,0 +1,19 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "checklist_tasks_added": {
+      "tasks": [
+        {
+          "id": 1,
+          "text": "sample"
+        }
+      ]
+    },
+    "date": 1,
+    "message_id": 1
+  },
+  "update_id": 1
+}

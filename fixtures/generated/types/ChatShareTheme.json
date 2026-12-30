@@ -1,0 +1,10 @@
+{
+  "background_backdrop_id": 1,
+  "emojis": [
+    {
+      "emoji": "sample",
+      "type": "emoji"
+    }
+  ],
+  "type": "emoji"
+}

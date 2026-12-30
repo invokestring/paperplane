@@ -1,0 +1,8 @@
+{
+  "business_connection_id": "sample",
+  "is_public": false,
+  "photo": {
+    "photo": "sample",
+    "type": "static"
+  }
+}

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>paperplane — фреймворк Telegram-ботов для Rust</title>
+<meta name="description" content="paperplane — фреймворк Telegram-ботов на Rust: полное покрытие Bot API из спецификации, диспетчер с фильтрами и экстракторами, FSM и сцены, разметка без экранирования, вебхуки и тестовый набор.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="wordmark">paperplane ✈️</span>
+    <nav aria-label="Разделы">
+      <ul>
+        <li><a href="#features">Возможности</a></li>
+        <li><a href="#comparison">Сравнение</a></li>
+        <li><a href="#benchmarks">Бенчмарки</a></li>
+        <li><a href="#docs">Документация</a></li>
+        <li><a href="en/index.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Telegram-боты на Rust без компромиссов</h1>
+    <p class="lede">Всё, что есть в Bot API, доступно сразу: типы и методы порождаются из
+    спецификации. Хендлеры — обычные <code>async fn</code>, разметка строится из entities без
+    экранирования, состояние, вебхуки и тесты уже в комплекте.</p>
+    <p class="badges">
+      <svg class="badge" xmlns="http://www.w3.org/2000/svg" width="146" height="22" viewBox="0 0 146 22" role="img" aria-label="Bot API 10.5">
+        <title>Bot API 10.5</title>
+        <clipPath id="badge-clip"><rect width="146" height="22" rx="4"/></clipPath>
+        <g clip-path="url(#badge-clip)">
+          <rect width="86" height="22" fill="#333c4a"/>
+          <rect x="86" width="60" height="22" fill="#16705a"/>
+        </g>
+        <g fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">
+          <text x="12" y="15">Bot API</text>
+          <text x="99" y="15">10.5</text>
+        </g>
+      </svg>
+      <span class="chip">426 типов · 194 метода</span>
+      <span class="chip">Rust 2024 · MSRV 1.94</span>
+      <span class="chip">MIT OR Apache-2.0</span>
+    </p>
+    <p class="note">поддержка Bot API 10.5 доступна с версии 1.1.
+    <a href="https://crates.io/crates/paperplane-tg">пакет на crates.io</a> ·
+    <a href="https://docs.rs/paperplane-tg/1.1.0/paperplane/">документация API</a></p>
+  </div>
+</header>
+
+<section id="echo">
+  <div class="wrap">
+    <h2>Эхо-бот целиком</h2>
+    <figure>
+<pre><code>use paperplane::prelude::*;
+
+#[tokio::main]
+async fn main() -&gt; paperplane::Result&lt;()&gt; {
+    let bot = Bot::from_env()?;
+    Dispatcher::new(router()).run_polling(bot).await?;
+    Ok(())
+}
+
+fn router() -&gt; Router {
+    Router::new().message(any(), echo)
+}
+
+async fn echo(msg: Ctx&lt;Message&gt;) -&gt; HandlerResult {
+    msg.copy_to(msg.chat.id).await?;
+    Ok(())
+}</code></pre>
+      <figcaption>Это файл <code>examples/01_echo.rs</code> без сокращений. Он компилируется и
+      проверяется тестами вместе с остальными 24 примерами.</figcaption>
+    </figure>
+    <p>Пакет называется <code>paperplane-tg</code>, а в коде крейт — <code>paperplane</code>:</p>
+<pre><code>[dependencies]
+paperplane-tg = "1.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }</code></pre>
+    <p class="note">Из checkout репозитория вместо версии указывается путь к
+    <code>crates/paperplane-tg</code>.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Что внутри</h2>
+    <ul class="cards">
+      <li>
+        <h3>Bot API из спецификации</h3>
+        <p>426 типов и 194 метода Bot API 10.5 порождает генератор из снимка в
+        <code>spec/</code>. Покрытие каждого типа, поля и параметра проверяют ворота
+        репозитория — ручное отставание от Telegram исключено.</p>
+      </li>
+      <li>
+        <h3>Хендлеры — обычные <code>async fn</code></h3>
+        <p>Аргументы — экстракторы: <code>Ctx&lt;Message&gt;</code>, <code>Text</code>,
+        <code>User</code>, <code>Data&lt;T&gt;</code>, состояние. Никакого DI-DSL и никаких
+        атрибутов над функцией.</p>
+      </li>
+      <li>
+        <h3>Имена один в один с Bot API</h3>
+        <p><code>send_message</code>, <code>reply_markup</code>,
+        <code>message_thread_id</code> — как в документации Telegram, в snake_case. Исключение
+        одно: поле <code>type</code> называется <code>kind</code>.</p>
+      </li>
+      <li>
+        <h3>Разметка без экранирования</h3>
+        <p><code>text![bold(name)]</code> собирает entities с правильными смещениями в UTF-16.
+        <code>parse_mode</code> не нужен, ломать разметку пользовательским текстом нечем.</p>
+      </li>
+      <li>
+        <h3>Состояние: FSM и сцены</h3>
+        <p><code>#[derive(States)]</code>, <code>Fsm&lt;S, D&gt;</code>, маршруты по состоянию,
+        сцены с переходами. Хранилища: память, SQLite, Redis, PostgreSQL.</p>
+      </li>
+      <li>
+        <h3>Готово к эксплуатации</h3>
+        <p>Вебхук на axum, несколько ботов в одном диспетчере, троттлинг под лимиты Telegram,
+        рассылки с отчётом, метрики, порядок апдейтов в чате, graceful shutdown.</p>
+      </li>
+      <li>
+        <h3>Тесты без сети и без токена</h3>
+        <p><code>chat.send("/start")</code>, <code>chat.click("Купить")</code>,
+        <code>expect_message()</code> — диалог с фейковым Telegram. Весь разговор можно
+        зафиксировать снимком транскрипта.</p>
+      </li>
+      <li>
+        <h3>Не падает от нового Telegram</h3>
+        <p>Неизвестные поля игнорируются, неизвестные варианты попадают в <code>Unknown</code>,
+        растущие публичные enum-ы помечены <code>#[non_exhaustive]</code>.
+        <code>unsafe</code> запрещён на уровне workspace.</p>
+      </li>
+      <li>
+        <h3>Типизированные команды</h3>
+        <p>Опишите команды и аргументы в одном перечислении.
+        <code>#[derive(BotCommands)]</code> добавит разбор аргументов,
+        справку и меню для Telegram.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <h2>Сравнение с альтернативами</h2>
+    <p>Колонка paperplane описывает этот репозиторий. Про другие проекты заполнены только те
+    строки, в которых мы уверены; «—» означает «не утверждаем», а не «нет». Проверяйте по их
+    документации: она меняется. Отдельно мы сравнили
+    <a href="../README.ru.md#бенчмарки">разбор JSON в paperplane, teloxide и aiogram</a>.</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Таблица сравнения с альтернативами">
+      <table>
+        <caption>Состояние на 11 ноября 2026 года.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Свойство</th>
+            <th scope="col">paperplane</th>
+            <th scope="col">teloxide</th>
+            <th scope="col">frankenstein</th>
+            <th scope="col">aiogram 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Язык</th>
+            <td>Rust</td>
+            <td>Rust</td>
+            <td>Rust</td>
+            <td>Python</td>
+          </tr>
+          <tr>
+            <th scope="row">Типы и методы порождаются из спецификации Bot API</th>
+            <td>да, генератором из снимка <code>spec/</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Диспетчер с роутерами и фильтрами</th>
+            <td>да</td>
+            <td>да</td>
+            <td>нет</td>
+            <td>да</td>
+          </tr>
+          <tr>
+            <th scope="row">derive для команд</th>
+            <td><code>#[derive(BotCommands)]</code></td>
+            <td><code>#[derive(BotCommands)]</code></td>
+            <td>нет</td>
+            <td>фильтр <code>Command</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Типизированные callback data</th>
+            <td><code>#[derive(CallbackData)]</code></td>
+            <td>—</td>
+            <td>нет</td>
+            <td><code>CallbackData</code></td>
+          </tr>
+          <tr>
+            <th scope="row">FSM с хранилищами состояний</th>
+            <td>да: память, Redis, Postgres</td>
+            <td>да: диалоги с хранилищами</td>
+            <td>нет</td>
+            <td>да</td>
+          </tr>
+          <tr>
+            <th scope="row">Сцены</th>
+            <td>да</td>
+            <td>—</td>
+            <td>нет</td>
+            <td>да</td>
+          </tr>
+          <tr>
+            <th scope="row">Разметка entity-билдером, без <code>parse_mode</code></th>
+            <td><code>text!</code></td>
+            <td>—</td>
+            <td>нет</td>
+            <td><code>utils.formatting</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Вебхук-сервер в комплекте</th>
+            <td>да, на axum</td>
+            <td>да</td>
+            <td>нет</td>
+            <td>да, на aiohttp</td>
+          </tr>
+          <tr>
+            <th scope="row">Троттлинг под лимиты Telegram</th>
+            <td>да, feature <code>throttle</code></td>
+            <td>да</td>
+            <td>нет</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Локализация в комплекте</th>
+            <td>Fluent, ключи проверяются при компиляции</td>
+            <td>—</td>
+            <td>нет</td>
+            <td>gettext</td>
+          </tr>
+          <tr>
+            <th scope="row">Тестовый набор с диалогами в комплекте</th>
+            <td><code>paperplane-test</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Альбом приходит одним событием</th>
+            <td>да</td>
+            <td>—</td>
+            <td>нет</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Неизвестные поля и варианты не ломают бота</th>
+            <td><code>Unknown</code> и <code>#[non_exhaustive]</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">frankenstein по своей задаче — клиент Bot API: типы и методы без диспетчера,
+    состояний и вебхук-сервера, поэтому соответствующие строки отмечены «нет», а не «—».</p>
+  </div>
+</section>
+
+<section id="benchmarks">
+  <div class="wrap">
+    <h2>Бенчмарки</h2>
+    <p>Все числа ниже — локальные запуски в этом репозитории, воспроизводимые командами
+    <code>cargo xtask bench</code> и <code>cargo xtask load</code>. Они описывают конкретную
+    машину и режим и не являются порогом для другого оборудования или компилятора. Чужих
+    фреймворков мы не измеряли.</p>
+
+    <h3>Диспетчер</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Таблица: бенчмарк диспетчера">
+      <table>
+        <caption>divan, release, 1000 выборок по 100 итераций, однопоточный runtime без
+        сети (MockTransport). x86_64-pc-windows-msvc, rustc 1.98.1, 11 ноября 2026. Источник —
+        <code>benches/README.md</code>.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Сценарий</th>
+            <th scope="col">Медиана</th>
+            <th scope="col">Апдейтов/с по медиане</th>
+            <th scope="col">Выделений памяти на апдейт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Router, 1 маршрут</th>
+            <td class="num">5,754 мкс</td>
+            <td class="num">173 700</td>
+            <td class="num">9</td>
+          </tr>
+          <tr>
+            <th scope="row">Router, первый из 100</th>
+            <td class="num">5,559 мкс</td>
+            <td class="num">179 800</td>
+            <td class="num">9</td>
+          </tr>
+          <tr>
+            <th scope="row">Router, последний из 100</th>
+            <td class="num">13,97 мкс</td>
+            <td class="num">71 550</td>
+            <td class="num">108</td>
+          </tr>
+          <tr>
+            <th scope="row">Router, нет совпадения среди 100</th>
+            <td class="num">8,28 мкс</td>
+            <td class="num">120 700</td>
+            <td class="num">102</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>Dispatcher::feed</code>, последний из 100</th>
+            <td class="num">16,43 мкс</td>
+            <td class="num">60 860</td>
+            <td class="num">112</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Вебхук под нагрузкой</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Таблица: нагрузочный тест вебхука">
+      <table>
+        <caption>Windows 11, release, 10 000 апдейтов в секунду по открытой модели на keep-alive
+        соединениях; генератор и сервер на одной машине.
+        <a href="../docs/book/ru/src/performance.md">Методика измерений</a>.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Прогон</th>
+            <th scope="col">Апдейтов</th>
+            <th scope="col">Ошибок</th>
+            <th scope="col">Обслуживание p50 / p99 / max</th>
+            <th scope="col">Память: idle / пик / конец</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">30 с</th>
+            <td class="num">300 000</td>
+            <td class="num">0</td>
+            <td class="num">0,99 / 2,18 / 4,18 мс</td>
+            <td class="num">9 / 17 / 14 МиБ</td>
+          </tr>
+          <tr>
+            <th scope="row">120 с</th>
+            <td class="num">1 200 000</td>
+            <td class="num">0</td>
+            <td class="num">0,95 / 2,15 / 5,15 мс</td>
+            <td class="num">9 / 17 / 14 МиБ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">«Обслуживание» — время от фактической записи запроса до ответа. Задержка от
+    запланированного момента в тех же прогонах составила p99 около 14,7 мс и почти целиком
+    объясняется гранулярностью таймера генератора на Windows (около 15,6 мс). Пик памяти одинаков
+    при 300 тысячах и 1,2 миллиона апдейтов — роста нет.</p>
+
+    <h3>Разбор входящего апдейта</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Таблица: бенчмарк разбора апдейта">
+      <table>
+        <caption>divan, release, 1000 выборок по 100 итераций на проверяемых фикстурах.
+        x86_64-pc-windows-msvc, rustc 1.98.1, AMD Ryzen 7 5700X, 10 ноября 2026. Источник —
+        <code>benches/README.md</code>.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Фикстура</th>
+            <th scope="col">Медиана</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">callback_query</th><td class="num">1,652 мкс</td></tr>
+          <tr><th scope="row">text</th><td class="num">3,342 мкс</td></tr>
+          <tr><th scope="row">photo</th><td class="num">4,411 мкс</td></tr>
+          <tr><th scope="row">unknown</th><td class="num">541,7 нс</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">На этой же платформе <code>Update</code> занимает 40 байт, а
+    <code>UpdateKind</code> — 32 байта; тесты размеров ограничивают их 64 и 56 байтами.</p>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <h2>Документация и примеры</h2>
+    <p>Ссылки ведут на файлы репозитория рядом с этим сайтом.</p>
+    <ul class="links">
+      <li><a href="../docs/book/ru/src/SUMMARY.md">Книга на русском</a> — концепции,
+      эксплуатация, тестирование, миграция</li>
+      <li><a href="../docs/book/en/src/SUMMARY.md">The book in English</a></li>
+      <li><a href="../docs/book/ru/src/quick-start.md">Быстрый старт</a> — первый бот</li>
+      <li><a href="../examples/README.md">Примеры с тестами</a> — от эхо-бота до
+      локального Bot API сервера</li>
+      <li><a href="../docs/guide.md">Справочник</a> по подсистемам фреймворка</li>
+      <li><a href="../CONTRIBUTING.md">Участие в разработке</a></li>
+      <li><a href="../benches/README.md">Бенчмарки</a> — как они запускаются</li>
+      <li><a href="../CHANGELOG.md">CHANGELOG</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>paperplane — фреймворк Telegram-ботов для Rust. Лицензия MIT OR Apache-2.0 на выбор.</p>
+    <p>числа на странице взяты из измерений и файлов этого репозитория. версия Bot API указана в
+    <code>spec/bot-api.json</code>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

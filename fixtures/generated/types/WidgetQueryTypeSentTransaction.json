@@ -1,0 +1,10 @@
+{
+  "msg_hash": "sample",
+  "type": "sent_transaction",
+  "wallet": {
+    "address": "sample",
+    "amount": "sample",
+    "public_key": "sample",
+    "state_init": "sample"
+  }
+}

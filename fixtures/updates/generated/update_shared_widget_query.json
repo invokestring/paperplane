@@ -1,0 +1,16 @@
+{
+  "shared_widget_query": {
+    "data": "sample",
+    "from": {
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false
+    },
+    "id": "sample",
+    "type": {
+      "type": "data"
+    },
+    "widget_id": "sample"
+  },
+  "update_id": 1
+}

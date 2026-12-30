@@ -1,0 +1,57 @@
+{
+  "active_period": 1,
+  "areas": [
+    {
+      "position": {
+        "corner_radius_percentage": 1.25,
+        "height_percentage": 1.25,
+        "rotation_angle": 1.25,
+        "width_percentage": 1.25,
+        "x_percentage": 1.25,
+        "y_percentage": 1.25
+      },
+      "type": {
+        "address": {
+          "city": "sample",
+          "country_code": "sample",
+          "state": "sample",
+          "street": "sample"
+        },
+        "latitude": 1.25,
+        "longitude": 1.25,
+        "type": "location"
+      }
+    }
+  ],
+  "business_connection_id": "sample",
+  "caption": "sample",
+  "caption_entities": [
+    {
+      "custom_emoji_id": "sample",
+      "date_time_format": "sample",
+      "language": "sample",
+      "length": 1,
+      "offset": 1,
+      "type": "mention",
+      "unix_time": 1,
+      "url": "https://example.org/sample",
+      "user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    }
+  ],
+  "content": {
+    "photo": "sample",
+    "type": "photo"
+  },
+  "parse_mode": "HTML",
+  "post_to_chat_page": false,
+  "protect_content": false
+}

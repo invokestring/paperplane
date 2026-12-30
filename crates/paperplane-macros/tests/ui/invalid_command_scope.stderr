@@ -1,0 +1,5 @@
+error: Unknown value: `channel`. Did you mean `chat`?
+ --> tests/ui/invalid_command_scope.rs:3:39
+  |
+3 |     #[command(description_for(scope = "channel", text = "begin"))]
+  |                                       ^^^^^^^^^

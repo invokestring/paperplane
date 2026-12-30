@@ -1,0 +1,35 @@
+name: Предложение
+description: Нужна возможность, которой нет
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Задача
+      description: |
+        Что вы пытаетесь сделать и чем это неудобно сейчас. Опишите задачу
+        бота, а не сразу решение.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Как это выглядит в коде
+      description: |
+        Желаемый публичный API: вызов, хендлер или фильтр так, как вы хотели бы
+        его написать. Имена полей и методов — как в Bot API, в snake_case.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Что уже пробовали
+      description: Обходные пути на текущем API и чем они плохи.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Перед отправкой
+      options:
+        - label: В примере нет секретов и личных данных.
+          required: true

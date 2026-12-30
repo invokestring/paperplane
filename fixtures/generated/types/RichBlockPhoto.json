@@ -1,0 +1,17 @@
+{
+  "caption": {
+    "credit": "sample",
+    "text": "sample"
+  },
+  "has_spoiler": true,
+  "photo": [
+    {
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "width": 1
+    }
+  ],
+  "type": "photo"
+}

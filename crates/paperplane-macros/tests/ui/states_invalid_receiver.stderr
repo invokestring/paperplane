@@ -1,0 +1,5 @@
+error: States can only be derived for an enum
+ --> tests/ui/states_invalid_receiver.rs:2:8
+  |
+2 | struct Signup;
+  |        ^^^^^^

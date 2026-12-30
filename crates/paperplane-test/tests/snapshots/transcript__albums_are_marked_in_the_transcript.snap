@@ -1,0 +1,9 @@
+---
+source: crates/paperplane-test/tests/transcript.rs
+expression: bot.transcript()
+---
+→ Иван: [photo] (album)
+→ Иван: [photo] (album)
+← sendMessage: Получено фото: 2
+→ Иван: (album) документ
+← sendMessage: Получено фото: 1

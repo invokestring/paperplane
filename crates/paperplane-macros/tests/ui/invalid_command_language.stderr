@@ -1,0 +1,5 @@
+error: language_code must contain two lowercase ASCII letters
+ --> tests/ui/invalid_command_language.rs:4:5
+  |
+4 |     Start,
+  |     ^^^^^

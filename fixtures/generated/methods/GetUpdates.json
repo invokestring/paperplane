@@ -1,0 +1,8 @@
+{
+  "allowed_updates": [
+    "sample"
+  ],
+  "limit": 1,
+  "offset": 1,
+  "timeout": 1
+}

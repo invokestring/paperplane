@@ -1,0 +1,7 @@
+{
+  "chat_id": 1,
+  "creates_join_request": false,
+  "expire_date": 1,
+  "member_limit": 1,
+  "name": "sample"
+}

@@ -1,0 +1,19 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "rich_message": {
+      "blocks": [
+        {
+          "text": "sample",
+          "type": "paragraph"
+        }
+      ]
+    }
+  },
+  "update_id": 1
+}

@@ -1,0 +1,40 @@
+{
+  "type": "video",
+  "video": {
+    "cover": [
+      {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      }
+    ],
+    "duration": 1,
+    "file_id": "sample",
+    "file_name": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample",
+    "height": 1,
+    "mime_type": "sample",
+    "qualities": [
+      {
+        "codec": "sample",
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      }
+    ],
+    "start_timestamp": 1,
+    "thumbnail": {
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "width": 1
+    },
+    "width": 1
+  }
+}

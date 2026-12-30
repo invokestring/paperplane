@@ -1,0 +1,693 @@
+manual_types = ["InputFile", "ResponseParameters"]
+secret_fields = ["*.secret_token", "*.provider_token"]
+positional_parameters = [
+    "sendMessage.chat_id", "sendPhoto.chat_id", "sendLivePhoto.chat_id",
+    "sendAudio.chat_id", "sendDocument.chat_id", "sendVideo.chat_id",
+    "sendAnimation.chat_id", "sendVoice.chat_id", "sendVideoNote.chat_id",
+    "sendLocation.chat_id", "sendVenue.chat_id", "sendContact.chat_id",
+    "sendSticker.chat_id", "sendRichMessage.chat_id",
+]
+message_content = [
+    "text", "rich_message", "animation", "audio", "document", "live_photo",
+    "paid_media", "photo", "sticker", "story", "video", "video_note", "voice",
+    "checklist", "contact", "dice", "game", "poll", "venue", "location",
+    "new_chat_members", "left_chat_member", "chat_owner_left", "chat_owner_changed",
+    "new_chat_title", "new_chat_photo", "delete_chat_photo", "group_chat_created",
+    "supergroup_chat_created", "channel_chat_created", "message_auto_delete_timer_changed",
+    "migrate_to_chat_id", "migrate_from_chat_id", "pinned_message", "invoice",
+    "successful_payment", "refunded_payment", "users_shared", "chat_shared", "gift",
+    "unique_gift", "gift_upgrade_sent", "connected_website", "write_access_allowed",
+    "passport_data", "proximity_alert_triggered", "boost_added", "chat_background_set",
+    "checklist_tasks_done", "checklist_tasks_added", "community_chat_added",
+    "community_chat_joined", "community_chat_removed", "direct_message_price_changed",
+    "forum_topic_created", "forum_topic_edited", "forum_topic_closed", "forum_topic_reopened",
+    "general_forum_topic_hidden", "general_forum_topic_unhidden", "giveaway_created",
+    "giveaway", "giveaway_winners", "giveaway_completed", "managed_bot_created",
+    "paid_message_price_changed", "poll_option_added", "poll_option_deleted",
+    "suggested_post_approved", "suggested_post_approval_failed", "suggested_post_declined",
+    "suggested_post_paid", "suggested_post_refunded", "video_chat_scheduled",
+    "video_chat_started", "video_chat_ended", "video_chat_participants_invited", "web_app_data",
+    "widget", "ton_wallet_transfer", "paid_messages_waived",
+]
+
+[fields]
+"User.id" = "UserId"
+"BotFullInfo.id" = "UserId"
+"Chat.id" = "ChatId"
+"ChatFullInfo.id" = "ChatId"
+"*.*user_id" = "UserId"
+"*.*user_ids" = "UserId"
+"*.*chat_id" = "ChatId"
+"*.date" = "UnixTime"
+"*.*_date" = "UnixTime"
+"*.unix_time" = "UnixTime"
+"InputMedia*.media" = "InputFile"
+"InputMedia*.thumbnail" = "InputFile"
+"InputMediaLivePhoto.photo" = "InputFile"
+"InputMediaVideo.cover" = "InputFile"
+"InputPaidMedia*.media" = "InputFile"
+"InputPaidMediaVideo.thumbnail" = "InputFile"
+"InputPaidMediaVideo.cover" = "InputFile"
+"InputPaidMediaLivePhoto.photo" = "InputFile"
+"InputProfilePhotoStatic.photo" = "InputFile"
+"InputProfilePhotoAnimated.animation" = "InputFile"
+"InputStoryContentPhoto.photo" = "InputFile"
+"InputStoryContentVideo.video" = "InputFile"
+"InputSticker.sticker" = "InputFile"
+
+[enums."setMySettings.callback_query_mode"]
+name = "CallbackQueryMode"
+
+[enums."Chat.type"]
+name = "ChatType"
+
+[enums."ChatFullInfo.type"]
+name = "ChatType"
+
+[enums."MessageEntity.type"]
+name = "MessageEntityType"
+
+[enums."*.*parse_mode"]
+name = "ParseMode"
+values = ["HTML", "MarkdownV2", "Markdown"]
+
+[enums."sendChatAction.action"]
+name = "ChatAction"
+values = ["typing", "upload_photo", "record_video", "upload_video", "record_voice", "upload_voice", "upload_document", "choose_sticker", "find_location", "record_video_note", "upload_video_note"]
+
+[unions.InputMessageContent]
+kind = "untagged"
+
+[unions.MaybeInaccessibleMessage]
+kind = "value"
+field = "date"
+value = 0
+matching = "InaccessibleMessage"
+otherwise = "Message"
+
+[results.editMessageText]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[results.editMessageCaption]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[results.editMessageMedia]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[results.editMessageLiveLocation]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[results.stopMessageLiveLocation]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[results.editMessageReplyMarkup]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[results.setGameScore]
+kind = "one_of"
+value = [{ kind = "named", value = "Message" }, { kind = "true" }]
+
+[shortcuts."Message.answer"]
+method = "sendMessage"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply"]
+method = "sendMessage"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.edit_text"]
+method = "editMessageText"
+parameters = ["text"]
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.react"]
+method = "setMessageReaction"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" } }
+
+[shortcuts."Message.delete"]
+method = "deleteMessage"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" } }
+
+[shortcuts."Message.copy_to"]
+method = "copyMessage"
+bindings = { from_chat_id = { field = "chat.id" }, message_id = { field = "message_id" } }
+
+[shortcuts."Message.answer_invoice"]
+method = "sendInvoice"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_media_group"]
+method = "sendMediaGroup"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer"]
+method = "answerCallbackQuery"
+bindings = { callback_query_id = { field = "id" } }
+
+[shortcuts."WidgetQuery.answer"]
+method = "answerWidgetQuery"
+bindings = { widget_query_id = { field = "id" } }
+
+[shortcuts."SharedWidgetQuery.answer"]
+method = "answerWidgetQuery"
+bindings = { widget_query_id = { field = "id" } }
+
+[shortcuts."CallbackQuery.edit_text"]
+method = "editMessageText"
+parameters = ["text"]
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, business_connection_id = { field = "message.business_connection_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."InlineQuery.answer"]
+method = "answerInlineQuery"
+bindings = { inline_query_id = { field = "id" } }
+
+[shortcuts."PreCheckoutQuery.approve"]
+method = "answerPreCheckoutQuery"
+bindings = { pre_checkout_query_id = { field = "id" }, ok = { value = true } }
+
+[shortcuts."PreCheckoutQuery.reject"]
+method = "answerPreCheckoutQuery"
+parameters = ["error_message"]
+bindings = { pre_checkout_query_id = { field = "id" }, ok = { value = false } }
+
+[shortcuts."ShippingQuery.answer"]
+method = "answerShippingQuery"
+bindings = { shipping_query_id = { field = "id" } }
+
+[shortcuts."ChatJoinRequest.approve"]
+method = "approveChatJoinRequest"
+bindings = { chat_id = { field = "chat.id" }, user_id = { field = "from.id" } }
+
+[shortcuts."ChatJoinRequest.decline"]
+method = "declineChatJoinRequest"
+bindings = { chat_id = { field = "chat.id" }, user_id = { field = "from.id" } }
+
+[shortcuts."Message.pin"]
+method = "pinChatMessage"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.unpin"]
+method = "unpinChatMessage"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.forward"]
+method = "forwardMessage"
+bindings = { from_chat_id = { field = "chat.id" }, message_id = { field = "message_id" } }
+
+[shortcuts."Message.answer_photo"]
+method = "sendPhoto"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_photo"]
+method = "sendPhoto"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_live_photo"]
+method = "sendLivePhoto"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_live_photo"]
+method = "sendLivePhoto"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_audio"]
+method = "sendAudio"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_audio"]
+method = "sendAudio"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_document"]
+method = "sendDocument"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_document"]
+method = "sendDocument"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_video"]
+method = "sendVideo"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_video"]
+method = "sendVideo"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_animation"]
+method = "sendAnimation"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_animation"]
+method = "sendAnimation"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_voice"]
+method = "sendVoice"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_voice"]
+method = "sendVoice"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_video_note"]
+method = "sendVideoNote"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_video_note"]
+method = "sendVideoNote"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_paid_media"]
+method = "sendPaidMedia"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_paid_media"]
+method = "sendPaidMedia"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_media_group"]
+method = "sendMediaGroup"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_location"]
+method = "sendLocation"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_location"]
+method = "sendLocation"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_venue"]
+method = "sendVenue"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_venue"]
+method = "sendVenue"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_contact"]
+method = "sendContact"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_contact"]
+method = "sendContact"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_poll"]
+method = "sendPoll"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.reply_poll"]
+method = "sendPoll"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.answer_dice"]
+method = "sendDice"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_dice"]
+method = "sendDice"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.edit_caption"]
+method = "editMessageCaption"
+parameters = ["caption"]
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."CallbackQuery.edit_caption"]
+method = "editMessageCaption"
+parameters = ["caption"]
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, business_connection_id = { field = "message.business_connection_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."Message.edit_media"]
+method = "editMessageMedia"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."CallbackQuery.edit_media"]
+method = "editMessageMedia"
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, business_connection_id = { field = "message.business_connection_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."Message.edit_live_location"]
+method = "editMessageLiveLocation"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."CallbackQuery.edit_live_location"]
+method = "editMessageLiveLocation"
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, business_connection_id = { field = "message.business_connection_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."Message.stop_live_location"]
+method = "stopMessageLiveLocation"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."CallbackQuery.stop_live_location"]
+method = "stopMessageLiveLocation"
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, business_connection_id = { field = "message.business_connection_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."Message.edit_reply_markup"]
+method = "editMessageReplyMarkup"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."CallbackQuery.edit_reply_markup"]
+method = "editMessageReplyMarkup"
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, business_connection_id = { field = "message.business_connection_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."Message.answer_sticker"]
+method = "sendSticker"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_sticker"]
+method = "sendSticker"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_rich_message"]
+method = "sendRichMessage"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.reply_rich_message"]
+method = "sendRichMessage"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_widget"]
+method = "sendWidget"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" } }
+
+[shortcuts."Message.reply_widget"]
+method = "sendWidget"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" } }
+
+[shortcuts."Message.answer_shared_widget"]
+method = "sendSharedWidget"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" } }
+
+[shortcuts."Message.reply_shared_widget"]
+method = "sendSharedWidget"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" } }
+
+[shortcuts."Message.edit_widget_data"]
+method = "editMessageWidgetData"
+bindings = { chat_id = { field = "chat.id" }, message_id = { field = "message_id" } }
+
+[shortcuts."CallbackQuery.edit_widget_data"]
+method = "editMessageWidgetData"
+bindings = { chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" }, inline_message_id = { field = "inline_message_id" } }
+
+[shortcuts."Message.reply_invoice"]
+method = "sendInvoice"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_game"]
+method = "sendGame"
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.reply_game"]
+method = "sendGame"
+reply = true
+bindings = { chat_id = { field = "chat.id" }, message_thread_id = { field = "message_thread_id" }, business_connection_id = { field = "business_connection_id" } }
+
+[shortcuts."Message.answer_checklist"]
+method = "sendChecklist"
+fallible = true
+bindings = { business_connection_id = { field = "business_connection_id" }, chat_id = { field = "chat.id" } }
+
+[shortcuts."Message.reply_checklist"]
+method = "sendChecklist"
+fallible = true
+reply = true
+bindings = { business_connection_id = { field = "business_connection_id" }, chat_id = { field = "chat.id" } }
+
+[shortcuts."Message.edit_checklist"]
+method = "editMessageChecklist"
+fallible = true
+bindings = { business_connection_id = { field = "business_connection_id" }, chat_id = { field = "chat.id" }, message_id = { field = "message_id" } }
+
+[shortcuts."CallbackQuery.edit_checklist"]
+method = "editMessageChecklist"
+fallible = true
+bindings = { business_connection_id = { field = "message.business_connection_id" }, chat_id = { field = "message.chat.id" }, message_id = { field = "message.message_id" } }
+
+[shortcuts."Message.answer_guest"]
+method = "answerGuestQuery"
+fallible = true
+bindings = { guest_query_id = { field = "guest_query_id" } }
+
+[shortcuts."Message.answer_ephemeral"]
+method = "sendMessage"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral"]
+method = "sendMessage"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_photo"]
+method = "sendPhoto"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_photo"]
+method = "sendPhoto"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_live_photo"]
+method = "sendLivePhoto"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_live_photo"]
+method = "sendLivePhoto"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_audio"]
+method = "sendAudio"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_audio"]
+method = "sendAudio"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_document"]
+method = "sendDocument"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_document"]
+method = "sendDocument"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_video"]
+method = "sendVideo"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_video"]
+method = "sendVideo"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_animation"]
+method = "sendAnimation"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_animation"]
+method = "sendAnimation"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_voice"]
+method = "sendVoice"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_voice"]
+method = "sendVoice"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_video_note"]
+method = "sendVideoNote"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_video_note"]
+method = "sendVideoNote"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_location"]
+method = "sendLocation"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_location"]
+method = "sendLocation"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_venue"]
+method = "sendVenue"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_venue"]
+method = "sendVenue"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_contact"]
+method = "sendContact"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_contact"]
+method = "sendContact"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_sticker"]
+method = "sendSticker"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_sticker"]
+method = "sendSticker"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.answer_ephemeral_rich_message"]
+method = "sendRichMessage"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "chat.id" }, business_connection_id = { field = "business_connection_id" }, message_thread_id = { field = "message_thread_id" }, direct_messages_topic_id = { field = "direct_messages_topic.topic_id" } }
+
+[shortcuts."CallbackQuery.answer_ephemeral_rich_message"]
+method = "sendRichMessage"
+fallible = true
+ephemeral = true
+bindings = { chat_id = { field = "message.chat.id" }, business_connection_id = { field = "message.business_connection_id" }, message_thread_id = { field = "message.message_thread_id" }, direct_messages_topic_id = { field = "message.direct_messages_topic.topic_id" } }
+
+[shortcuts."Message.edit_ephemeral_text"]
+method = "editEphemeralMessageText"
+fallible = true
+parameters = ["text"]
+bindings = { chat_id = { field = "chat.id" }, ephemeral_message_id = { field = "ephemeral_message_id" } }
+
+[shortcuts."CallbackQuery.edit_ephemeral_text"]
+method = "editEphemeralMessageText"
+fallible = true
+parameters = ["text"]
+bindings = { chat_id = { field = "message.chat.id" }, ephemeral_message_id = { field = "message.ephemeral_message_id" }, receiver_user_id = { field = "from.id" } }
+
+[shortcuts."Message.edit_ephemeral_rich_message"]
+method = "editEphemeralMessageText"
+fallible = true
+parameters = ["rich_message"]
+bindings = { chat_id = { field = "chat.id" }, ephemeral_message_id = { field = "ephemeral_message_id" } }
+
+[shortcuts."CallbackQuery.edit_ephemeral_rich_message"]
+method = "editEphemeralMessageText"
+fallible = true
+parameters = ["rich_message"]
+bindings = { chat_id = { field = "message.chat.id" }, ephemeral_message_id = { field = "message.ephemeral_message_id" }, receiver_user_id = { field = "from.id" } }
+
+[shortcuts."Message.edit_ephemeral_caption"]
+method = "editEphemeralMessageCaption"
+fallible = true
+parameters = ["caption"]
+bindings = { chat_id = { field = "chat.id" }, ephemeral_message_id = { field = "ephemeral_message_id" } }
+
+[shortcuts."CallbackQuery.edit_ephemeral_caption"]
+method = "editEphemeralMessageCaption"
+fallible = true
+parameters = ["caption"]
+bindings = { chat_id = { field = "message.chat.id" }, ephemeral_message_id = { field = "message.ephemeral_message_id" }, receiver_user_id = { field = "from.id" } }
+
+[shortcuts."Message.edit_ephemeral_media"]
+method = "editEphemeralMessageMedia"
+fallible = true
+bindings = { chat_id = { field = "chat.id" }, ephemeral_message_id = { field = "ephemeral_message_id" } }
+
+[shortcuts."CallbackQuery.edit_ephemeral_media"]
+method = "editEphemeralMessageMedia"
+fallible = true
+bindings = { chat_id = { field = "message.chat.id" }, ephemeral_message_id = { field = "message.ephemeral_message_id" }, receiver_user_id = { field = "from.id" } }
+
+[shortcuts."Message.edit_ephemeral_reply_markup"]
+method = "editEphemeralMessageReplyMarkup"
+fallible = true
+bindings = { chat_id = { field = "chat.id" }, ephemeral_message_id = { field = "ephemeral_message_id" } }
+
+[shortcuts."CallbackQuery.edit_ephemeral_reply_markup"]
+method = "editEphemeralMessageReplyMarkup"
+fallible = true
+bindings = { chat_id = { field = "message.chat.id" }, ephemeral_message_id = { field = "message.ephemeral_message_id" }, receiver_user_id = { field = "from.id" } }
+
+[shortcuts."Message.delete_ephemeral"]
+method = "deleteEphemeralMessage"
+fallible = true
+bindings = { chat_id = { field = "chat.id" }, ephemeral_message_id = { field = "ephemeral_message_id" } }
+
+[shortcuts."CallbackQuery.delete_ephemeral"]
+method = "deleteEphemeralMessage"
+fallible = true
+bindings = { chat_id = { field = "message.chat.id" }, ephemeral_message_id = { field = "message.ephemeral_message_id" }, receiver_user_id = { field = "from.id" } }

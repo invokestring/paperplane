@@ -1,0 +1,13 @@
+{
+  "business_connection_id": "sample",
+  "exclude_from_blockchain": false,
+  "exclude_limited_non_upgradable": false,
+  "exclude_limited_upgradable": false,
+  "exclude_saved": false,
+  "exclude_unique": false,
+  "exclude_unlimited": false,
+  "exclude_unsaved": false,
+  "limit": 1,
+  "offset": "sample",
+  "sort_by_price": false
+}

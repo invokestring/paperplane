@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    {
+      "text": "sample",
+      "type": "paragraph"
+    }
+  ],
+  "is_open": true,
+  "summary": "sample",
+  "type": "details"
+}

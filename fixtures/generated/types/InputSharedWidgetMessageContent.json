@@ -1,0 +1,29 @@
+{
+  "caption": "sample",
+  "caption_entities": [
+    {
+      "custom_emoji_id": "sample",
+      "date_time_format": "sample",
+      "language": "sample",
+      "length": 1,
+      "offset": 1,
+      "type": "mention",
+      "unix_time": 1,
+      "url": "https://example.org/sample",
+      "user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    }
+  ],
+  "chat_data": "sample",
+  "parse_mode": "HTML",
+  "show_caption_above_media": false,
+  "widget_id": "sample"
+}

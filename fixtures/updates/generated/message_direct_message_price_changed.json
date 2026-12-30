@@ -1,0 +1,14 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "direct_message_price_changed": {
+      "are_direct_messages_enabled": false
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

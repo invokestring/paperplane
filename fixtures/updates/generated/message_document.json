@@ -1,0 +1,15 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "document": {
+      "file_id": "sample",
+      "file_unique_id": "sample"
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

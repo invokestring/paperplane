@@ -1,0 +1,53 @@
+name: benchmark regression
+
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+    inputs:
+      record:
+        description: 'release version to record as the new baseline; empty compares against the committed one'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  parse-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - id: platform
+        run: |
+          triple="$(rustc -vV | sed -n 's/^host: //p')"
+          echo "triple=$triple" >> "$GITHUB_OUTPUT"
+          echo "release baseline: benches/baselines/$triple.json"
+          ls -l "benches/baselines/$triple.json" || true
+      - if: github.event_name != 'workflow_dispatch' || inputs.record == ''
+        run: cargo xtask bench --check
+      - if: github.event_name == 'workflow_dispatch' && inputs.record != ''
+        env:
+          VERSION: ${{ inputs.record }}
+        run: cargo xtask bench --record "$VERSION"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: parse-update-regression-${{ github.run_id }}
+          path: |
+            target/benchmarks
+            benches/baselines/${{ steps.platform.outputs.triple }}.json
+          if-no-files-found: warn

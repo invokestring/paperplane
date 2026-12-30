@@ -1,0 +1,45 @@
+{
+  "gift": {
+    "backdrop": {
+      "colors": {
+        "center_color": 1,
+        "edge_color": 1,
+        "symbol_color": 1,
+        "text_color": 1
+      },
+      "name": "sample",
+      "rarity_per_mille": 1
+    },
+    "base_name": "sample",
+    "gift_id": "sample",
+    "model": {
+      "name": "sample",
+      "rarity_per_mille": 1,
+      "sticker": {
+        "file_id": "sample",
+        "file_unique_id": "sample",
+        "height": 1,
+        "is_animated": false,
+        "is_video": false,
+        "type": "regular",
+        "width": 1
+      }
+    },
+    "name": "sample",
+    "number": 1,
+    "symbol": {
+      "name": "sample",
+      "rarity_per_mille": 1,
+      "sticker": {
+        "file_id": "sample",
+        "file_unique_id": "sample",
+        "height": 1,
+        "is_animated": false,
+        "is_video": false,
+        "type": "regular",
+        "width": 1
+      }
+    }
+  },
+  "type": "unique_gift"
+}

@@ -1,0 +1,34 @@
+---
+source: crates/paperplane-test/tests/transcript.rs
+expression: bot.transcript()
+---
+→ Иван: /catalog
+← sendMessage: Каталог:
+  [Кофе] [Чай]
+  [Сайт]
+→ Иван: [click] Чай
+← answerCallbackQuery (alert): Чай закончился
+→ Иван: [click] Кофе
+← answerCallbackQuery: Добавлено в корзину
+← editMessageText #2: Кофе в корзине
+  [Оформить]
+  [Сайт]
+→ Иван: /contact
+← sendMessage: Как с вами связаться?
+  ⌨ [Телефон] [Почта]
+  ⌨ [Не надо]
+→ Иван: Телефон
+← sendMessage ↩ #5 (HTML): <b>Спасибо!</b>
+  | Мы свяжемся с вами.
+  | Хорошего дня
+  ⌨ removed
+← deleteMessage #5
+→ Иван: /cat
+← sendChatAction {"action":"upload_photo"}
+← sendPhoto {"photo":"cat"}: Котик
+→ Иван: [photo]
+← sendMessage ↩ #9 (HTML): <b>Спасибо!</b>
+  | Мы свяжемся с вами.
+  | Хорошего дня
+  ⌨ removed
+← deleteMessage #9

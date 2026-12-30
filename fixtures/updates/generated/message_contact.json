@@ -1,0 +1,15 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "contact": {
+      "first_name": "sample",
+      "phone_number": "sample"
+    },
+    "date": 1,
+    "message_id": 1
+  },
+  "update_id": 1
+}

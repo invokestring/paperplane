@@ -1,0 +1,5 @@
+error: this scope requires chat_id
+ --> tests/ui/missing_scope_recipient.rs:4:5
+  |
+4 |     Start,
+  |     ^^^^^

@@ -1,0 +1,11 @@
+{
+  "address": "sample",
+  "foursquare_id": "sample",
+  "foursquare_type": "sample",
+  "google_place_id": "sample",
+  "google_place_type": "sample",
+  "latitude": 1.25,
+  "longitude": 1.25,
+  "title": "sample",
+  "type": "venue"
+}

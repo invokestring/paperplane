@@ -1,0 +1,7 @@
+{
+  "cache_time": 1,
+  "callback_query_id": "sample",
+  "show_alert": false,
+  "text": "sample",
+  "url": "https://example.org/sample"
+}

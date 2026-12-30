@@ -1,0 +1,33 @@
+{
+  "my_chat_member": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "from": {
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false
+    },
+    "new_chat_member": {
+      "is_anonymous": false,
+      "status": "creator",
+      "user": {
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false
+      }
+    },
+    "old_chat_member": {
+      "is_anonymous": false,
+      "status": "creator",
+      "user": {
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false
+      }
+    }
+  },
+  "update_id": 1
+}

@@ -1,0 +1,13 @@
+{
+  "blocks": [
+    {
+      "text": "sample",
+      "type": "paragraph"
+    }
+  ],
+  "has_checkbox": true,
+  "is_checked": true,
+  "label": "sample",
+  "type": "a",
+  "value": 1
+}

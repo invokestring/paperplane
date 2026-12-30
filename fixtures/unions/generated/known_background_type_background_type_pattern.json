@@ -1,0 +1,12 @@
+{
+  "document": {
+    "file_id": "sample",
+    "file_unique_id": "sample"
+  },
+  "fill": {
+    "color": 1,
+    "type": "solid"
+  },
+  "intensity": 1,
+  "type": "pattern"
+}

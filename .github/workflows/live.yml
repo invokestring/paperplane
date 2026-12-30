@@ -1,0 +1,41 @@
+name: nightly live Bot API smoke
+
+on:
+  schedule:
+    - cron: '5 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-bot-api-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check live smoke credentials
+        id: credentials
+        env:
+          PAPERPLANE_TEST_TOKEN: ${{ secrets.PAPERPLANE_TEST_TOKEN }}
+          PAPERPLANE_TEST_CHAT_ID: ${{ secrets.PAPERPLANE_TEST_CHAT_ID }}
+        run: python -B .github/scripts/live_smoke_gate.py
+      - if: steps.credentials.outputs.enabled == 'true'
+        uses: dtolnay/rust-toolchain@stable
+      - if: steps.credentials.outputs.enabled == 'true'
+        uses: Swatinem/rust-cache@v2
+      - name: Run live Bot API smoke
+        if: steps.credentials.outputs.enabled == 'true'
+        env:
+          PAPERPLANE_TEST_TOKEN: ${{ secrets.PAPERPLANE_TEST_TOKEN }}
+          PAPERPLANE_TEST_CHAT_ID: ${{ secrets.PAPERPLANE_TEST_CHAT_ID }}
+        run: cargo test -p paperplane-client --test live --locked -- --ignored --test-threads=1

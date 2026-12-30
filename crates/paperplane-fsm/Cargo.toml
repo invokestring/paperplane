@@ -1,0 +1,38 @@
+[package]
+name = "paperplane-fsm"
+description = "State storage and typed conversations for paperplane bots"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+redis = ["dep:redis"]
+postgres = ["dep:sqlx-core", "dep:sqlx-postgres"]
+sqlite = ["dep:rusqlite"]
+
+[dependencies]
+futures-util.workspace = true
+paperplane-client.workspace = true
+paperplane-dispatch.workspace = true
+paperplane-types.workspace = true
+redis = { workspace = true, optional = true }
+rusqlite = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sqlx-core = { workspace = true, optional = true }
+sqlx-postgres = { workspace = true, optional = true }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "sync"] }
+
+[dev-dependencies]
+paperplane-test.workspace = true
+testcontainers.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "test-util"] }
+
+[lints]
+workspace = true

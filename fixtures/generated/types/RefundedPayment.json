@@ -1,0 +1,7 @@
+{
+  "currency": "XTR",
+  "invoice_payload": "sample",
+  "provider_payment_charge_id": "sample",
+  "telegram_payment_charge_id": "sample",
+  "total_amount": 1
+}

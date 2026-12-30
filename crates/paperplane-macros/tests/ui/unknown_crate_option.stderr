@@ -1,0 +1,5 @@
+error: Unknown field: `krate`. Did you mean `crate`?
+ --> tests/ui/unknown_crate_option.rs:2:14
+  |
+2 | #[paperplane(krate = "paperplane")]
+  |              ^^^^^

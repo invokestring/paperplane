@@ -1,0 +1,12 @@
+{
+  "errors": [
+    {
+      "data_hash": "sample",
+      "field_name": "sample",
+      "message": "sample",
+      "source": "data",
+      "type": "sample"
+    }
+  ],
+  "user_id": 1
+}

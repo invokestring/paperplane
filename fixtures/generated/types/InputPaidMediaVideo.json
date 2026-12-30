@@ -1,0 +1,11 @@
+{
+  "cover": "sample",
+  "duration": 1,
+  "height": 1,
+  "media": "sample",
+  "start_timestamp": 1,
+  "supports_streaming": false,
+  "thumbnail": "sample",
+  "type": "video",
+  "width": 1
+}

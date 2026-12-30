@@ -1,0 +1,11 @@
+{
+  "exclude_from_blockchain": false,
+  "exclude_limited_non_upgradable": false,
+  "exclude_limited_upgradable": false,
+  "exclude_unique": false,
+  "exclude_unlimited": false,
+  "limit": 1,
+  "offset": "sample",
+  "sort_by_price": false,
+  "user_id": 1
+}

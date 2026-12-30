@@ -1,0 +1,8 @@
+{
+  "date": 1,
+  "sender_chat": {
+    "id": 1,
+    "type": "private"
+  },
+  "type": "chat"
+}

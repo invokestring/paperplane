@@ -1,0 +1,24 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "passport_data": {
+      "credentials": {
+        "data": "sample",
+        "hash": "sample",
+        "secret": "sample"
+      },
+      "data": [
+        {
+          "hash": "sample",
+          "type": "sample"
+        }
+      ]
+    }
+  },
+  "update_id": 1
+}

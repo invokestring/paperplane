@@ -1,0 +1,7 @@
+{
+  "allow_bot_chats": false,
+  "allow_channel_chats": false,
+  "allow_group_chats": false,
+  "allow_user_chats": false,
+  "query": "sample"
+}

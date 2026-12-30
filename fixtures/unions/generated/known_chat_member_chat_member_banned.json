@@ -1,0 +1,9 @@
+{
+  "status": "kicked",
+  "until_date": 1,
+  "user": {
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false
+  }
+}

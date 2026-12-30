@@ -1,0 +1,21 @@
+{
+  "poll": {
+    "allows_multiple_answers": false,
+    "allows_revoting": false,
+    "id": "sample",
+    "is_anonymous": false,
+    "is_closed": false,
+    "members_only": false,
+    "options": [
+      {
+        "persistent_id": "sample",
+        "text": "sample",
+        "voter_count": 1
+      }
+    ],
+    "question": "sample",
+    "total_voter_count": 1,
+    "type": "regular"
+  },
+  "update_id": 1
+}

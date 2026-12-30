@@ -1,0 +1,11 @@
+{
+  "purchased_paid_media": {
+    "from": {
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false
+    },
+    "paid_media_payload": "sample"
+  },
+  "update_id": 1
+}

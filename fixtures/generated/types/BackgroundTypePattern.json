@@ -1,0 +1,24 @@
+{
+  "document": {
+    "file_id": "sample",
+    "file_name": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample",
+    "mime_type": "sample",
+    "thumbnail": {
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "width": 1
+    }
+  },
+  "fill": {
+    "color": 1,
+    "type": "solid"
+  },
+  "intensity": 1,
+  "is_inverted": true,
+  "is_moving": true,
+  "type": "pattern"
+}

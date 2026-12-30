@@ -1,0 +1,9 @@
+{
+  "chat_id": 1,
+  "disable_edit_message": false,
+  "force": false,
+  "inline_message_id": "sample",
+  "message_id": 1,
+  "score": 1,
+  "user_id": 1
+}

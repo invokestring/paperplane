@@ -1,0 +1,34 @@
+[package]
+name = "paperplane-types"
+description = "Telegram Bot API types for the paperplane framework"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+chrono = ["dep:chrono"]
+time = ["dep:time"]
+
+[dependencies]
+chrono = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time = { workspace = true, optional = true }
+tokio = { workspace = true, features = ["io-util", "sync"] }
+
+[dev-dependencies]
+divan.workspace = true
+proptest.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[[bench]]
+name = "parse_update"
+harness = false
+
+[lints]
+workspace = true

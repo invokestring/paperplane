@@ -1,0 +1,13 @@
+{
+  "blocks": [
+    {
+      "text": "sample",
+      "type": "paragraph"
+    }
+  ],
+  "caption": {
+    "credit": "sample",
+    "text": "sample"
+  },
+  "type": "collage"
+}

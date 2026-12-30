@@ -1,0 +1,20 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "video_chat_participants_invited": {
+      "users": [
+        {
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false
+        }
+      ]
+    }
+  },
+  "update_id": 1
+}

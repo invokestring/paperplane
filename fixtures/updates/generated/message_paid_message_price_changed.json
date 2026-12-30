@@ -1,0 +1,14 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "paid_message_price_changed": {
+      "paid_message_star_count": 1
+    }
+  },
+  "update_id": 1
+}

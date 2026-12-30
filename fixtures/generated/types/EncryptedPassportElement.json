@@ -1,0 +1,41 @@
+{
+  "data": "sample",
+  "email": "sample",
+  "files": [
+    {
+      "file_date": 1,
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample"
+    }
+  ],
+  "front_side": {
+    "file_date": 1,
+    "file_id": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample"
+  },
+  "hash": "sample",
+  "phone_number": "sample",
+  "reverse_side": {
+    "file_date": 1,
+    "file_id": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample"
+  },
+  "selfie": {
+    "file_date": 1,
+    "file_id": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample"
+  },
+  "translation": [
+    {
+      "file_date": 1,
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample"
+    }
+  ],
+  "type": "sample"
+}

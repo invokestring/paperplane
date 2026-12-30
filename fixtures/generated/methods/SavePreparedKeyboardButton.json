@@ -1,0 +1,81 @@
+{
+  "button": {
+    "icon_custom_emoji_id": "sample",
+    "request_chat": {
+      "bot_administrator_rights": {
+        "can_change_info": false,
+        "can_delete_messages": false,
+        "can_delete_stories": false,
+        "can_edit_messages": false,
+        "can_edit_stories": false,
+        "can_invite_users": false,
+        "can_manage_chat": false,
+        "can_manage_direct_messages": false,
+        "can_manage_tags": false,
+        "can_manage_topics": false,
+        "can_manage_video_chats": false,
+        "can_pin_messages": false,
+        "can_post_messages": false,
+        "can_post_stories": false,
+        "can_promote_members": false,
+        "can_restrict_members": false,
+        "can_send_welcome_messages": false,
+        "is_anonymous": false
+      },
+      "bot_is_member": false,
+      "chat_has_username": false,
+      "chat_is_channel": false,
+      "chat_is_created": false,
+      "chat_is_forum": false,
+      "request_id": 1,
+      "request_photo": false,
+      "request_title": false,
+      "request_username": false,
+      "user_administrator_rights": {
+        "can_change_info": false,
+        "can_delete_messages": false,
+        "can_delete_stories": false,
+        "can_edit_messages": false,
+        "can_edit_stories": false,
+        "can_invite_users": false,
+        "can_manage_chat": false,
+        "can_manage_direct_messages": false,
+        "can_manage_tags": false,
+        "can_manage_topics": false,
+        "can_manage_video_chats": false,
+        "can_pin_messages": false,
+        "can_post_messages": false,
+        "can_post_stories": false,
+        "can_promote_members": false,
+        "can_restrict_members": false,
+        "can_send_welcome_messages": false,
+        "is_anonymous": false
+      }
+    },
+    "request_contact": false,
+    "request_location": false,
+    "request_managed_bot": {
+      "request_id": 1,
+      "suggested_name": "sample",
+      "suggested_username": "sample"
+    },
+    "request_poll": {
+      "type": "sample"
+    },
+    "request_users": {
+      "max_quantity": 1,
+      "request_id": 1,
+      "request_name": false,
+      "request_photo": false,
+      "request_username": false,
+      "user_is_bot": false,
+      "user_is_premium": false
+    },
+    "style": "danger",
+    "text": "sample",
+    "web_app": {
+      "url": "https://example.org/sample"
+    }
+  },
+  "user_id": 1
+}

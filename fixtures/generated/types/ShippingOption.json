@@ -1,0 +1,10 @@
+{
+  "id": "sample",
+  "prices": [
+    {
+      "amount": 1,
+      "label": "sample"
+    }
+  ],
+  "title": "sample"
+}

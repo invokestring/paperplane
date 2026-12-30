@@ -1,0 +1,21 @@
+{
+  "position": {
+    "corner_radius_percentage": 1.25,
+    "height_percentage": 1.25,
+    "rotation_angle": 1.25,
+    "width_percentage": 1.25,
+    "x_percentage": 1.25,
+    "y_percentage": 1.25
+  },
+  "type": {
+    "address": {
+      "city": "sample",
+      "country_code": "sample",
+      "state": "sample",
+      "street": "sample"
+    },
+    "latitude": 1.25,
+    "longitude": 1.25,
+    "type": "location"
+  }
+}

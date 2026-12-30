@@ -1,0 +1,109 @@
+{
+  "allow_paid_broadcast": false,
+  "caption": "sample",
+  "caption_entities": [
+    {
+      "custom_emoji_id": "sample",
+      "date_time_format": "sample",
+      "language": "sample",
+      "length": 1,
+      "offset": 1,
+      "type": "mention",
+      "unix_time": 1,
+      "url": "https://example.org/sample",
+      "user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    }
+  ],
+  "chat_data": "sample",
+  "chat_id": 1,
+  "disable_notification": false,
+  "message_effect_id": "sample",
+  "message_thread_id": 1,
+  "parse_mode": "HTML",
+  "protect_content": false,
+  "reply_markup": {
+    "force_reply": false,
+    "inline_keyboard": [
+      [
+        {
+          "callback_data": "sample",
+          "callback_game": {},
+          "copy_text": {
+            "text": "sample"
+          },
+          "disabled": {},
+          "icon_custom_emoji_id": "sample",
+          "login_url": {
+            "bot_username": "sample",
+            "forward_text": "sample",
+            "request_write_access": false,
+            "url": "https://example.org/sample"
+          },
+          "pay": false,
+          "style": "danger",
+          "switch_inline_query": "sample",
+          "switch_inline_query_chosen_chat": {
+            "allow_bot_chats": false,
+            "allow_channel_chats": false,
+            "allow_group_chats": false,
+            "allow_user_chats": false,
+            "query": "sample"
+          },
+          "switch_inline_query_current_chat": "sample",
+          "text": "sample",
+          "url": "https://example.org/sample",
+          "web_app": {
+            "url": "https://example.org/sample"
+          }
+        }
+      ]
+    ]
+  },
+  "reply_parameters": {
+    "allow_sending_without_reply": false,
+    "chat_id": 1,
+    "checklist_task_id": 1,
+    "ephemeral_message_id": 1,
+    "message_id": 1,
+    "poll_option_id": "sample",
+    "quote": "sample",
+    "quote_entities": [
+      {
+        "custom_emoji_id": "sample",
+        "date_time_format": "sample",
+        "language": "sample",
+        "length": 1,
+        "offset": 1,
+        "type": "mention",
+        "unix_time": 1,
+        "url": "https://example.org/sample",
+        "user": {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        }
+      }
+    ],
+    "quote_parse_mode": "HTML",
+    "quote_position": 1,
+    "quote_rich_texts": [
+      "sample"
+    ]
+  },
+  "show_caption_above_media": false,
+  "widget_id": "sample"
+}

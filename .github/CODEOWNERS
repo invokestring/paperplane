@@ -1,0 +1,6 @@
+/.github/ @invokestring
+/SECURITY.md @invokestring
+/docs/architecture.md @invokestring
+/docs/versioning.md @invokestring
+/examples/ @invokestring
+/codegen/ @invokestring

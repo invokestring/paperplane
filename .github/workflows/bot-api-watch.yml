@@ -1,0 +1,58 @@
+name: Bot API watch
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bot-api-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install --locked cargo-deny
+      - name: Fetch and validate new Bot API
+        id: watch
+        env:
+          CARGO_INCREMENTAL: '0'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: python -B .github/scripts/bot_api_watch.py
+      - name: Open or update Bot API pull request
+        if: ${{ always() && steps.watch.outputs.changed == 'true' }}
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.BOT_API_WATCH_TOKEN || github.token }}
+          title: Bot API ${{ steps.watch.outputs.new_version }}
+          body-path: ${{ steps.watch.outputs.body_path }}
+          branch: bot-api/${{ steps.watch.outputs.new_version }}
+          commit-message: 'Bot API ${{ steps.watch.outputs.new_version }}'
+          labels: bot-api
+          add-paths: |
+            spec/
+            crates/
+            fixtures/
+            CHANGELOG.md
+      - name: Preserve complete watcher log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bot-api-watch-${{ github.run_id }}
+          path: target/bot-api-watch/
+          if-no-files-found: error

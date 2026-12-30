@@ -1,0 +1,9 @@
+{
+  "is_dark": false,
+  "is_flipped": false,
+  "reaction_type": {
+    "emoji": "❤",
+    "type": "emoji"
+  },
+  "type": "suggested_reaction"
+}

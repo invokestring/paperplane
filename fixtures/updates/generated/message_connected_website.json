@@ -1,0 +1,12 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "connected_website": "sample",
+    "date": 1,
+    "message_id": 1
+  },
+  "update_id": 1
+}

@@ -1,0 +1,30 @@
+{
+  "boost": {
+    "add_date": 1,
+    "boost_id": "sample",
+    "expiration_date": 1,
+    "source": {
+      "source": "premium",
+      "user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    }
+  },
+  "chat": {
+    "first_name": "sample",
+    "id": 1,
+    "is_direct_messages": true,
+    "is_forum": true,
+    "last_name": "sample",
+    "title": "sample",
+    "type": "private",
+    "username": "sample"
+  }
+}

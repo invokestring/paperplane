@@ -1,0 +1,22 @@
+{
+  "creates_join_request": false,
+  "creator": {
+    "added_to_attachment_menu": true,
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false,
+    "is_premium": true,
+    "language_code": "sample",
+    "last_name": "sample",
+    "username": "sample"
+  },
+  "expire_date": 1,
+  "invite_link": "sample",
+  "is_primary": false,
+  "is_revoked": false,
+  "member_limit": 1,
+  "name": "sample",
+  "pending_join_request_count": 1,
+  "subscription_period": 1,
+  "subscription_price": 1
+}

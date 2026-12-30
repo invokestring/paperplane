@@ -1,0 +1,5 @@
+error: crate must be a module path without generic arguments
+ --> tests/ui/generic_crate_path.rs:2:22
+  |
+2 | #[paperplane(crate = "paperplane::<u8>")]
+  |                      ^^^^^^^^^^^^^^^^^^

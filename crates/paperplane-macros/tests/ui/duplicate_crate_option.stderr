@@ -1,0 +1,5 @@
+error: Duplicate field `crate`
+ --> tests/ui/duplicate_crate_option.rs:2:36
+  |
+2 | #[paperplane(crate = "paperplane", crate = "paperplane_dispatch")]
+  |                                    ^^^^^

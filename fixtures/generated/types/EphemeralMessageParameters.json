@@ -1,0 +1,5 @@
+{
+  "callback_query_id": "sample",
+  "receiver_user_id": 1,
+  "replace_callback_query_message": false
+}

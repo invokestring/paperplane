@@ -1,0 +1,24 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "proximity_alert_triggered": {
+      "distance": 1,
+      "traveler": {
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false
+      },
+      "watcher": {
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false
+      }
+    }
+  },
+  "update_id": 1
+}

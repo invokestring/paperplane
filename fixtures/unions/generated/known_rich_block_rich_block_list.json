@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "blocks": [
+        {
+          "text": "sample",
+          "type": "paragraph"
+        }
+      ],
+      "label": "sample"
+    }
+  ],
+  "type": "list"
+}

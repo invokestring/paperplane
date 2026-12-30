@@ -1,0 +1,11 @@
+{
+  "photo": [
+    {
+      "file_id": "sample",
+      "file_unique_id": "sample",
+      "height": 1,
+      "width": 1
+    }
+  ],
+  "type": "photo"
+}

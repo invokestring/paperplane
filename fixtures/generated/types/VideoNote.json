@@ -1,0 +1,14 @@
+{
+  "duration": 1,
+  "file_id": "sample",
+  "file_size": 1,
+  "file_unique_id": "sample",
+  "length": 1,
+  "thumbnail": {
+    "file_id": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample",
+    "height": 1,
+    "width": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "opening_hours": [
+    {
+      "closing_minute": 1,
+      "opening_minute": 1
+    }
+  ],
+  "time_zone_name": "sample"
+}

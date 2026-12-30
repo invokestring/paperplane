@@ -1,0 +1,13 @@
+{
+  "source": "gift_code",
+  "user": {
+    "added_to_attachment_menu": true,
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false,
+    "is_premium": true,
+    "language_code": "sample",
+    "last_name": "sample",
+    "username": "sample"
+  }
+}

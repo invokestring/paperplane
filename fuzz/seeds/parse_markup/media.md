@@ -1,0 +1,1 @@
+[text](https://example.com) ![😀](tg://emoji?id=5368324170671202286) ![t](tg://time?unix=1700000000&format=wD)

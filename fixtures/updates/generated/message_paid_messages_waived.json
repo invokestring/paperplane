@@ -1,0 +1,12 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "paid_messages_waived": {}
+  },
+  "update_id": 1
+}

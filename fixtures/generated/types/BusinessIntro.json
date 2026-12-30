@@ -1,0 +1,37 @@
+{
+  "message": "sample",
+  "sticker": {
+    "custom_emoji_id": "sample",
+    "emoji": "sample",
+    "file_id": "sample",
+    "file_size": 1,
+    "file_unique_id": "sample",
+    "height": 1,
+    "is_animated": false,
+    "is_video": false,
+    "mask_position": {
+      "point": "sample",
+      "scale": 1.25,
+      "x_shift": 1.25,
+      "y_shift": 1.25
+    },
+    "needs_repainting": true,
+    "premium_animation": {
+      "file_id": "sample",
+      "file_path": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample"
+    },
+    "set_name": "sample",
+    "thumbnail": {
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "width": 1
+    },
+    "type": "regular",
+    "width": 1
+  },
+  "title": "sample"
+}

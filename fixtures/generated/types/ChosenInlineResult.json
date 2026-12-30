@@ -1,0 +1,23 @@
+{
+  "from": {
+    "added_to_attachment_menu": true,
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false,
+    "is_premium": true,
+    "language_code": "sample",
+    "last_name": "sample",
+    "username": "sample"
+  },
+  "inline_message_id": "sample",
+  "location": {
+    "heading": 1,
+    "horizontal_accuracy": 1.25,
+    "latitude": 1.25,
+    "live_period": 1,
+    "longitude": 1.25,
+    "proximity_alert_radius": 1
+  },
+  "query": "sample",
+  "result_id": "sample"
+}

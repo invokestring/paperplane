@@ -1,0 +1,18 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "managed_bot_created": {
+      "bot": {
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false
+      }
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

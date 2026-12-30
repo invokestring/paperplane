@@ -1,0 +1,28 @@
+services:
+  redis:
+    image: redis:7.2.13-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 15
+    mem_limit: 256m
+  soak:
+    build:
+      context: ..
+      dockerfile: load/Dockerfile.soak
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_URL: redis://redis:6379/
+      SOAK_SECONDS: ${SOAK_SECONDS:-86400}
+      SOAK_WARMUP_SECONDS: ${SOAK_WARMUP_SECONDS:-600}
+      SOAK_WINDOW_SECONDS: ${SOAK_WINDOW_SECONDS:-60}
+      SOAK_RATE: ${SOAK_RATE:-100}
+      SOAK_CONNECTIONS: ${SOAK_CONNECTIONS:-8}
+      SOAK_REPORT: /reports/windows.jsonl
+    volumes:
+      - ../target/soak:/reports
+    mem_limit: 512m

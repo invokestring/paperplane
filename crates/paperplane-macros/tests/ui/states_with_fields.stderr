@@ -1,0 +1,5 @@
+error: States variants must be unit variants; store data in Fsm<S, D>
+ --> tests/ui/states_with_fields.rs:2:19
+  |
+2 | enum Signup { Name(String) }
+  |                   ^^^^^^^^

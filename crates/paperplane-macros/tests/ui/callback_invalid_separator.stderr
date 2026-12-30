@@ -1,0 +1,5 @@
+error: callback separator must be nonempty
+ --> tests/ui/callback_invalid_separator.rs:3:8
+  |
+3 | struct Payload { id: u32 }
+  |        ^^^^^^^

@@ -1,0 +1,5 @@
+error: rest is only supported on the last command field
+ --> tests/ui/rest_not_last.rs:4:27
+  |
+4 |     Send(#[command(rest)] String, u32),
+  |                           ^^^^^^

@@ -1,0 +1,5 @@
+error: BotCommands can only be derived for an enum
+ --> tests/ui/unsupported_receiver.rs:2:8
+  |
+2 | struct Command;
+  |        ^^^^^^^

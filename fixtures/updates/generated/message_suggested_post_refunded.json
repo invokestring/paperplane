@@ -1,0 +1,14 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "suggested_post_refunded": {
+      "reason": "post_deleted"
+    }
+  },
+  "update_id": 1
+}

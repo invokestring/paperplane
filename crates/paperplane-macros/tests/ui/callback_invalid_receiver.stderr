@@ -1,0 +1,5 @@
+error: CallbackData can only be derived for a struct or enum
+ --> tests/ui/callback_invalid_receiver.rs:3:7
+  |
+3 | union Payload { id: u32, value: u64 }
+  |       ^^^^^^^

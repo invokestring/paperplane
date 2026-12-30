@@ -1,0 +1,16 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "ton_wallet_transfer": {
+      "amount": "sample",
+      "peer_address": "sample",
+      "transaction_id": "sample"
+    }
+  },
+  "update_id": 1
+}

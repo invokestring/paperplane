@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["cargo"],
+  "schedule": ["* * * * 1"],
+  "constraints": {
+    "rust": "1.94"
+  },
+  "constraintsFiltering": "strict",
+  "packageRules": [
+    {
+      "matchManagers": ["cargo"],
+      "matchDepNames": ["sqlx-core", "sqlx-postgres"],
+      "groupName": "SQLx PostgreSQL"
+    }
+  ]
+}

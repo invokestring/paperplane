@@ -1,0 +1,23 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "game": {
+      "description": "sample",
+      "photo": [
+        {
+          "file_id": "sample",
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "title": "sample"
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

@@ -1,0 +1,6 @@
+{
+  "type": "fragment",
+  "withdrawal_state": {
+    "type": "pending"
+  }
+}

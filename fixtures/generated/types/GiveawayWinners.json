@@ -1,0 +1,34 @@
+{
+  "additional_chat_count": 1,
+  "chat": {
+    "first_name": "sample",
+    "id": 1,
+    "is_direct_messages": true,
+    "is_forum": true,
+    "last_name": "sample",
+    "title": "sample",
+    "type": "private",
+    "username": "sample"
+  },
+  "giveaway_message_id": 1,
+  "only_new_members": true,
+  "premium_subscription_month_count": 1,
+  "prize_description": "sample",
+  "prize_star_count": 1,
+  "unclaimed_prize_count": 1,
+  "was_refunded": true,
+  "winner_count": 1,
+  "winners": [
+    {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    }
+  ],
+  "winners_selection_date": 1
+}

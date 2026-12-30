@@ -1,0 +1,17 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "refunded_payment": {
+      "currency": "XTR",
+      "invoice_payload": "sample",
+      "telegram_payment_charge_id": "sample",
+      "total_amount": 1
+    }
+  },
+  "update_id": 1
+}

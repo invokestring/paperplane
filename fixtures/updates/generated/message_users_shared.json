@@ -1,0 +1,19 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "users_shared": {
+      "request_id": 1,
+      "users": [
+        {
+          "user_id": 1
+        }
+      ]
+    }
+  },
+  "update_id": 1
+}

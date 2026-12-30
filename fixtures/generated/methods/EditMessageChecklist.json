@@ -1,0 +1,100 @@
+{
+  "business_connection_id": "sample",
+  "chat_id": 1,
+  "checklist": {
+    "others_can_add_tasks": false,
+    "others_can_mark_tasks_as_done": false,
+    "parse_mode": "HTML",
+    "tasks": [
+      {
+        "id": 1,
+        "parse_mode": "HTML",
+        "text": "sample",
+        "text_entities": [
+          {
+            "custom_emoji_id": "sample",
+            "date_time_format": "sample",
+            "language": "sample",
+            "length": 1,
+            "offset": 1,
+            "type": "mention",
+            "unix_time": 1,
+            "url": "https://example.org/sample",
+            "user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            }
+          }
+        ]
+      }
+    ],
+    "title": "sample",
+    "title_entities": [
+      {
+        "custom_emoji_id": "sample",
+        "date_time_format": "sample",
+        "language": "sample",
+        "length": 1,
+        "offset": 1,
+        "type": "mention",
+        "unix_time": 1,
+        "url": "https://example.org/sample",
+        "user": {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        }
+      }
+    ]
+  },
+  "message_id": 1,
+  "reply_markup": {
+    "force_reply": false,
+    "inline_keyboard": [
+      [
+        {
+          "callback_data": "sample",
+          "callback_game": {},
+          "copy_text": {
+            "text": "sample"
+          },
+          "disabled": {},
+          "icon_custom_emoji_id": "sample",
+          "login_url": {
+            "bot_username": "sample",
+            "forward_text": "sample",
+            "request_write_access": false,
+            "url": "https://example.org/sample"
+          },
+          "pay": false,
+          "style": "danger",
+          "switch_inline_query": "sample",
+          "switch_inline_query_chosen_chat": {
+            "allow_bot_chats": false,
+            "allow_channel_chats": false,
+            "allow_group_chats": false,
+            "allow_user_chats": false,
+            "query": "sample"
+          },
+          "switch_inline_query_current_chat": "sample",
+          "text": "sample",
+          "url": "https://example.org/sample",
+          "web_app": {
+            "url": "https://example.org/sample"
+          }
+        }
+      ]
+    ]
+  }
+}

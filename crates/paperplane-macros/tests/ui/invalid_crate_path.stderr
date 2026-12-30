@@ -1,0 +1,5 @@
+error: Unknown value: `not a Rust path`
+ --> tests/ui/invalid_crate_path.rs:2:22
+  |
+2 | #[paperplane(crate = "not a Rust path")]
+  |                      ^^^^^^^^^^^^^^^^^

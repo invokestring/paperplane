@@ -1,0 +1,16 @@
+{
+  "author_signature": "sample",
+  "chat": {
+    "first_name": "sample",
+    "id": 1,
+    "is_direct_messages": true,
+    "is_forum": true,
+    "last_name": "sample",
+    "title": "sample",
+    "type": "private",
+    "username": "sample"
+  },
+  "date": 1,
+  "message_id": 1,
+  "type": "channel"
+}

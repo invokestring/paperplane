@@ -1,0 +1,15 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "location": {
+      "latitude": 1.25,
+      "longitude": 1.25
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

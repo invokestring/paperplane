@@ -1,0 +1,15 @@
+{
+  "from_attachment_menu": false,
+  "from_request": false,
+  "inviter": {
+    "added_to_attachment_menu": true,
+    "first_name": "sample",
+    "id": 1,
+    "is_bot": false,
+    "is_premium": true,
+    "language_code": "sample",
+    "last_name": "sample",
+    "username": "sample"
+  },
+  "web_app_name": "sample"
+}

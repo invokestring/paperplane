@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>paperplane — a Telegram bot framework for Rust</title>
+<meta name="description" content="paperplane is a Telegram bot framework for Rust: the whole Bot API generated from the specification, a dispatcher with filters and extractors, FSM and scenes, formatting without escaping, webhooks and a test kit.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="wordmark">paperplane ✈️</span>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#comparison">Comparison</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#docs">Docs</a></li>
+        <li><a href="../index.html" hreflang="ru" lang="ru">Русский</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Telegram bots in Rust, without the trade-offs</h1>
+    <p class="lede">Everything the Bot API has, available at once: types and methods are generated
+    from the specification. Handlers are plain <code>async fn</code>s, formatted text is built from
+    entities with no escaping, and state, webhooks and tests come in the box.</p>
+    <p class="badges">
+      <svg class="badge" xmlns="http://www.w3.org/2000/svg" width="146" height="22" viewBox="0 0 146 22" role="img" aria-label="Bot API 10.5">
+        <title>Bot API 10.5</title>
+        <clipPath id="badge-clip"><rect width="146" height="22" rx="4"/></clipPath>
+        <g clip-path="url(#badge-clip)">
+          <rect width="86" height="22" fill="#333c4a"/>
+          <rect x="86" width="60" height="22" fill="#16705a"/>
+        </g>
+        <g fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">
+          <text x="12" y="15">Bot API</text>
+          <text x="99" y="15">10.5</text>
+        </g>
+      </svg>
+      <span class="chip">426 types · 194 methods</span>
+      <span class="chip">Rust 2024 · MSRV 1.94</span>
+      <span class="chip">MIT OR Apache-2.0</span>
+    </p>
+    <p class="note">Version 1.1 adds support for Bot API 10.5.
+    <a href="https://crates.io/crates/paperplane-tg">Package on crates.io</a> ·
+    <a href="https://docs.rs/paperplane-tg/1.1.0/paperplane/">API reference</a></p>
+  </div>
+</header>
+
+<section id="echo">
+  <div class="wrap">
+    <h2>A whole echo bot</h2>
+    <figure>
+<pre><code>use paperplane::prelude::*;
+
+#[tokio::main]
+async fn main() -&gt; paperplane::Result&lt;()&gt; {
+    let bot = Bot::from_env()?;
+    Dispatcher::new(router()).run_polling(bot).await?;
+    Ok(())
+}
+
+fn router() -&gt; Router {
+    Router::new().message(any(), echo)
+}
+
+async fn echo(msg: Ctx&lt;Message&gt;) -&gt; HandlerResult {
+    msg.copy_to(msg.chat.id).await?;
+    Ok(())
+}</code></pre>
+      <figcaption>This is <code>examples/01_echo.rs</code> in full. It compiles and is covered by
+      tests together with the other 24 examples.</figcaption>
+    </figure>
+    <p>The package is <code>paperplane-tg</code>; in code the crate is
+    <code>paperplane</code>:</p>
+<pre><code>[dependencies]
+paperplane-tg = "1.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }</code></pre>
+    <p class="note">From a checkout of the repository, replace the version with a path to
+    <code>crates/paperplane-tg</code>.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What is inside</h2>
+    <ul class="cards">
+      <li>
+        <h3>The Bot API from its specification</h3>
+        <p>426 types and 194 methods of Bot API 10.5 are produced by a generator from the snapshot
+        in <code>spec/</code>. Repository gates check that every type, field and parameter is
+        present, so the code cannot quietly fall behind Telegram.</p>
+      </li>
+      <li>
+        <h3>Handlers are plain <code>async fn</code>s</h3>
+        <p>The arguments are extractors: <code>Ctx&lt;Message&gt;</code>, <code>Text</code>,
+        <code>User</code>, <code>Data&lt;T&gt;</code>, state. No DI DSL and no attribute above the
+        function.</p>
+      </li>
+      <li>
+        <h3>Names match the Bot API</h3>
+        <p><code>send_message</code>, <code>reply_markup</code>,
+        <code>message_thread_id</code> — exactly as in Telegram's documentation, in snake_case.
+        The single exception: the field <code>type</code> is called <code>kind</code>.</p>
+      </li>
+      <li>
+        <h3>Formatting without escaping</h3>
+        <p><code>text![bold(name)]</code> builds entities with correct UTF-16 offsets. There is no
+        <code>parse_mode</code> to set and nothing for user input to break.</p>
+      </li>
+      <li>
+        <h3>State: FSM and scenes</h3>
+        <p><code>#[derive(States)]</code>, <code>Fsm&lt;S, D&gt;</code>, routes by state, scenes
+        with transitions. Storage options: in memory, SQLite, Redis and PostgreSQL.</p>
+      </li>
+      <li>
+        <h3>Ready for production</h3>
+        <p>Webhook on axum, several bots in one dispatcher, throttling that respects Telegram's
+        limits, broadcasts with a report, metrics, per-chat update order, graceful shutdown.</p>
+      </li>
+      <li>
+        <h3>Tests with no network and no token</h3>
+        <p><code>chat.send("/start")</code>, <code>chat.click("Buy")</code>,
+        <code>expect_message()</code> — a dialog with a fake Telegram. The whole conversation can
+        be pinned down as a transcript snapshot.</p>
+      </li>
+      <li>
+        <h3>A new Telegram does not break it</h3>
+        <p>Unknown fields are ignored, unknown variants land in <code>Unknown</code>, and growing
+        public enums are <code>#[non_exhaustive]</code>. <code>unsafe</code> is forbidden across
+        the workspace.</p>
+      </li>
+      <li>
+        <h3>Typed commands</h3>
+        <p>Define commands and their arguments in one enum.
+        <code>#[derive(BotCommands)]</code> provides argument parsing,
+        help text and a command menu for Telegram.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <h2>Comparison with the alternatives</h2>
+    <p>The paperplane column describes this repository. For the other projects only the rows we are
+    confident about are filled in; “—” means “we make no claim”, not “no”. Check their own
+    documentation, which changes. See the separate
+    <a href="../../README.md#benchmarks">JSON parsing benchmarks for paperplane, teloxide and aiogram</a>.</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Comparison table">
+      <table>
+        <caption>As of 11 November 2026.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Property</th>
+            <th scope="col">paperplane</th>
+            <th scope="col">teloxide</th>
+            <th scope="col">frankenstein</th>
+            <th scope="col">aiogram 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Language</th>
+            <td>Rust</td>
+            <td>Rust</td>
+            <td>Rust</td>
+            <td>Python</td>
+          </tr>
+          <tr>
+            <th scope="row">Types and methods generated from the Bot API specification</th>
+            <td>yes, from the <code>spec/</code> snapshot</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Dispatcher with routers and filters</th>
+            <td>yes</td>
+            <td>yes</td>
+            <td>no</td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <th scope="row">Derive for commands</th>
+            <td><code>#[derive(BotCommands)]</code></td>
+            <td><code>#[derive(BotCommands)]</code></td>
+            <td>no</td>
+            <td><code>Command</code> filter</td>
+          </tr>
+          <tr>
+            <th scope="row">Typed callback data</th>
+            <td><code>#[derive(CallbackData)]</code></td>
+            <td>—</td>
+            <td>no</td>
+            <td><code>CallbackData</code></td>
+          </tr>
+          <tr>
+            <th scope="row">FSM with state storages</th>
+            <td>yes: memory, Redis, Postgres</td>
+            <td>yes: dialogues with storages</td>
+            <td>no</td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <th scope="row">Scenes</th>
+            <td>yes</td>
+            <td>—</td>
+            <td>no</td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <th scope="row">Entity builder for markup, no <code>parse_mode</code></th>
+            <td><code>text!</code></td>
+            <td>—</td>
+            <td>no</td>
+            <td><code>utils.formatting</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Webhook server included</th>
+            <td>yes, on axum</td>
+            <td>yes</td>
+            <td>no</td>
+            <td>yes, on aiohttp</td>
+          </tr>
+          <tr>
+            <th scope="row">Throttling for Telegram's limits</th>
+            <td>yes, feature <code>throttle</code></td>
+            <td>yes</td>
+            <td>no</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Localization included</th>
+            <td>Fluent, keys checked at compile time</td>
+            <td>—</td>
+            <td>no</td>
+            <td>gettext</td>
+          </tr>
+          <tr>
+            <th scope="row">Test kit with dialogs included</th>
+            <td><code>paperplane-test</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">An album arrives as one event</th>
+            <td>yes</td>
+            <td>—</td>
+            <td>no</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Unknown fields and variants do not break the bot</th>
+            <td><code>Unknown</code> and <code>#[non_exhaustive]</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">frankenstein is, by design, a Bot API client: types and methods without a
+    dispatcher, state or a webhook server, which is why those rows say “no” rather than “—”.</p>
+  </div>
+</section>
+
+<section id="benchmarks">
+  <div class="wrap">
+    <h2>Benchmarks</h2>
+    <p>Every number below comes from a local run in this repository, reproducible with
+    <code>cargo xtask bench</code> and <code>cargo xtask load</code>. They describe one machine and
+    one mode and are not a threshold for other hardware or compilers. We did not measure other
+    frameworks.</p>
+
+    <h3>Dispatcher</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Table: dispatcher benchmark">
+      <table>
+        <caption>divan, release, 1000 samples of 100 iterations, single-threaded runtime with no
+        network (MockTransport). x86_64-pc-windows-msvc, rustc 1.98.1, 11 November 2026. Source:
+        <code>benches/README.md</code>.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Scenario</th>
+            <th scope="col">Median</th>
+            <th scope="col">Updates/s at the median</th>
+            <th scope="col">Allocations per update</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Router, 1 route</th>
+            <td class="num">5.754 µs</td>
+            <td class="num">173,700</td>
+            <td class="num">9</td>
+          </tr>
+          <tr>
+            <th scope="row">Router, first of 100</th>
+            <td class="num">5.559 µs</td>
+            <td class="num">179,800</td>
+            <td class="num">9</td>
+          </tr>
+          <tr>
+            <th scope="row">Router, last of 100</th>
+            <td class="num">13.97 µs</td>
+            <td class="num">71,550</td>
+            <td class="num">108</td>
+          </tr>
+          <tr>
+            <th scope="row">Router, no match among 100</th>
+            <td class="num">8.28 µs</td>
+            <td class="num">120,700</td>
+            <td class="num">102</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>Dispatcher::feed</code>, last of 100</th>
+            <td class="num">16.43 µs</td>
+            <td class="num">60,860</td>
+            <td class="num">112</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Webhook under load</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Table: webhook load test">
+      <table>
+        <caption>Windows 11, release, 10,000 updates per second in an open model over keep-alive
+        connections; generator and server on the same machine.
+        <a href="../../docs/book/en/src/performance.md">Methodology</a>.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Run</th>
+            <th scope="col">Updates</th>
+            <th scope="col">Errors</th>
+            <th scope="col">Service time p50 / p99 / max</th>
+            <th scope="col">Memory: idle / peak / end</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">30 s</th>
+            <td class="num">300,000</td>
+            <td class="num">0</td>
+            <td class="num">0.99 / 2.18 / 4.18 ms</td>
+            <td class="num">9 / 17 / 14 MiB</td>
+          </tr>
+          <tr>
+            <th scope="row">120 s</th>
+            <td class="num">1,200,000</td>
+            <td class="num">0</td>
+            <td class="num">0.95 / 2.15 / 5.15 ms</td>
+            <td class="num">9 / 17 / 14 MiB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">“Service time” is measured from the actual write of the request to the
+    response. Latency against the planned schedule in the same runs was about 14.7 ms at p99 and is
+    almost entirely the granularity of the generator's timer on Windows (around 15.6 ms). The
+    memory peak is the same for 300 thousand and 1.2 million updates — there is no growth.</p>
+
+    <h3>Parsing an incoming update</h3>
+    <div class="scroll" role="region" tabindex="0" aria-label="Table: update parsing benchmark">
+      <table>
+        <caption>divan, release, 1000 samples of 100 iterations over verified fixtures.
+        x86_64-pc-windows-msvc, rustc 1.98.1, AMD Ryzen 7 5700X, 10 November 2026. Source:
+        <code>benches/README.md</code>.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fixture</th>
+            <th scope="col">Median</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">callback_query</th><td class="num">1.652 µs</td></tr>
+          <tr><th scope="row">text</th><td class="num">3.342 µs</td></tr>
+          <tr><th scope="row">photo</th><td class="num">4.411 µs</td></tr>
+          <tr><th scope="row">unknown</th><td class="num">541.7 ns</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">On the same platform <code>Update</code> takes 40 bytes and
+    <code>UpdateKind</code> 32 bytes; size tests cap them at 64 and 56 bytes.</p>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <h2>Documentation and examples</h2>
+    <p>The links point at files of the repository next to this site.</p>
+    <ul class="links">
+      <li><a href="../../docs/book/en/src/SUMMARY.md">The book</a> — concepts, operations,
+      testing, migration</li>
+      <li><a href="../../docs/book/ru/src/SUMMARY.md">Книга на русском</a></li>
+      <li><a href="../../docs/book/en/src/quick-start.md">Quick start</a> — the first bot</li>
+      <li><a href="../../examples/README.md">Tested examples</a> — from an echo bot to a local
+      Bot API server</li>
+      <li><a href="../../docs/guide.md">Reference guide</a> (Russian)</li>
+      <li><a href="../../CONTRIBUTING.md">Contributing</a> (Russian)</li>
+      <li><a href="../../benches/README.md">Benchmarks</a> — how they are run (Russian)</li>
+      <li><a href="../../CHANGELOG.md">CHANGELOG</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>paperplane — a Telegram bot framework for Rust. Licensed MIT OR Apache-2.0, at your
+    option.</p>
+    <p>The numbers on this page come from measurements and files in this repository. The Bot API version comes from
+    <code>spec/bot-api.json</code>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

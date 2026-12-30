@@ -1,0 +1,129 @@
+[package]
+name = "paperplane-fuzz"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+arbitrary.workspace = true
+axum.workspace = true
+hmac.workspace = true
+libfuzzer-sys.workspace = true
+paperplane-client.workspace = true
+paperplane-dispatch = { workspace = true, features = ["webhook"] }
+paperplane-macros.workspace = true
+paperplane-test.workspace = true
+paperplane-types.workspace = true
+paperplane-utils.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["rt"] }
+tower.workspace = true
+url.workspace = true
+
+[workspace]
+members = ["."]
+resolver = "3"
+
+[workspace.dependencies]
+arbitrary = "1.5.0"
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+hmac = "0.13.0"
+libfuzzer-sys = "0.4.13"
+paperplane-client = { path = "../crates/paperplane-client", version = "1.1.0", default-features = false }
+paperplane-dispatch = { path = "../crates/paperplane-dispatch", version = "1.1.0" }
+paperplane-macros = { path = "../crates/paperplane-macros", version = "1.1.0" }
+paperplane-test = { path = "../crates/paperplane-test", default-features = false, features = ["dispatch"] }
+paperplane-types = { path = "../crates/paperplane-types", version = "1.1.0" }
+paperplane-utils = { path = "../crates/paperplane-utils", version = "1.1.0" }
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+sha2 = "0.11.1"
+tokio = "1.54.1"
+tower = { version = "0.5.3", features = ["util"] }
+url = "2.5.9"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+
+[lib]
+name = "paperplane_fuzz"
+path = "src/lib.rs"
+
+[[bin]]
+name = "parse_update"
+path = "fuzz_targets/parse_update.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_markup"
+path = "fuzz_targets/parse_markup.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "render_entities"
+path = "fuzz_targets/render_entities.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_command"
+path = "fuzz_targets/parse_command.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "callback_data"
+path = "fuzz_targets/callback_data.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "deep_link"
+path = "fuzz_targets/deep_link.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "init_data"
+path = "fuzz_targets/init_data.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "webhook_request"
+path = "fuzz_targets/webhook_request.rs"
+test = false
+doc = false
+bench = false
+
+[lints]
+workspace = true

@@ -1,0 +1,11 @@
+[book]
+title = "The paperplane book"
+description = "A Telegram bot framework for Rust"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "../../../target/book/en"
+create-missing = false
+
+[output.html]

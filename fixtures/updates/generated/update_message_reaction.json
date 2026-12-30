@@ -1,0 +1,23 @@
+{
+  "message_reaction": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_id": 1,
+    "new_reaction": [
+      {
+        "emoji": "❤",
+        "type": "emoji"
+      }
+    ],
+    "old_reaction": [
+      {
+        "emoji": "❤",
+        "type": "emoji"
+      }
+    ]
+  },
+  "update_id": 1
+}

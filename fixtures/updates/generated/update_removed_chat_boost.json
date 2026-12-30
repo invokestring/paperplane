@@ -1,0 +1,19 @@
+{
+  "removed_chat_boost": {
+    "boost_id": "sample",
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "remove_date": 1,
+    "source": {
+      "source": "premium",
+      "user": {
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false
+      }
+    }
+  },
+  "update_id": 1
+}

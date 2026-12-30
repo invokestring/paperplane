@@ -1,0 +1,14 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "date": 1,
+    "message_auto_delete_timer_changed": {
+      "message_auto_delete_time": 1
+    },
+    "message_id": 1
+  },
+  "update_id": 1
+}

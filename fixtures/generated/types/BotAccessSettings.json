@@ -1,0 +1,15 @@
+{
+  "added_users": [
+    {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    }
+  ],
+  "is_access_restricted": false
+}

@@ -1,0 +1,33 @@
+[package]
+name = "paperplane-load"
+default-run = "paperplane-load"
+description = "Webhook load test for paperplane"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "paperplane-soak"
+path = "src/bin/soak.rs"
+required-features = ["redis"]
+
+[features]
+redis = ["dep:paperplane-fsm", "paperplane-fsm/redis", "dep:redis"]
+
+[dependencies]
+axum.workspace = true
+paperplane-client = { workspace = true, default-features = false }
+paperplane-dispatch = { workspace = true, features = ["webhook"] }
+paperplane-fsm = { workspace = true, optional = true }
+paperplane-types.workspace = true
+redis = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+
+[lints]
+workspace = true

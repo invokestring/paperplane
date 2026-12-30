@@ -1,0 +1,5 @@
+error: States requires a concrete state enum
+ --> tests/ui/states_generic.rs:2:12
+  |
+2 | enum Signup<T> { Name, Data(std::marker::PhantomData<T>) }
+  |            ^

@@ -1,0 +1,222 @@
+[package]
+name = "paperplane-tg"
+description = "Batteries-included Telegram bot framework with day-one Bot API support"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "paperplane"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["reqwest", "dispatch", "macros", "fsm", "utils"]
+macros = ["dep:paperplane-macros", "dispatch"]
+dispatch = ["dep:paperplane-dispatch"]
+fsm = ["dep:paperplane-fsm", "dispatch", "paperplane-i18n?/fsm"]
+i18n = ["dep:paperplane-i18n", "dispatch", "macros"]
+utils = ["dep:paperplane-utils"]
+webhook = ["dispatch", "paperplane-dispatch/webhook"]
+redis = ["fsm", "paperplane-fsm/redis"]
+postgres = ["fsm", "paperplane-fsm/postgres"]
+sqlite = ["fsm", "paperplane-fsm/sqlite"]
+reqwest = ["paperplane-client/reqwest"]
+throttle = ["paperplane-client/throttle"]
+metrics = ["paperplane-client/metrics", "paperplane-dispatch?/metrics"]
+chrono = ["paperplane-types/chrono"]
+time = ["paperplane-types/time"]
+
+[dependencies]
+paperplane-client.workspace = true
+paperplane-macros = { workspace = true, optional = true }
+paperplane-dispatch = { workspace = true, optional = true }
+paperplane-fsm = { workspace = true, optional = true }
+paperplane-i18n = { workspace = true, optional = true }
+paperplane-types.workspace = true
+paperplane-utils = { workspace = true, optional = true }
+
+[dev-dependencies]
+axum.workspace = true
+futures-util.workspace = true
+insta.workspace = true
+paperplane-test = { workspace = true, features = ["metrics"] }
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tower.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "fs", "sync", "test-util"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[[example]]
+name = "echo"
+path = "../../examples/01_echo.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "commands"
+path = "../../examples/02_commands.rs"
+required-features = ["dispatch", "reqwest", "macros", "utils"]
+test = true
+
+[[example]]
+name = "keyboards"
+path = "../../examples/03_keyboards.rs"
+required-features = ["dispatch", "reqwest", "macros", "utils"]
+test = true
+
+[[example]]
+name = "fsm"
+path = "../../examples/04_fsm.rs"
+required-features = ["dispatch", "reqwest", "macros", "fsm", "utils"]
+test = true
+
+[[example]]
+name = "formatting"
+path = "../../examples/05_formatting.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "settings"
+path = "../../examples/06_settings.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "payments"
+path = "../../examples/09_payments.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "business"
+path = "../../examples/15_business.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "guest"
+path = "../../examples/16_guest.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "testing"
+path = "../../examples/11_testing.rs"
+required-features = ["dispatch", "reqwest", "macros", "fsm", "utils"]
+test = true
+
+[[example]]
+name = "localization"
+path = "../../examples/12_localization.rs"
+required-features = ["dispatch", "reqwest", "macros", "i18n"]
+test = true
+
+[[example]]
+name = "streaming"
+path = "../../examples/13_streaming.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "albums"
+path = "../../examples/07_albums.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "inline"
+path = "../../examples/08_inline.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "webhook"
+path = "../../examples/10_webhook.rs"
+required-features = ["dispatch", "reqwest", "webhook"]
+test = true
+
+[[example]]
+name = "client_only"
+path = "../../examples/14_client_only.rs"
+required-features = ["reqwest", "utils"]
+test = true
+
+[[example]]
+name = "scenes"
+path = "../../examples/17_scenes.rs"
+required-features = ["dispatch", "reqwest", "fsm"]
+test = true
+
+[[example]]
+name = "multibot"
+path = "../../examples/18_multibot.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "broadcast"
+path = "../../examples/19_broadcast.rs"
+required-features = ["dispatch", "reqwest", "fsm", "throttle"]
+test = true
+
+[[example]]
+name = "mini_app"
+path = "../../examples/20_mini_app.rs"
+required-features = ["reqwest", "utils"]
+test = true
+
+[[example]]
+name = "moderation"
+path = "../../examples/21_moderation.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "reactions"
+path = "../../examples/22_reactions.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "polls"
+path = "../../examples/23_polls.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "rich_messages"
+path = "../../examples/24_rich_messages.rs"
+required-features = ["dispatch", "reqwest", "utils"]
+test = true
+
+[[example]]
+name = "local_api"
+path = "../../examples/25_local_api.rs"
+required-features = ["dispatch", "reqwest"]
+test = true
+
+[[example]]
+name = "check_in"
+path = "../../examples/26_check_in.rs"
+required-features = ["dispatch", "reqwest", "macros", "utils"]
+test = true
+
+[[example]]
+name = "recipes"
+path = "../../examples/recipes/main.rs"
+required-features = ["dispatch", "reqwest", "macros", "fsm", "utils"]
+test = true
+
+[lints]
+workspace = true

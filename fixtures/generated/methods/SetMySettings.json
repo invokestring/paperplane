@@ -1,0 +1,17 @@
+{
+  "allows_users_to_create_topics": false,
+  "callback_query_mode": "default",
+  "can_communicate_with_bots": false,
+  "can_connect_to_business": false,
+  "can_join_groups": false,
+  "can_manage_bots": false,
+  "can_read_all_group_messages": false,
+  "has_topic_sidebar": false,
+  "has_topics_enabled": false,
+  "inline_feedback_share_denominator": 1,
+  "inline_query_placeholder": "sample",
+  "needs_inline_query_location": false,
+  "supports_guest_queries": false,
+  "supports_inline_queries": false,
+  "supports_join_request_queries": false
+}

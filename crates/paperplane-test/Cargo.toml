@@ -1,0 +1,57 @@
+[package]
+name = "paperplane-test"
+description = "Fake Telegram, scripted transports and typed request assertions for paperplane bots"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["dispatch", "fsm"]
+dispatch = ["dep:futures-util", "dep:paperplane-dispatch"]
+fsm = ["dispatch", "dep:paperplane-fsm"]
+metrics = ["dep:metrics", "dep:metrics-util", "tokio/rt"]
+
+[dependencies]
+futures-util = { workspace = true, optional = true }
+metrics = { workspace = true, optional = true }
+metrics-util = { workspace = true, optional = true }
+paperplane-client.workspace = true
+paperplane-dispatch = { workspace = true, optional = true }
+paperplane-fsm = { workspace = true, optional = true }
+paperplane-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["io-util", "time", "test-util"] }
+
+[dev-dependencies]
+insta.workspace = true
+paperplane-client = { workspace = true, features = ["throttle"] }
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "time", "test-util", "fs"] }
+
+[[test]]
+name = "test_bot"
+required-features = ["fsm"]
+
+[[test]]
+name = "dialog"
+required-features = ["fsm"]
+
+[[test]]
+name = "time"
+required-features = ["dispatch"]
+
+[[test]]
+name = "transcript"
+required-features = ["dispatch"]
+
+[lints]
+workspace = true

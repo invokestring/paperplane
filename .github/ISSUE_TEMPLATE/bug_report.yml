@@ -1,0 +1,64 @@
+name: Баг
+description: Что-то работает не так, как описано в документации
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не вставляйте сюда токен бота, секрет вебхука и апдейты с личными
+        данными пользователей: замените их на `123456:secret` и `@user`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Что произошло
+      description: Что вы сделали, что увидели и чего ожидали вместо этого.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Минимальный пример
+      description: |
+        Код хендлера, роутера или запроса, на котором видно проблему.
+        Лучше всего — тест на `paperplane-test` (`TestBot`, `fake::message()`),
+        он воспроизводится без сети и без настоящего бота.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Вывод
+      description: Сообщение об ошибке, паника с backtrace или логи трейсинга.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Версия paperplane
+      description: Версия крейта `paperplane-tg` или хеш коммита.
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Rust и платформа
+      description: Вывод `rustc -Vv` одной строкой и операционная система.
+      placeholder: rustc 1.101.0 (stable), Linux x86_64
+    validations:
+      required: true
+  - type: input
+    id: bot_api
+    attributes:
+      label: Версия Bot API
+      description: Вывод `cargo xtask spec version`, если проблема в типах или методах.
+      placeholder: "10.5"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Перед отправкой
+      options:
+        - label: Проблема воспроизводится на последней версии из `main`
+          required: true
+        - label: В примере нет токена, секрета вебхука и личных данных
+          required: true

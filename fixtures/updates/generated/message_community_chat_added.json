@@ -1,0 +1,17 @@
+{
+  "message": {
+    "chat": {
+      "id": 1,
+      "type": "private"
+    },
+    "community_chat_added": {
+      "community": {
+        "id": 1,
+        "name": "sample"
+      }
+    },
+    "date": 1,
+    "message_id": 1
+  },
+  "update_id": 1
+}

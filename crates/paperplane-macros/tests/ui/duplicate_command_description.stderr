@@ -1,0 +1,5 @@
+error: duplicate command description for the same scope and language_code
+ --> tests/ui/duplicate_command_description.rs:4:5
+  |
+4 |     Start,
+  |     ^^^^^

@@ -1,0 +1,24 @@
+{
+  "currency": "sample",
+  "invoice_payload": "sample",
+  "is_first_recurring": true,
+  "is_recurring": true,
+  "order_info": {
+    "email": "sample",
+    "name": "sample",
+    "phone_number": "sample",
+    "shipping_address": {
+      "city": "sample",
+      "country_code": "sample",
+      "post_code": "sample",
+      "state": "sample",
+      "street_line1": "sample",
+      "street_line2": "sample"
+    }
+  },
+  "provider_payment_charge_id": "sample",
+  "shipping_option_id": "sample",
+  "subscription_expiration_date": 1,
+  "telegram_payment_charge_id": "sample",
+  "total_amount": 1
+}

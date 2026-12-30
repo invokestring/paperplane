@@ -1,0 +1,3397 @@
+{
+  "comment": "sample",
+  "suggested_post_message": {
+    "animation": {
+      "duration": 1,
+      "file_id": "sample",
+      "file_name": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "mime_type": "sample",
+      "thumbnail": {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      },
+      "width": 1
+    },
+    "audio": {
+      "duration": 1,
+      "file_id": "sample",
+      "file_name": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "mime_type": "sample",
+      "performer": "sample",
+      "thumbnail": {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      },
+      "title": "sample"
+    },
+    "author_signature": "sample",
+    "boost_added": {
+      "boost_count": 1
+    },
+    "business_connection_id": "sample",
+    "caption": "sample",
+    "caption_entities": [
+      {
+        "custom_emoji_id": "sample",
+        "date_time_format": "sample",
+        "language": "sample",
+        "length": 1,
+        "offset": 1,
+        "type": "mention",
+        "unix_time": 1,
+        "url": "https://example.org/sample",
+        "user": {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        }
+      }
+    ],
+    "channel_chat_created": true,
+    "chat": {
+      "first_name": "sample",
+      "id": 1,
+      "is_direct_messages": true,
+      "is_forum": true,
+      "last_name": "sample",
+      "title": "sample",
+      "type": "private",
+      "username": "sample"
+    },
+    "chat_background_set": {
+      "type": {
+        "dark_theme_dimming": 1,
+        "fill": {
+          "color": 1,
+          "type": "solid"
+        },
+        "type": "fill"
+      }
+    },
+    "chat_owner_changed": {
+      "new_owner": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    },
+    "chat_owner_left": {
+      "new_owner": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    },
+    "chat_shared": {
+      "chat_id": 1,
+      "photo": [
+        {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "request_id": 1,
+      "title": "sample",
+      "username": "sample"
+    },
+    "checklist": {
+      "others_can_add_tasks": true,
+      "others_can_mark_tasks_as_done": true,
+      "tasks": [
+        {
+          "completed_by_chat": {
+            "first_name": "sample",
+            "id": 1,
+            "is_direct_messages": true,
+            "is_forum": true,
+            "last_name": "sample",
+            "title": "sample",
+            "type": "private",
+            "username": "sample"
+          },
+          "completed_by_user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          },
+          "completion_date": 1,
+          "id": 1,
+          "text": "sample",
+          "text_entities": [
+            {
+              "custom_emoji_id": "sample",
+              "date_time_format": "sample",
+              "language": "sample",
+              "length": 1,
+              "offset": 1,
+              "type": "mention",
+              "unix_time": 1,
+              "url": "https://example.org/sample",
+              "user": {
+                "added_to_attachment_menu": true,
+                "first_name": "sample",
+                "id": 1,
+                "is_bot": false,
+                "is_premium": true,
+                "language_code": "sample",
+                "last_name": "sample",
+                "username": "sample"
+              }
+            }
+          ]
+        }
+      ],
+      "title": "sample",
+      "title_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ]
+    },
+    "checklist_tasks_added": {
+      "checklist_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      },
+      "tasks": [
+        {
+          "completed_by_chat": {
+            "first_name": "sample",
+            "id": 1,
+            "is_direct_messages": true,
+            "is_forum": true,
+            "last_name": "sample",
+            "title": "sample",
+            "type": "private",
+            "username": "sample"
+          },
+          "completed_by_user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          },
+          "completion_date": 1,
+          "id": 1,
+          "text": "sample",
+          "text_entities": [
+            {
+              "custom_emoji_id": "sample",
+              "date_time_format": "sample",
+              "language": "sample",
+              "length": 1,
+              "offset": 1,
+              "type": "mention",
+              "unix_time": 1,
+              "url": "https://example.org/sample",
+              "user": {
+                "added_to_attachment_menu": true,
+                "first_name": "sample",
+                "id": 1,
+                "is_bot": false,
+                "is_premium": true,
+                "language_code": "sample",
+                "last_name": "sample",
+                "username": "sample"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "checklist_tasks_done": {
+      "checklist_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      },
+      "marked_as_done_task_ids": [
+        1
+      ],
+      "marked_as_not_done_task_ids": [
+        1
+      ]
+    },
+    "community_chat_added": {
+      "community": {
+        "id": 1,
+        "name": "sample"
+      }
+    },
+    "community_chat_joined": {
+      "community": {
+        "id": 1,
+        "name": "sample"
+      }
+    },
+    "community_chat_removed": {},
+    "connected_website": "sample",
+    "contact": {
+      "first_name": "sample",
+      "last_name": "sample",
+      "phone_number": "sample",
+      "user_id": 1,
+      "vcard": "sample"
+    },
+    "date": 1,
+    "delete_chat_photo": true,
+    "dice": {
+      "emoji": "sample",
+      "value": 1
+    },
+    "direct_message_price_changed": {
+      "are_direct_messages_enabled": false,
+      "direct_message_star_count": 1
+    },
+    "direct_messages_topic": {
+      "topic_id": 1,
+      "user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    },
+    "document": {
+      "file_id": "sample",
+      "file_name": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "mime_type": "sample",
+      "thumbnail": {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      }
+    },
+    "edit_date": 1,
+    "effect_id": "sample",
+    "entities": [
+      {
+        "custom_emoji_id": "sample",
+        "date_time_format": "sample",
+        "language": "sample",
+        "length": 1,
+        "offset": 1,
+        "type": "mention",
+        "unix_time": 1,
+        "url": "https://example.org/sample",
+        "user": {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        }
+      }
+    ],
+    "ephemeral_message_id": 1,
+    "external_reply": {
+      "animation": {
+        "duration": 1,
+        "file_id": "sample",
+        "file_name": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "mime_type": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "width": 1
+      },
+      "audio": {
+        "duration": 1,
+        "file_id": "sample",
+        "file_name": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "mime_type": "sample",
+        "performer": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "title": "sample"
+      },
+      "chat": {
+        "first_name": "sample",
+        "id": 1,
+        "is_direct_messages": true,
+        "is_forum": true,
+        "last_name": "sample",
+        "title": "sample",
+        "type": "private",
+        "username": "sample"
+      },
+      "checklist": {
+        "others_can_add_tasks": true,
+        "others_can_mark_tasks_as_done": true,
+        "tasks": [
+          {
+            "completed_by_chat": {
+              "first_name": "sample",
+              "id": 1,
+              "is_direct_messages": true,
+              "is_forum": true,
+              "last_name": "sample",
+              "title": "sample",
+              "type": "private",
+              "username": "sample"
+            },
+            "completed_by_user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            },
+            "completion_date": 1,
+            "id": 1,
+            "text": "sample",
+            "text_entities": [
+              {
+                "custom_emoji_id": "sample",
+                "date_time_format": "sample",
+                "language": "sample",
+                "length": 1,
+                "offset": 1,
+                "type": "mention",
+                "unix_time": 1,
+                "url": "https://example.org/sample",
+                "user": {
+                  "added_to_attachment_menu": true,
+                  "first_name": "sample",
+                  "id": 1,
+                  "is_bot": false,
+                  "is_premium": true,
+                  "language_code": "sample",
+                  "last_name": "sample",
+                  "username": "sample"
+                }
+              }
+            ]
+          }
+        ],
+        "title": "sample",
+        "title_entities": [
+          {
+            "custom_emoji_id": "sample",
+            "date_time_format": "sample",
+            "language": "sample",
+            "length": 1,
+            "offset": 1,
+            "type": "mention",
+            "unix_time": 1,
+            "url": "https://example.org/sample",
+            "user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            }
+          }
+        ]
+      },
+      "contact": {
+        "first_name": "sample",
+        "last_name": "sample",
+        "phone_number": "sample",
+        "user_id": 1,
+        "vcard": "sample"
+      },
+      "dice": {
+        "emoji": "sample",
+        "value": 1
+      },
+      "document": {
+        "file_id": "sample",
+        "file_name": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "mime_type": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      },
+      "game": {
+        "animation": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "width": 1
+        },
+        "description": "sample",
+        "photo": [
+          {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        ],
+        "text": "sample",
+        "text_entities": [
+          {
+            "custom_emoji_id": "sample",
+            "date_time_format": "sample",
+            "language": "sample",
+            "length": 1,
+            "offset": 1,
+            "type": "mention",
+            "unix_time": 1,
+            "url": "https://example.org/sample",
+            "user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            }
+          }
+        ],
+        "title": "sample"
+      },
+      "giveaway": {
+        "chats": [
+          {
+            "first_name": "sample",
+            "id": 1,
+            "is_direct_messages": true,
+            "is_forum": true,
+            "last_name": "sample",
+            "title": "sample",
+            "type": "private",
+            "username": "sample"
+          }
+        ],
+        "country_codes": [
+          "sample"
+        ],
+        "has_public_winners": true,
+        "only_new_members": true,
+        "premium_subscription_month_count": 1,
+        "prize_description": "sample",
+        "prize_star_count": 1,
+        "winner_count": 1,
+        "winners_selection_date": 1
+      },
+      "giveaway_winners": {
+        "additional_chat_count": 1,
+        "chat": {
+          "first_name": "sample",
+          "id": 1,
+          "is_direct_messages": true,
+          "is_forum": true,
+          "last_name": "sample",
+          "title": "sample",
+          "type": "private",
+          "username": "sample"
+        },
+        "giveaway_message_id": 1,
+        "only_new_members": true,
+        "premium_subscription_month_count": 1,
+        "prize_description": "sample",
+        "prize_star_count": 1,
+        "unclaimed_prize_count": 1,
+        "was_refunded": true,
+        "winner_count": 1,
+        "winners": [
+          {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        ],
+        "winners_selection_date": 1
+      },
+      "has_media_spoiler": true,
+      "invoice": {
+        "currency": "sample",
+        "description": "sample",
+        "start_parameter": "sample",
+        "title": "sample",
+        "total_amount": 1
+      },
+      "link_preview_options": {
+        "is_disabled": false,
+        "prefer_large_media": false,
+        "prefer_small_media": false,
+        "show_above_text": false,
+        "url": "https://example.org/sample"
+      },
+      "live_photo": {
+        "duration": 1,
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "mime_type": "sample",
+        "photo": [
+          {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        ],
+        "width": 1
+      },
+      "location": {
+        "heading": 1,
+        "horizontal_accuracy": 1.25,
+        "latitude": 1.25,
+        "live_period": 1,
+        "longitude": 1.25,
+        "proximity_alert_radius": 1
+      },
+      "message_id": 1,
+      "origin": {
+        "date": 1,
+        "sender_user": {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        },
+        "type": "user"
+      },
+      "paid_media": {
+        "paid_media": [
+          {
+            "live_photo": {
+              "duration": 1,
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "mime_type": "sample",
+              "photo": [
+                {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                }
+              ],
+              "width": 1
+            },
+            "type": "live_photo"
+          }
+        ],
+        "star_count": 1
+      },
+      "photo": [
+        {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "poll": {
+        "allows_multiple_answers": false,
+        "allows_revoting": false,
+        "close_date": 1,
+        "correct_option_ids": [
+          1
+        ],
+        "country_codes": [
+          "sample"
+        ],
+        "description": "sample",
+        "description_entities": [
+          {
+            "custom_emoji_id": "sample",
+            "date_time_format": "sample",
+            "language": "sample",
+            "length": 1,
+            "offset": 1,
+            "type": "mention",
+            "unix_time": 1,
+            "url": "https://example.org/sample",
+            "user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            }
+          }
+        ],
+        "explanation": "sample",
+        "explanation_entities": [
+          {
+            "custom_emoji_id": "sample",
+            "date_time_format": "sample",
+            "language": "sample",
+            "length": 1,
+            "offset": 1,
+            "type": "mention",
+            "unix_time": 1,
+            "url": "https://example.org/sample",
+            "user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            }
+          }
+        ],
+        "explanation_media": {
+          "animation": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "width": 1
+          },
+          "audio": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "mime_type": "sample",
+            "performer": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "title": "sample"
+          },
+          "document": {
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "mime_type": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          },
+          "link": {
+            "url": "https://example.org/sample"
+          },
+          "live_photo": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "photo": [
+              {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "width": 1
+          },
+          "location": {
+            "heading": 1,
+            "horizontal_accuracy": 1.25,
+            "latitude": 1.25,
+            "live_period": 1,
+            "longitude": 1.25,
+            "proximity_alert_radius": 1
+          },
+          "photo": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "sticker": {
+            "custom_emoji_id": "sample",
+            "emoji": "sample",
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "is_animated": false,
+            "is_video": false,
+            "mask_position": {
+              "point": "sample",
+              "scale": 1.25,
+              "x_shift": 1.25,
+              "y_shift": 1.25
+            },
+            "needs_repainting": true,
+            "premium_animation": {
+              "file_id": "sample",
+              "file_path": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample"
+            },
+            "set_name": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "type": "regular",
+            "width": 1
+          },
+          "venue": {
+            "address": "sample",
+            "foursquare_id": "sample",
+            "foursquare_type": "sample",
+            "google_place_id": "sample",
+            "google_place_type": "sample",
+            "location": {
+              "heading": 1,
+              "horizontal_accuracy": 1.25,
+              "latitude": 1.25,
+              "live_period": 1,
+              "longitude": 1.25,
+              "proximity_alert_radius": 1
+            },
+            "title": "sample"
+          },
+          "video": {
+            "cover": [
+              {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "duration": 1,
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "qualities": [
+              {
+                "codec": "sample",
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "start_timestamp": 1,
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "width": 1
+          }
+        },
+        "id": "sample",
+        "is_anonymous": false,
+        "is_closed": false,
+        "media": {
+          "animation": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "width": 1
+          },
+          "audio": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "mime_type": "sample",
+            "performer": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "title": "sample"
+          },
+          "document": {
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "mime_type": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          },
+          "link": {
+            "url": "https://example.org/sample"
+          },
+          "live_photo": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "photo": [
+              {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "width": 1
+          },
+          "location": {
+            "heading": 1,
+            "horizontal_accuracy": 1.25,
+            "latitude": 1.25,
+            "live_period": 1,
+            "longitude": 1.25,
+            "proximity_alert_radius": 1
+          },
+          "photo": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "sticker": {
+            "custom_emoji_id": "sample",
+            "emoji": "sample",
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "is_animated": false,
+            "is_video": false,
+            "mask_position": {
+              "point": "sample",
+              "scale": 1.25,
+              "x_shift": 1.25,
+              "y_shift": 1.25
+            },
+            "needs_repainting": true,
+            "premium_animation": {
+              "file_id": "sample",
+              "file_path": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample"
+            },
+            "set_name": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "type": "regular",
+            "width": 1
+          },
+          "venue": {
+            "address": "sample",
+            "foursquare_id": "sample",
+            "foursquare_type": "sample",
+            "google_place_id": "sample",
+            "google_place_type": "sample",
+            "location": {
+              "heading": 1,
+              "horizontal_accuracy": 1.25,
+              "latitude": 1.25,
+              "live_period": 1,
+              "longitude": 1.25,
+              "proximity_alert_radius": 1
+            },
+            "title": "sample"
+          },
+          "video": {
+            "cover": [
+              {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "duration": 1,
+            "file_id": "sample",
+            "file_name": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "qualities": [
+              {
+                "codec": "sample",
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "start_timestamp": 1,
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "width": 1
+          }
+        },
+        "members_only": false,
+        "open_period": 1,
+        "options": [
+          {
+            "added_by_chat": {
+              "first_name": "sample",
+              "id": 1,
+              "is_direct_messages": true,
+              "is_forum": true,
+              "last_name": "sample",
+              "title": "sample",
+              "type": "private",
+              "username": "sample"
+            },
+            "added_by_user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            },
+            "addition_date": 1,
+            "media": {
+              "animation": {
+                "duration": 1,
+                "file_id": "sample",
+                "file_name": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "mime_type": "sample",
+                "thumbnail": {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                },
+                "width": 1
+              },
+              "audio": {
+                "duration": 1,
+                "file_id": "sample",
+                "file_name": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "mime_type": "sample",
+                "performer": "sample",
+                "thumbnail": {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                },
+                "title": "sample"
+              },
+              "document": {
+                "file_id": "sample",
+                "file_name": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "mime_type": "sample",
+                "thumbnail": {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                }
+              },
+              "link": {
+                "url": "https://example.org/sample"
+              },
+              "live_photo": {
+                "duration": 1,
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "mime_type": "sample",
+                "photo": [
+                  {
+                    "file_id": "sample",
+                    "file_size": 1,
+                    "file_unique_id": "sample",
+                    "height": 1,
+                    "width": 1
+                  }
+                ],
+                "width": 1
+              },
+              "location": {
+                "heading": 1,
+                "horizontal_accuracy": 1.25,
+                "latitude": 1.25,
+                "live_period": 1,
+                "longitude": 1.25,
+                "proximity_alert_radius": 1
+              },
+              "photo": [
+                {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                }
+              ],
+              "sticker": {
+                "custom_emoji_id": "sample",
+                "emoji": "sample",
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "is_animated": false,
+                "is_video": false,
+                "mask_position": {
+                  "point": "sample",
+                  "scale": 1.25,
+                  "x_shift": 1.25,
+                  "y_shift": 1.25
+                },
+                "needs_repainting": true,
+                "premium_animation": {
+                  "file_id": "sample",
+                  "file_path": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample"
+                },
+                "set_name": "sample",
+                "thumbnail": {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                },
+                "type": "regular",
+                "width": 1
+              },
+              "venue": {
+                "address": "sample",
+                "foursquare_id": "sample",
+                "foursquare_type": "sample",
+                "google_place_id": "sample",
+                "google_place_type": "sample",
+                "location": {
+                  "heading": 1,
+                  "horizontal_accuracy": 1.25,
+                  "latitude": 1.25,
+                  "live_period": 1,
+                  "longitude": 1.25,
+                  "proximity_alert_radius": 1
+                },
+                "title": "sample"
+              },
+              "video": {
+                "cover": [
+                  {
+                    "file_id": "sample",
+                    "file_size": 1,
+                    "file_unique_id": "sample",
+                    "height": 1,
+                    "width": 1
+                  }
+                ],
+                "duration": 1,
+                "file_id": "sample",
+                "file_name": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "mime_type": "sample",
+                "qualities": [
+                  {
+                    "codec": "sample",
+                    "file_id": "sample",
+                    "file_size": 1,
+                    "file_unique_id": "sample",
+                    "height": 1,
+                    "width": 1
+                  }
+                ],
+                "start_timestamp": 1,
+                "thumbnail": {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                },
+                "width": 1
+              }
+            },
+            "persistent_id": "sample",
+            "text": "sample",
+            "text_entities": [
+              {
+                "custom_emoji_id": "sample",
+                "date_time_format": "sample",
+                "language": "sample",
+                "length": 1,
+                "offset": 1,
+                "type": "mention",
+                "unix_time": 1,
+                "url": "https://example.org/sample",
+                "user": {
+                  "added_to_attachment_menu": true,
+                  "first_name": "sample",
+                  "id": 1,
+                  "is_bot": false,
+                  "is_premium": true,
+                  "language_code": "sample",
+                  "last_name": "sample",
+                  "username": "sample"
+                }
+              }
+            ],
+            "voter_count": 1
+          }
+        ],
+        "question": "sample",
+        "question_entities": [
+          {
+            "custom_emoji_id": "sample",
+            "date_time_format": "sample",
+            "language": "sample",
+            "length": 1,
+            "offset": 1,
+            "type": "mention",
+            "unix_time": 1,
+            "url": "https://example.org/sample",
+            "user": {
+              "added_to_attachment_menu": true,
+              "first_name": "sample",
+              "id": 1,
+              "is_bot": false,
+              "is_premium": true,
+              "language_code": "sample",
+              "last_name": "sample",
+              "username": "sample"
+            }
+          }
+        ],
+        "total_voter_count": 1,
+        "type": "regular"
+      },
+      "sticker": {
+        "custom_emoji_id": "sample",
+        "emoji": "sample",
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "is_animated": false,
+        "is_video": false,
+        "mask_position": {
+          "point": "sample",
+          "scale": 1.25,
+          "x_shift": 1.25,
+          "y_shift": 1.25
+        },
+        "needs_repainting": true,
+        "premium_animation": {
+          "file_id": "sample",
+          "file_path": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample"
+        },
+        "set_name": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "type": "regular",
+        "width": 1
+      },
+      "story": {
+        "chat": {
+          "first_name": "sample",
+          "id": 1,
+          "is_direct_messages": true,
+          "is_forum": true,
+          "last_name": "sample",
+          "title": "sample",
+          "type": "private",
+          "username": "sample"
+        },
+        "id": 1
+      },
+      "venue": {
+        "address": "sample",
+        "foursquare_id": "sample",
+        "foursquare_type": "sample",
+        "google_place_id": "sample",
+        "google_place_type": "sample",
+        "location": {
+          "heading": 1,
+          "horizontal_accuracy": 1.25,
+          "latitude": 1.25,
+          "live_period": 1,
+          "longitude": 1.25,
+          "proximity_alert_radius": 1
+        },
+        "title": "sample"
+      },
+      "video": {
+        "cover": [
+          {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        ],
+        "duration": 1,
+        "file_id": "sample",
+        "file_name": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "mime_type": "sample",
+        "qualities": [
+          {
+            "codec": "sample",
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        ],
+        "start_timestamp": 1,
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "width": 1
+      },
+      "video_note": {
+        "duration": 1,
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "length": 1,
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      },
+      "voice": {
+        "duration": 1,
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "mime_type": "sample"
+      },
+      "widget": {
+        "chat_data": "sample",
+        "height": 1,
+        "html": "sample",
+        "id": "sample",
+        "public_data": "sample",
+        "width": 1
+      }
+    },
+    "forum_topic_closed": {},
+    "forum_topic_created": {
+      "icon_color": 1,
+      "icon_custom_emoji_id": "sample",
+      "is_name_implicit": true,
+      "name": "sample"
+    },
+    "forum_topic_edited": {
+      "icon_custom_emoji_id": "sample",
+      "name": "sample"
+    },
+    "forum_topic_reopened": {},
+    "forward_origin": {
+      "date": 1,
+      "sender_user": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      },
+      "type": "user"
+    },
+    "from": {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    },
+    "game": {
+      "animation": {
+        "duration": 1,
+        "file_id": "sample",
+        "file_name": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "mime_type": "sample",
+        "thumbnail": {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        },
+        "width": 1
+      },
+      "description": "sample",
+      "photo": [
+        {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "text": "sample",
+      "text_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "title": "sample"
+    },
+    "general_forum_topic_hidden": {},
+    "general_forum_topic_unhidden": {},
+    "gift": {
+      "can_be_upgraded": true,
+      "convert_star_count": 1,
+      "entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "gift": {
+        "background": {
+          "center_color": 1,
+          "edge_color": 1,
+          "text_color": 1
+        },
+        "has_colors": true,
+        "id": "sample",
+        "is_premium": true,
+        "personal_remaining_count": 1,
+        "personal_total_count": 1,
+        "publisher_chat": {
+          "first_name": "sample",
+          "id": 1,
+          "is_direct_messages": true,
+          "is_forum": true,
+          "last_name": "sample",
+          "title": "sample",
+          "type": "private",
+          "username": "sample"
+        },
+        "remaining_count": 1,
+        "star_count": 1,
+        "sticker": {
+          "custom_emoji_id": "sample",
+          "emoji": "sample",
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "is_animated": false,
+          "is_video": false,
+          "mask_position": {
+            "point": "sample",
+            "scale": 1.25,
+            "x_shift": 1.25,
+            "y_shift": 1.25
+          },
+          "needs_repainting": true,
+          "premium_animation": {
+            "file_id": "sample",
+            "file_path": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "set_name": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "type": "regular",
+          "width": 1
+        },
+        "total_count": 1,
+        "unique_gift_variant_count": 1,
+        "upgrade_star_count": 1
+      },
+      "is_private": true,
+      "is_upgrade_separate": true,
+      "owned_gift_id": "sample",
+      "prepaid_upgrade_star_count": 1,
+      "text": "sample",
+      "unique_gift_number": 1
+    },
+    "gift_upgrade_sent": {
+      "can_be_upgraded": true,
+      "convert_star_count": 1,
+      "entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "gift": {
+        "background": {
+          "center_color": 1,
+          "edge_color": 1,
+          "text_color": 1
+        },
+        "has_colors": true,
+        "id": "sample",
+        "is_premium": true,
+        "personal_remaining_count": 1,
+        "personal_total_count": 1,
+        "publisher_chat": {
+          "first_name": "sample",
+          "id": 1,
+          "is_direct_messages": true,
+          "is_forum": true,
+          "last_name": "sample",
+          "title": "sample",
+          "type": "private",
+          "username": "sample"
+        },
+        "remaining_count": 1,
+        "star_count": 1,
+        "sticker": {
+          "custom_emoji_id": "sample",
+          "emoji": "sample",
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "is_animated": false,
+          "is_video": false,
+          "mask_position": {
+            "point": "sample",
+            "scale": 1.25,
+            "x_shift": 1.25,
+            "y_shift": 1.25
+          },
+          "needs_repainting": true,
+          "premium_animation": {
+            "file_id": "sample",
+            "file_path": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "set_name": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "type": "regular",
+          "width": 1
+        },
+        "total_count": 1,
+        "unique_gift_variant_count": 1,
+        "upgrade_star_count": 1
+      },
+      "is_private": true,
+      "is_upgrade_separate": true,
+      "owned_gift_id": "sample",
+      "prepaid_upgrade_star_count": 1,
+      "text": "sample",
+      "unique_gift_number": 1
+    },
+    "giveaway": {
+      "chats": [
+        {
+          "first_name": "sample",
+          "id": 1,
+          "is_direct_messages": true,
+          "is_forum": true,
+          "last_name": "sample",
+          "title": "sample",
+          "type": "private",
+          "username": "sample"
+        }
+      ],
+      "country_codes": [
+        "sample"
+      ],
+      "has_public_winners": true,
+      "only_new_members": true,
+      "premium_subscription_month_count": 1,
+      "prize_description": "sample",
+      "prize_star_count": 1,
+      "winner_count": 1,
+      "winners_selection_date": 1
+    },
+    "giveaway_completed": {
+      "giveaway_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      },
+      "is_star_giveaway": true,
+      "unclaimed_prize_count": 1,
+      "winner_count": 1
+    },
+    "giveaway_created": {
+      "prize_star_count": 1
+    },
+    "giveaway_winners": {
+      "additional_chat_count": 1,
+      "chat": {
+        "first_name": "sample",
+        "id": 1,
+        "is_direct_messages": true,
+        "is_forum": true,
+        "last_name": "sample",
+        "title": "sample",
+        "type": "private",
+        "username": "sample"
+      },
+      "giveaway_message_id": 1,
+      "only_new_members": true,
+      "premium_subscription_month_count": 1,
+      "prize_description": "sample",
+      "prize_star_count": 1,
+      "unclaimed_prize_count": 1,
+      "was_refunded": true,
+      "winner_count": 1,
+      "winners": [
+        {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        }
+      ],
+      "winners_selection_date": 1
+    },
+    "group_chat_created": true,
+    "guest_bot_caller_chat": {
+      "first_name": "sample",
+      "id": 1,
+      "is_direct_messages": true,
+      "is_forum": true,
+      "last_name": "sample",
+      "title": "sample",
+      "type": "private",
+      "username": "sample"
+    },
+    "guest_bot_caller_user": {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    },
+    "guest_query_id": "sample",
+    "has_media_spoiler": true,
+    "has_protected_content": true,
+    "invoice": {
+      "currency": "sample",
+      "description": "sample",
+      "start_parameter": "sample",
+      "title": "sample",
+      "total_amount": 1
+    },
+    "is_automatic_forward": true,
+    "is_from_offline": true,
+    "is_paid_post": true,
+    "is_topic_message": true,
+    "left_chat_member": {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    },
+    "link_preview_options": {
+      "is_disabled": false,
+      "prefer_large_media": false,
+      "prefer_small_media": false,
+      "show_above_text": false,
+      "url": "https://example.org/sample"
+    },
+    "live_photo": {
+      "duration": 1,
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "mime_type": "sample",
+      "photo": [
+        {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "width": 1
+    },
+    "location": {
+      "heading": 1,
+      "horizontal_accuracy": 1.25,
+      "latitude": 1.25,
+      "live_period": 1,
+      "longitude": 1.25,
+      "proximity_alert_radius": 1
+    },
+    "managed_bot_created": {
+      "bot": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    },
+    "media_group_id": "sample",
+    "message_auto_delete_timer_changed": {
+      "message_auto_delete_time": 1
+    },
+    "message_id": 1,
+    "message_thread_id": 1,
+    "migrate_from_chat_id": 1,
+    "migrate_to_chat_id": 1,
+    "new_chat_members": [
+      {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    ],
+    "new_chat_photo": [
+      {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      }
+    ],
+    "new_chat_title": "sample",
+    "paid_media": {
+      "paid_media": [
+        {
+          "live_photo": {
+            "duration": 1,
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "mime_type": "sample",
+            "photo": [
+              {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "width": 1
+          },
+          "type": "live_photo"
+        }
+      ],
+      "star_count": 1
+    },
+    "paid_message_price_changed": {
+      "paid_message_star_count": 1
+    },
+    "paid_messages_waived": {},
+    "paid_star_count": 1,
+    "passport_data": {
+      "credentials": {
+        "data": "sample",
+        "hash": "sample",
+        "secret": "sample"
+      },
+      "data": [
+        {
+          "data": "sample",
+          "email": "sample",
+          "files": [
+            {
+              "file_date": 1,
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample"
+            }
+          ],
+          "front_side": {
+            "file_date": 1,
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "hash": "sample",
+          "phone_number": "sample",
+          "reverse_side": {
+            "file_date": 1,
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "selfie": {
+            "file_date": 1,
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "translation": [
+            {
+              "file_date": 1,
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample"
+            }
+          ],
+          "type": "sample"
+        }
+      ]
+    },
+    "photo": [
+      {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      }
+    ],
+    "pinned_message": {
+      "chat": {
+        "id": 1,
+        "type": "private"
+      },
+      "date": 1,
+      "message_id": 1
+    },
+    "poll": {
+      "allows_multiple_answers": false,
+      "allows_revoting": false,
+      "close_date": 1,
+      "correct_option_ids": [
+        1
+      ],
+      "country_codes": [
+        "sample"
+      ],
+      "description": "sample",
+      "description_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "explanation": "sample",
+      "explanation_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "explanation_media": {
+        "animation": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "width": 1
+        },
+        "audio": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "mime_type": "sample",
+          "performer": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "title": "sample"
+        },
+        "document": {
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "mime_type": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        },
+        "link": {
+          "url": "https://example.org/sample"
+        },
+        "live_photo": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "photo": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "width": 1
+        },
+        "location": {
+          "heading": 1,
+          "horizontal_accuracy": 1.25,
+          "latitude": 1.25,
+          "live_period": 1,
+          "longitude": 1.25,
+          "proximity_alert_radius": 1
+        },
+        "photo": [
+          {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        ],
+        "sticker": {
+          "custom_emoji_id": "sample",
+          "emoji": "sample",
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "is_animated": false,
+          "is_video": false,
+          "mask_position": {
+            "point": "sample",
+            "scale": 1.25,
+            "x_shift": 1.25,
+            "y_shift": 1.25
+          },
+          "needs_repainting": true,
+          "premium_animation": {
+            "file_id": "sample",
+            "file_path": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "set_name": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "type": "regular",
+          "width": 1
+        },
+        "venue": {
+          "address": "sample",
+          "foursquare_id": "sample",
+          "foursquare_type": "sample",
+          "google_place_id": "sample",
+          "google_place_type": "sample",
+          "location": {
+            "heading": 1,
+            "horizontal_accuracy": 1.25,
+            "latitude": 1.25,
+            "live_period": 1,
+            "longitude": 1.25,
+            "proximity_alert_radius": 1
+          },
+          "title": "sample"
+        },
+        "video": {
+          "cover": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "qualities": [
+            {
+              "codec": "sample",
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "start_timestamp": 1,
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "width": 1
+        }
+      },
+      "id": "sample",
+      "is_anonymous": false,
+      "is_closed": false,
+      "media": {
+        "animation": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "width": 1
+        },
+        "audio": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "mime_type": "sample",
+          "performer": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "title": "sample"
+        },
+        "document": {
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "mime_type": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        },
+        "link": {
+          "url": "https://example.org/sample"
+        },
+        "live_photo": {
+          "duration": 1,
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "photo": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "width": 1
+        },
+        "location": {
+          "heading": 1,
+          "horizontal_accuracy": 1.25,
+          "latitude": 1.25,
+          "live_period": 1,
+          "longitude": 1.25,
+          "proximity_alert_radius": 1
+        },
+        "photo": [
+          {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          }
+        ],
+        "sticker": {
+          "custom_emoji_id": "sample",
+          "emoji": "sample",
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "is_animated": false,
+          "is_video": false,
+          "mask_position": {
+            "point": "sample",
+            "scale": 1.25,
+            "x_shift": 1.25,
+            "y_shift": 1.25
+          },
+          "needs_repainting": true,
+          "premium_animation": {
+            "file_id": "sample",
+            "file_path": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample"
+          },
+          "set_name": "sample",
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "type": "regular",
+          "width": 1
+        },
+        "venue": {
+          "address": "sample",
+          "foursquare_id": "sample",
+          "foursquare_type": "sample",
+          "google_place_id": "sample",
+          "google_place_type": "sample",
+          "location": {
+            "heading": 1,
+            "horizontal_accuracy": 1.25,
+            "latitude": 1.25,
+            "live_period": 1,
+            "longitude": 1.25,
+            "proximity_alert_radius": 1
+          },
+          "title": "sample"
+        },
+        "video": {
+          "cover": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "duration": 1,
+          "file_id": "sample",
+          "file_name": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "mime_type": "sample",
+          "qualities": [
+            {
+              "codec": "sample",
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "start_timestamp": 1,
+          "thumbnail": {
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "width": 1
+          },
+          "width": 1
+        }
+      },
+      "members_only": false,
+      "open_period": 1,
+      "options": [
+        {
+          "added_by_chat": {
+            "first_name": "sample",
+            "id": 1,
+            "is_direct_messages": true,
+            "is_forum": true,
+            "last_name": "sample",
+            "title": "sample",
+            "type": "private",
+            "username": "sample"
+          },
+          "added_by_user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          },
+          "addition_date": 1,
+          "media": {
+            "animation": {
+              "duration": 1,
+              "file_id": "sample",
+              "file_name": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "mime_type": "sample",
+              "thumbnail": {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              },
+              "width": 1
+            },
+            "audio": {
+              "duration": 1,
+              "file_id": "sample",
+              "file_name": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "mime_type": "sample",
+              "performer": "sample",
+              "thumbnail": {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              },
+              "title": "sample"
+            },
+            "document": {
+              "file_id": "sample",
+              "file_name": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "mime_type": "sample",
+              "thumbnail": {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            },
+            "link": {
+              "url": "https://example.org/sample"
+            },
+            "live_photo": {
+              "duration": 1,
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "mime_type": "sample",
+              "photo": [
+                {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                }
+              ],
+              "width": 1
+            },
+            "location": {
+              "heading": 1,
+              "horizontal_accuracy": 1.25,
+              "latitude": 1.25,
+              "live_period": 1,
+              "longitude": 1.25,
+              "proximity_alert_radius": 1
+            },
+            "photo": [
+              {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              }
+            ],
+            "sticker": {
+              "custom_emoji_id": "sample",
+              "emoji": "sample",
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "is_animated": false,
+              "is_video": false,
+              "mask_position": {
+                "point": "sample",
+                "scale": 1.25,
+                "x_shift": 1.25,
+                "y_shift": 1.25
+              },
+              "needs_repainting": true,
+              "premium_animation": {
+                "file_id": "sample",
+                "file_path": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample"
+              },
+              "set_name": "sample",
+              "thumbnail": {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              },
+              "type": "regular",
+              "width": 1
+            },
+            "venue": {
+              "address": "sample",
+              "foursquare_id": "sample",
+              "foursquare_type": "sample",
+              "google_place_id": "sample",
+              "google_place_type": "sample",
+              "location": {
+                "heading": 1,
+                "horizontal_accuracy": 1.25,
+                "latitude": 1.25,
+                "live_period": 1,
+                "longitude": 1.25,
+                "proximity_alert_radius": 1
+              },
+              "title": "sample"
+            },
+            "video": {
+              "cover": [
+                {
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                }
+              ],
+              "duration": 1,
+              "file_id": "sample",
+              "file_name": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "mime_type": "sample",
+              "qualities": [
+                {
+                  "codec": "sample",
+                  "file_id": "sample",
+                  "file_size": 1,
+                  "file_unique_id": "sample",
+                  "height": 1,
+                  "width": 1
+                }
+              ],
+              "start_timestamp": 1,
+              "thumbnail": {
+                "file_id": "sample",
+                "file_size": 1,
+                "file_unique_id": "sample",
+                "height": 1,
+                "width": 1
+              },
+              "width": 1
+            }
+          },
+          "persistent_id": "sample",
+          "text": "sample",
+          "text_entities": [
+            {
+              "custom_emoji_id": "sample",
+              "date_time_format": "sample",
+              "language": "sample",
+              "length": 1,
+              "offset": 1,
+              "type": "mention",
+              "unix_time": 1,
+              "url": "https://example.org/sample",
+              "user": {
+                "added_to_attachment_menu": true,
+                "first_name": "sample",
+                "id": 1,
+                "is_bot": false,
+                "is_premium": true,
+                "language_code": "sample",
+                "last_name": "sample",
+                "username": "sample"
+              }
+            }
+          ],
+          "voter_count": 1
+        }
+      ],
+      "question": "sample",
+      "question_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "total_voter_count": 1,
+      "type": "regular"
+    },
+    "poll_option_added": {
+      "option_persistent_id": "sample",
+      "option_text": "sample",
+      "option_text_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "poll_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      }
+    },
+    "poll_option_deleted": {
+      "option_persistent_id": "sample",
+      "option_text": "sample",
+      "option_text_entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "poll_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      }
+    },
+    "proximity_alert_triggered": {
+      "distance": 1,
+      "traveler": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      },
+      "watcher": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      }
+    },
+    "quote": {
+      "entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "is_manual": true,
+      "position": 1,
+      "rich_texts": [
+        "sample"
+      ],
+      "text": "sample"
+    },
+    "receiver_user": {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    },
+    "refunded_payment": {
+      "currency": "XTR",
+      "invoice_payload": "sample",
+      "provider_payment_charge_id": "sample",
+      "telegram_payment_charge_id": "sample",
+      "total_amount": 1
+    },
+    "reply_markup": {
+      "force_reply": false,
+      "inline_keyboard": [
+        [
+          {
+            "callback_data": "sample",
+            "callback_game": {},
+            "copy_text": {
+              "text": "sample"
+            },
+            "disabled": {},
+            "icon_custom_emoji_id": "sample",
+            "login_url": {
+              "bot_username": "sample",
+              "forward_text": "sample",
+              "request_write_access": false,
+              "url": "https://example.org/sample"
+            },
+            "pay": false,
+            "style": "danger",
+            "switch_inline_query": "sample",
+            "switch_inline_query_chosen_chat": {
+              "allow_bot_chats": false,
+              "allow_channel_chats": false,
+              "allow_group_chats": false,
+              "allow_user_chats": false,
+              "query": "sample"
+            },
+            "switch_inline_query_current_chat": "sample",
+            "text": "sample",
+            "url": "https://example.org/sample",
+            "web_app": {
+              "url": "https://example.org/sample"
+            }
+          }
+        ]
+      ]
+    },
+    "reply_to_checklist_task_id": 1,
+    "reply_to_message": {
+      "chat": {
+        "id": 1,
+        "type": "private"
+      },
+      "date": 1,
+      "message_id": 1
+    },
+    "reply_to_poll_option_id": "sample",
+    "reply_to_story": {
+      "chat": {
+        "first_name": "sample",
+        "id": 1,
+        "is_direct_messages": true,
+        "is_forum": true,
+        "last_name": "sample",
+        "title": "sample",
+        "type": "private",
+        "username": "sample"
+      },
+      "id": 1
+    },
+    "rich_message": {
+      "blocks": [
+        {
+          "text": "sample",
+          "type": "paragraph"
+        }
+      ],
+      "is_rtl": false
+    },
+    "sender_boost_count": 1,
+    "sender_business_bot": {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    },
+    "sender_chat": {
+      "first_name": "sample",
+      "id": 1,
+      "is_direct_messages": true,
+      "is_forum": true,
+      "last_name": "sample",
+      "title": "sample",
+      "type": "private",
+      "username": "sample"
+    },
+    "sender_tag": "sample",
+    "show_caption_above_media": true,
+    "sticker": {
+      "custom_emoji_id": "sample",
+      "emoji": "sample",
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "is_animated": false,
+      "is_video": false,
+      "mask_position": {
+        "point": "sample",
+        "scale": 1.25,
+        "x_shift": 1.25,
+        "y_shift": 1.25
+      },
+      "needs_repainting": true,
+      "premium_animation": {
+        "file_id": "sample",
+        "file_path": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample"
+      },
+      "set_name": "sample",
+      "thumbnail": {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      },
+      "type": "regular",
+      "width": 1
+    },
+    "story": {
+      "chat": {
+        "first_name": "sample",
+        "id": 1,
+        "is_direct_messages": true,
+        "is_forum": true,
+        "last_name": "sample",
+        "title": "sample",
+        "type": "private",
+        "username": "sample"
+      },
+      "id": 1
+    },
+    "successful_payment": {
+      "currency": "sample",
+      "invoice_payload": "sample",
+      "is_first_recurring": true,
+      "is_recurring": true,
+      "order_info": {
+        "email": "sample",
+        "name": "sample",
+        "phone_number": "sample",
+        "shipping_address": {
+          "city": "sample",
+          "country_code": "sample",
+          "post_code": "sample",
+          "state": "sample",
+          "street_line1": "sample",
+          "street_line2": "sample"
+        }
+      },
+      "provider_payment_charge_id": "sample",
+      "shipping_option_id": "sample",
+      "subscription_expiration_date": 1,
+      "telegram_payment_charge_id": "sample",
+      "total_amount": 1
+    },
+    "suggested_post_approval_failed": {
+      "price": {
+        "amount": 1,
+        "currency": "XTR"
+      },
+      "suggested_post_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      }
+    },
+    "suggested_post_approved": {
+      "price": {
+        "amount": 1,
+        "currency": "XTR"
+      },
+      "send_date": 1,
+      "suggested_post_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      }
+    },
+    "suggested_post_declined": {},
+    "suggested_post_info": {
+      "price": {
+        "amount": 1,
+        "currency": "XTR"
+      },
+      "send_date": 1,
+      "state": "pending"
+    },
+    "suggested_post_paid": {
+      "amount": 1,
+      "currency": "XTR",
+      "star_amount": {
+        "amount": 1,
+        "nanostar_amount": 1
+      },
+      "suggested_post_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      }
+    },
+    "suggested_post_refunded": {
+      "reason": "post_deleted",
+      "suggested_post_message": {
+        "chat": {
+          "id": 1,
+          "type": "private"
+        },
+        "date": 1,
+        "message_id": 1
+      }
+    },
+    "supergroup_chat_created": true,
+    "text": "sample",
+    "ton_wallet_transfer": {
+      "amount": "sample",
+      "comment": "sample",
+      "peer_address": "sample",
+      "transaction_id": "sample"
+    },
+    "unique_gift": {
+      "entities": [
+        {
+          "custom_emoji_id": "sample",
+          "date_time_format": "sample",
+          "language": "sample",
+          "length": 1,
+          "offset": 1,
+          "type": "mention",
+          "unix_time": 1,
+          "url": "https://example.org/sample",
+          "user": {
+            "added_to_attachment_menu": true,
+            "first_name": "sample",
+            "id": 1,
+            "is_bot": false,
+            "is_premium": true,
+            "language_code": "sample",
+            "last_name": "sample",
+            "username": "sample"
+          }
+        }
+      ],
+      "gift": {
+        "backdrop": {
+          "colors": {
+            "center_color": 1,
+            "edge_color": 1,
+            "symbol_color": 1,
+            "text_color": 1
+          },
+          "name": "sample",
+          "rarity_per_mille": 1
+        },
+        "base_name": "sample",
+        "colors": {
+          "dark_theme_main_color": 1,
+          "dark_theme_other_colors": [
+            1
+          ],
+          "light_theme_main_color": 1,
+          "light_theme_other_colors": [
+            1
+          ],
+          "model_custom_emoji_id": "sample",
+          "symbol_custom_emoji_id": "sample"
+        },
+        "gift_id": "sample",
+        "is_burned": true,
+        "is_from_blockchain": true,
+        "is_premium": true,
+        "model": {
+          "name": "sample",
+          "rarity": "uncommon",
+          "rarity_per_mille": 1,
+          "sticker": {
+            "custom_emoji_id": "sample",
+            "emoji": "sample",
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "is_animated": false,
+            "is_video": false,
+            "mask_position": {
+              "point": "sample",
+              "scale": 1.25,
+              "x_shift": 1.25,
+              "y_shift": 1.25
+            },
+            "needs_repainting": true,
+            "premium_animation": {
+              "file_id": "sample",
+              "file_path": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample"
+            },
+            "set_name": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "type": "regular",
+            "width": 1
+          }
+        },
+        "name": "sample",
+        "number": 1,
+        "publisher_chat": {
+          "first_name": "sample",
+          "id": 1,
+          "is_direct_messages": true,
+          "is_forum": true,
+          "last_name": "sample",
+          "title": "sample",
+          "type": "private",
+          "username": "sample"
+        },
+        "symbol": {
+          "name": "sample",
+          "rarity_per_mille": 1,
+          "sticker": {
+            "custom_emoji_id": "sample",
+            "emoji": "sample",
+            "file_id": "sample",
+            "file_size": 1,
+            "file_unique_id": "sample",
+            "height": 1,
+            "is_animated": false,
+            "is_video": false,
+            "mask_position": {
+              "point": "sample",
+              "scale": 1.25,
+              "x_shift": 1.25,
+              "y_shift": 1.25
+            },
+            "needs_repainting": true,
+            "premium_animation": {
+              "file_id": "sample",
+              "file_path": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample"
+            },
+            "set_name": "sample",
+            "thumbnail": {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            },
+            "type": "regular",
+            "width": 1
+          }
+        }
+      },
+      "is_private": true,
+      "last_resale_amount": 1,
+      "last_resale_currency": "XTR",
+      "next_transfer_date": 1,
+      "origin": "upgrade",
+      "owned_gift_id": "sample",
+      "text": "sample",
+      "transfer_star_count": 1
+    },
+    "users_shared": {
+      "request_id": 1,
+      "users": [
+        {
+          "first_name": "sample",
+          "last_name": "sample",
+          "photo": [
+            {
+              "file_id": "sample",
+              "file_size": 1,
+              "file_unique_id": "sample",
+              "height": 1,
+              "width": 1
+            }
+          ],
+          "user_id": 1,
+          "username": "sample"
+        }
+      ]
+    },
+    "venue": {
+      "address": "sample",
+      "foursquare_id": "sample",
+      "foursquare_type": "sample",
+      "google_place_id": "sample",
+      "google_place_type": "sample",
+      "location": {
+        "heading": 1,
+        "horizontal_accuracy": 1.25,
+        "latitude": 1.25,
+        "live_period": 1,
+        "longitude": 1.25,
+        "proximity_alert_radius": 1
+      },
+      "title": "sample"
+    },
+    "via_bot": {
+      "added_to_attachment_menu": true,
+      "first_name": "sample",
+      "id": 1,
+      "is_bot": false,
+      "is_premium": true,
+      "language_code": "sample",
+      "last_name": "sample",
+      "username": "sample"
+    },
+    "video": {
+      "cover": [
+        {
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "duration": 1,
+      "file_id": "sample",
+      "file_name": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "height": 1,
+      "mime_type": "sample",
+      "qualities": [
+        {
+          "codec": "sample",
+          "file_id": "sample",
+          "file_size": 1,
+          "file_unique_id": "sample",
+          "height": 1,
+          "width": 1
+        }
+      ],
+      "start_timestamp": 1,
+      "thumbnail": {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      },
+      "width": 1
+    },
+    "video_chat_ended": {
+      "duration": 1
+    },
+    "video_chat_participants_invited": {
+      "users": [
+        {
+          "added_to_attachment_menu": true,
+          "first_name": "sample",
+          "id": 1,
+          "is_bot": false,
+          "is_premium": true,
+          "language_code": "sample",
+          "last_name": "sample",
+          "username": "sample"
+        }
+      ]
+    },
+    "video_chat_scheduled": {
+      "start_date": 1
+    },
+    "video_chat_started": {},
+    "video_note": {
+      "duration": 1,
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "length": 1,
+      "thumbnail": {
+        "file_id": "sample",
+        "file_size": 1,
+        "file_unique_id": "sample",
+        "height": 1,
+        "width": 1
+      }
+    },
+    "voice": {
+      "duration": 1,
+      "file_id": "sample",
+      "file_size": 1,
+      "file_unique_id": "sample",
+      "mime_type": "sample"
+    },
+    "web_app_data": {
+      "button_text": "sample",
+      "data": "sample"
+    },
+    "widget": {
+      "chat_data": "sample",
+      "height": 1,
+      "html": "sample",
+      "id": "sample",
+      "public_data": "sample",
+      "width": 1
+    },
+    "write_access_allowed": {
+      "from_attachment_menu": false,
+      "from_request": false,
+      "inviter": {
+        "added_to_attachment_menu": true,
+        "first_name": "sample",
+        "id": 1,
+        "is_bot": false,
+        "is_premium": true,
+        "language_code": "sample",
+        "last_name": "sample",
+        "username": "sample"
+      },
+      "web_app_name": "sample"
+    }
+  }
+}
