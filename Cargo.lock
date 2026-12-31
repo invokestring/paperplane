@@ -1754,7 +1754,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-client"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "bytes",
  "fastrand",
@@ -1778,7 +1778,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-dispatch"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "axum",
  "divan",
@@ -1803,7 +1803,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-fsm"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "futures-util",
  "paperplane-client",
@@ -1824,7 +1824,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-i18n"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "fluent-bundle",
  "paperplane-client",
@@ -1859,7 +1859,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-macros"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "darling 0.24.1",
  "fluent-syntax",
@@ -1877,7 +1877,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-test"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "futures-util",
  "insta",
@@ -1896,7 +1896,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-tg"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "axum",
  "futures-util",
@@ -1921,7 +1921,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-types"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "chrono",
  "divan",
@@ -1935,7 +1935,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-utils"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek",
