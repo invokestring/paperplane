@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -59,15 +60,51 @@ fn event_layers(path: &[&Router], position: EventPosition) -> Option<Layers> {
     (!middleware.is_empty()).then(|| middleware.into())
 }
 
-impl Route {
-    pub(super) async fn invoke(
+impl super::Routes {
+    pub(super) async fn invoke_all(
         &self,
         context: &Context,
         path: &[&Router],
     ) -> Result<RouteOutcome, RouteFailure> {
-        let Some(layers) = event_layers(path, EventPosition::Outer) else {
-            return self.invoke_filtered(context, path).await;
-        };
+        if self.ordered.is_empty() {
+            return Ok(RouteOutcome::Unhandled);
+        }
+        let outer = event_layers(path, EventPosition::Outer);
+        if outer.is_none()
+            && let Some(index) = &self.index
+        {
+            for position in index.candidates(context) {
+                let route = &self.ordered[position];
+                if route.invoke_filtered(context, path).await? == RouteOutcome::Handled {
+                    return Ok(RouteOutcome::Handled);
+                }
+            }
+            return Ok(RouteOutcome::Unhandled);
+        }
+        for route in &self.ordered {
+            let outcome = match &outer {
+                Some(layers) => {
+                    route
+                        .invoke_outer(context, path, Arc::clone(layers))
+                        .await?
+                }
+                None => route.invoke_filtered(context, path).await?,
+            };
+            if outcome == RouteOutcome::Handled {
+                return Ok(outcome);
+            }
+        }
+        Ok(RouteOutcome::Unhandled)
+    }
+}
+
+impl Route {
+    async fn invoke_outer(
+        &self,
+        context: &Context,
+        path: &[&Router],
+        layers: Layers,
+    ) -> Result<RouteOutcome, RouteFailure> {
         let invocation = Arc::new(Invocation::new(context.clone()));
         let action = Action::Route {
             route: self.clone(),
@@ -99,19 +136,22 @@ impl Route {
         let FilterOutcome::Matched(data) = outcome else {
             return Ok(RouteOutcome::Unhandled);
         };
-        let mut scoped = context.clone();
-        scoped.extensions_mut().extend(data);
+        let mut scoped = Cow::Borrowed(context);
+        if !data.is_empty() {
+            scoped.to_mut().extensions_mut().extend(data);
+        }
         let Some(layers) = event_layers(path, EventPosition::Inner) else {
-            return match run_handler(Arc::clone(&self.handler), scoped.clone()).await {
+            return match run_handler(Arc::clone(&self.handler), scoped.as_ref().clone()).await {
                 Ok(()) => Ok(RouteOutcome::Handled),
                 Err(error) if error.is::<Skip>() => Ok(RouteOutcome::Unhandled),
                 Err(error) => Err(RouteFailure {
-                    context: scoped,
+                    context: scoped.into_owned(),
                     error,
                     stage: FailureStage::Handler,
                 }),
             };
         };
+        let scoped = scoped.into_owned();
         let invocation = Arc::new(Invocation::new(scoped.clone()));
         let terminal = Arc::new(Continuation {
             action: Action::Handler(Arc::clone(&self.handler)),

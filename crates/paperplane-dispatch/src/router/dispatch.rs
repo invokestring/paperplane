@@ -8,10 +8,15 @@ use crate::{Context, FilterOutcome, HandlerError};
 pub(super) async fn run(router: &Router, context: Context) -> Result<RouteOutcome, HandlerError> {
     stop_watched_draft(context.bot(), context.update());
     let middleware = router.outer_update(&context);
-    let result = if middleware.is_empty() {
-        router.dispatch_tree(context, &[], Entry::Outer).await
-    } else {
+    let result = if !middleware.is_empty() {
         pipeline::run_tree(router, context, &[], Entry::Filters, true, middleware).await
+    } else if router.inner.children.is_empty()
+        && router.inner.filters.is_empty()
+        && router.inner.inner_update.is_empty()
+    {
+        router.dispatch_routes(&context, &[router]).await
+    } else {
+        router.dispatch_tree(context, &[], Entry::Filters).await
     };
     resolve(result).await
 }
@@ -32,15 +37,34 @@ enum Visit<'a> {
 }
 
 impl Router {
+    async fn dispatch_routes(
+        &self,
+        context: &Context,
+        path: &[&Router],
+    ) -> Result<RouteOutcome, TreeFailure> {
+        let candidates = match crate::media_group::route_kind(context) {
+            Some(kind) => self.inner.routes.get(kind),
+            None => Some(&self.inner.unknown),
+        };
+        let Some(routes) = candidates else {
+            return Ok(RouteOutcome::Unhandled);
+        };
+        routes
+            .invoke_all(context, path)
+            .await
+            .map_err(|failure| tree_failure(failure, path))
+    }
+
     pub(super) async fn dispatch_tree<'a>(
         &'a self,
         context: Context,
         prefix: &'a [Router],
         entry: Entry,
     ) -> Result<RouteOutcome, TreeFailure> {
-        let mut pending = vec![Visit::Enter(self, context, entry)];
+        let mut root = Some(Visit::Enter(self, context, entry));
+        let mut pending = Vec::new();
         let mut path: Vec<&Router> = prefix.iter().collect();
-        'routers: while let Some(visit) = pending.pop() {
+        'routers: while let Some(visit) = root.take().or_else(|| pending.pop()) {
             let Visit::Enter(router, context, entry) = visit else {
                 path.pop();
                 continue;
@@ -97,16 +121,12 @@ impl Router {
                     Err(failure) => return Err(failure),
                 }
             }
-            let candidates: &[super::Route] = match crate::media_group::route_kind(&context) {
-                Some(kind) => router.inner.routes.get(kind).map_or(&[], Vec::as_slice),
-                None => &router.inner.unknown,
-            };
-            for candidate in candidates {
-                match candidate.invoke(&context, &path).await {
-                    Ok(RouteOutcome::Handled) => return Ok(RouteOutcome::Handled),
-                    Ok(RouteOutcome::Unhandled) => {}
-                    Err(failure) => return Err(tree_failure(failure, &path)),
-                }
+            if router.dispatch_routes(&context, &path).await? == RouteOutcome::Handled {
+                return Ok(RouteOutcome::Handled);
+            }
+            if router.inner.children.is_empty() {
+                path.pop();
+                continue;
             }
             pending.push(Visit::Leave);
             pending.extend(

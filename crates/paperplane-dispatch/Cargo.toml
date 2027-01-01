@@ -22,6 +22,7 @@ paperplane-client.workspace = true
 paperplane-types.workspace = true
 regex.workspace = true
 serde_json = { workspace = true, optional = true }
+stackfuture.workspace = true
 subtle = { workspace = true, optional = true }
 thiserror.workspace = true
 tokio = { workspace = true, features = ["macros", "rt", "signal", "sync", "time"] }

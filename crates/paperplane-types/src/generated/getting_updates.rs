@@ -42,13 +42,50 @@ impl<'de> serde::Deserialize<'de> for Update {
     where
         D: serde::Deserializer<'de>,
     {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let update_id = value
-            .get("update_id")
-            .and_then(serde_json::Value::as_i64)
-            .ok_or_else(|| serde::de::Error::custom("Update.update_id must be an i64 integer"))?;
-        let kind = crate::UpdateKind::from_value(value).map_err(serde::de::Error::custom)?;
-        Ok(Self { update_id, kind })
+        #[derive(serde::Deserialize)]
+        #[serde(transparent)]
+        struct Key<'a>(#[serde(borrow)] std::borrow::Cow<'a, str>);
+        struct Visitor;
+        impl<'de> serde::de::Visitor<'de> for Visitor {
+            type Value = Update;
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("a Telegram update")
+            }
+            fn visit_map<A: serde::de::MapAccess<'de>>(
+                self,
+                mut map: A,
+            ) -> Result<Update, A::Error> {
+                let mut id = None;
+                let mut first = None;
+                let mut extra = serde_json::Map::new();
+                while let Some(Key(key)) = map.next_key::<Key<'de>>()? {
+                    let value = map.next_value::<serde_json::Value>()?;
+                    if key == "update_id" {
+                        id = value.as_i64();
+                    } else if first.as_ref().is_none_or(|(name, _)| name == &key) {
+                        first = Some((key, value));
+                    } else {
+                        extra.insert(key.into_owned(), value);
+                    }
+                }
+                let update_id = id.ok_or_else(|| {
+                    serde::de::Error::custom("Update.update_id must be an i64 integer")
+                })?;
+                if let Some((key, value)) = first {
+                    if extra.is_empty() && crate::UpdateKind::is_known_key(&key) {
+                        let kind = crate::UpdateKind::decode(&key, value)
+                            .map_err(serde::de::Error::custom)?;
+                        return Ok(Update { update_id, kind });
+                    }
+                    extra.insert(key.into_owned(), value);
+                }
+                extra.insert("update_id".into(), update_id.into());
+                let kind = crate::UpdateKind::from_value(serde_json::Value::Object(extra))
+                    .map_err(serde::de::Error::custom)?;
+                Ok(Update { update_id, kind })
+            }
+        }
+        deserializer.deserialize_map(Visitor)
     }
 }
 /// This [object](https://core.telegram.org/bots/api#available-types) represents an incoming update.
@@ -252,69 +289,52 @@ impl UpdateKind {
         if matching.next().is_some() {
             return Ok(Self::Unknown(value));
         }
-        match key.as_str() {
-            "message" => crate::Message::deserialize_boxed(payload.take()).map(Self::Message),
-            "edited_message" => {
-                crate::Message::deserialize_boxed(payload.take()).map(Self::EditedMessage)
-            }
-            "channel_post" => {
-                crate::Message::deserialize_boxed(payload.take()).map(Self::ChannelPost)
-            }
+        Self::decode(key, payload.take())
+    }
+    fn decode(key: &str, payload: serde_json::Value) -> Result<Self, serde_json::Error> {
+        match key {
+            "message" => crate::Message::deserialize_boxed(payload).map(Self::Message),
+            "edited_message" => crate::Message::deserialize_boxed(payload).map(Self::EditedMessage),
+            "channel_post" => crate::Message::deserialize_boxed(payload).map(Self::ChannelPost),
             "edited_channel_post" => {
-                crate::Message::deserialize_boxed(payload.take()).map(Self::EditedChannelPost)
+                crate::Message::deserialize_boxed(payload).map(Self::EditedChannelPost)
             }
-            "business_connection" => {
-                serde_json::from_value(payload.take()).map(Self::BusinessConnection)
-            }
+            "business_connection" => serde_json::from_value(payload).map(Self::BusinessConnection),
             "business_message" => {
-                crate::Message::deserialize_boxed(payload.take()).map(Self::BusinessMessage)
+                crate::Message::deserialize_boxed(payload).map(Self::BusinessMessage)
             }
             "edited_business_message" => {
-                crate::Message::deserialize_boxed(payload.take()).map(Self::EditedBusinessMessage)
+                crate::Message::deserialize_boxed(payload).map(Self::EditedBusinessMessage)
             }
             "deleted_business_messages" => {
-                serde_json::from_value(payload.take()).map(Self::DeletedBusinessMessages)
+                serde_json::from_value(payload).map(Self::DeletedBusinessMessages)
             }
-            "guest_message" => {
-                crate::Message::deserialize_boxed(payload.take()).map(Self::GuestMessage)
-            }
-            "message_reaction" => serde_json::from_value(payload.take()).map(Self::MessageReaction),
+            "guest_message" => crate::Message::deserialize_boxed(payload).map(Self::GuestMessage),
+            "message_reaction" => serde_json::from_value(payload).map(Self::MessageReaction),
             "message_reaction_count" => {
-                serde_json::from_value(payload.take()).map(Self::MessageReactionCount)
+                serde_json::from_value(payload).map(Self::MessageReactionCount)
             }
-            "inline_query" => serde_json::from_value(payload.take()).map(Self::InlineQuery),
-            "chosen_inline_result" => {
-                serde_json::from_value(payload.take()).map(Self::ChosenInlineResult)
-            }
-            "callback_query" => serde_json::from_value(payload.take()).map(Self::CallbackQuery),
-            "widget_query" => serde_json::from_value(payload.take()).map(Self::WidgetQuery),
-            "shared_widget_query" => {
-                serde_json::from_value(payload.take()).map(Self::SharedWidgetQuery)
-            }
-            "shipping_query" => serde_json::from_value(payload.take()).map(Self::ShippingQuery),
-            "pre_checkout_query" => {
-                serde_json::from_value(payload.take()).map(Self::PreCheckoutQuery)
-            }
-            "purchased_paid_media" => {
-                serde_json::from_value(payload.take()).map(Self::PurchasedPaidMedia)
-            }
-            "poll" => serde_json::from_value(payload.take()).map(Self::Poll),
-            "poll_answer" => serde_json::from_value(payload.take()).map(Self::PollAnswer),
-            "my_chat_member" => serde_json::from_value(payload.take()).map(Self::MyChatMember),
-            "chat_member" => serde_json::from_value(payload.take()).map(Self::ChatMember),
-            "chat_join_request" => {
-                serde_json::from_value(payload.take()).map(Self::ChatJoinRequest)
-            }
-            "chat_boost" => serde_json::from_value(payload.take()).map(Self::ChatBoost),
-            "removed_chat_boost" => {
-                serde_json::from_value(payload.take()).map(Self::RemovedChatBoost)
-            }
-            "managed_bot" => serde_json::from_value(payload.take()).map(Self::ManagedBot),
-            "subscription" => serde_json::from_value(payload.take()).map(Self::Subscription),
+            "inline_query" => serde_json::from_value(payload).map(Self::InlineQuery),
+            "chosen_inline_result" => serde_json::from_value(payload).map(Self::ChosenInlineResult),
+            "callback_query" => serde_json::from_value(payload).map(Self::CallbackQuery),
+            "widget_query" => serde_json::from_value(payload).map(Self::WidgetQuery),
+            "shared_widget_query" => serde_json::from_value(payload).map(Self::SharedWidgetQuery),
+            "shipping_query" => serde_json::from_value(payload).map(Self::ShippingQuery),
+            "pre_checkout_query" => serde_json::from_value(payload).map(Self::PreCheckoutQuery),
+            "purchased_paid_media" => serde_json::from_value(payload).map(Self::PurchasedPaidMedia),
+            "poll" => serde_json::from_value(payload).map(Self::Poll),
+            "poll_answer" => serde_json::from_value(payload).map(Self::PollAnswer),
+            "my_chat_member" => serde_json::from_value(payload).map(Self::MyChatMember),
+            "chat_member" => serde_json::from_value(payload).map(Self::ChatMember),
+            "chat_join_request" => serde_json::from_value(payload).map(Self::ChatJoinRequest),
+            "chat_boost" => serde_json::from_value(payload).map(Self::ChatBoost),
+            "removed_chat_boost" => serde_json::from_value(payload).map(Self::RemovedChatBoost),
+            "managed_bot" => serde_json::from_value(payload).map(Self::ManagedBot),
+            "subscription" => serde_json::from_value(payload).map(Self::Subscription),
             "stopped_message_generation" => {
-                serde_json::from_value(payload.take()).map(Self::StoppedMessageGeneration)
+                serde_json::from_value(payload).map(Self::StoppedMessageGeneration)
             }
-            _ => Ok(Self::Unknown(value)),
+            _ => unreachable!("only known update keys are decoded"),
         }
     }
 }

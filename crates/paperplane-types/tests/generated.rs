@@ -157,6 +157,22 @@ fn future_large_floating_numbers_keep_their_value_after_json_round_trip() {
 }
 
 #[test]
+fn update_envelopes_keep_duplicate_key_and_ambiguous_payload_semantics() {
+    let update: Update = serde_json::from_str(
+        r#"{"message":null,"update_id":false,"mess\u0061ge":{"message_id":7,"date":1,"chat":{"id":2,"type":"private"}},"update_id":9}"#,
+    )
+    .unwrap();
+    assert_eq!(update.update_id, 9);
+    assert!(matches!(update.kind, UpdateKind::Message(message) if message.message_id == 7));
+    let raw = r#"{"message":null,"extra":{"a":1},"edited_message":false,"update_id":-2}"#;
+    let update: Update = serde_json::from_str(raw).unwrap();
+    assert!(
+        matches!(&update.kind, UpdateKind::Unknown(value) if value == &serde_json::from_str::<serde_json::Value>(raw).unwrap())
+    );
+    assert!(serde_json::from_str::<Update>(r#"{"update_id":1,"update_id":null}"#).is_err());
+}
+
+#[test]
 fn decoding_an_owned_update_reuses_the_message_text_buffer() {
     let json = serde_json::json!({
         "update_id": 1,

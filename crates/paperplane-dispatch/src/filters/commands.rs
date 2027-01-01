@@ -252,6 +252,12 @@ pub fn command(name: impl Into<String>) -> FilterExpr<CommandFilter> {
     })
 }
 
+impl CommandFilter {
+    pub(super) fn exact_name(&self) -> Option<&str> {
+        (!self.options.ignore_case).then_some(&self.name)
+    }
+}
+
 impl Filter<Message> for CommandFilter {
     async fn check(&self, event: &Message, context: &Context) -> FilterResult {
         let Some(command) = self

@@ -32,6 +32,15 @@ pub struct MessageFilter {
     predicate: MessagePredicate,
 }
 
+impl MessageFilter {
+    pub(super) fn exact_text(&self) -> Option<&str> {
+        match &self.predicate {
+            MessagePredicate::TextEq(text) => Some(text),
+            _ => None,
+        }
+    }
+}
+
 impl Filter<Message> for MessageFilter {
     fn check(
         &self,
@@ -207,6 +216,15 @@ enum CallbackPredicate {
 #[derive(Debug, Clone)]
 pub struct CallbackFilter {
     predicate: CallbackPredicate,
+}
+
+impl CallbackFilter {
+    pub(super) fn exact_data(&self) -> Option<&str> {
+        match &self.predicate {
+            CallbackPredicate::Equals(data) => Some(data),
+            CallbackPredicate::Prefix(_) => None,
+        }
+    }
 }
 
 impl Filter<CallbackQuery> for CallbackFilter {

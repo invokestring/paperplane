@@ -322,6 +322,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 
 [[package]]
+name = "const_panic"
+version = "0.2.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9603f79528ece8163c496f8932121cb36cfe46259e9c907bb3d8205139d7caa3"
+dependencies = [
+ "typewit",
+]
+
+[[package]]
 name = "core-foundation"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1754,7 +1763,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-client"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "bytes",
  "fastrand",
@@ -1778,7 +1787,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-dispatch"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "axum",
  "divan",
@@ -1791,6 +1800,7 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
+ "stackfuture",
  "subtle",
  "thiserror",
  "tokio",
@@ -1803,7 +1813,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-fsm"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "futures-util",
  "paperplane-client",
@@ -1824,7 +1834,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-i18n"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "fluent-bundle",
  "paperplane-client",
@@ -1859,7 +1869,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-macros"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "darling 0.24.1",
  "fluent-syntax",
@@ -1877,7 +1887,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-test"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "futures-util",
  "insta",
@@ -1896,7 +1906,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-tg"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "axum",
  "futures-util",
@@ -1921,7 +1931,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-types"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "chrono",
  "divan",
@@ -1935,7 +1945,7 @@ dependencies = [
 
 [[package]]
 name = "paperplane-utils"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek",
@@ -2949,6 +2959,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
+name = "stackfuture"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "115beb9c69db2393ff10b75a1b8587a51716e5551d015001e55320ed279d32f9"
+dependencies = [
+ "const_panic",
+]
+
+[[package]]
 name = "string_cache"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3422,6 +3441,12 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
+name = "typewit"
+version = "1.15.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "214ca0b2191785cbc06209b9ca1861e048e39b5ba33574b3cedd58363d5bb5f6"
 
 [[package]]
 name = "unarray"

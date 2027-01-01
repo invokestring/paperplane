@@ -57,6 +57,25 @@ impl From<bool> for FilterOutcome {
 
 pub type FilterResult = Result<FilterOutcome, HandlerError>;
 
+pub(crate) enum RouteKey<'a> {
+    Exact(&'a str),
+    Command(&'a str),
+}
+
+pub(crate) fn route_key(filter: &dyn std::any::Any) -> Option<RouteKey<'_>> {
+    if let Some(expr) = filter.downcast_ref::<FilterExpr<MessageFilter>>() {
+        return expr.filter.exact_text().map(RouteKey::Exact);
+    }
+    if let Some(expr) = filter.downcast_ref::<FilterExpr<CallbackFilter>>() {
+        return expr.filter.exact_data().map(RouteKey::Exact);
+    }
+    filter
+        .downcast_ref::<FilterExpr<CommandFilter>>()?
+        .filter
+        .exact_name()
+        .map(RouteKey::Command)
+}
+
 #[diagnostic::on_unimplemented(
     message = "`{Self}` cannot filter `{E}`",
     note = "implement Filter for this event type or use a closure Fn(&E) -> bool"

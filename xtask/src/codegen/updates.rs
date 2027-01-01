@@ -74,6 +74,7 @@ fn update(definition: &TypeDef, fields: &[Field], equality: &TokenStream) -> Rus
         .map_or("", |field| field.description.as_str());
     let docs = documentation(description, "Update");
     let constructor_docs = documentation(&definition.description, "Update");
+    let deserialize = update_deserializer();
     let body = quote! {
         #[derive(Debug, Clone, PartialEq, #equality)]
         #[non_exhaustive]
@@ -100,19 +101,59 @@ fn update(definition: &TypeDef, fields: &[Field], equality: &TokenStream) -> Rus
                 serde::Serialize::serialize(&value, serializer)
             }
         }
+        #deserialize
+    };
+    item("Update", definition, body)
+}
+
+fn update_deserializer() -> TokenStream {
+    quote! {
         impl<'de> serde::Deserialize<'de> for Update {
             fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
             where D: serde::Deserializer<'de> {
-                let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-                let update_id = value.get("update_id")
-                    .and_then(serde_json::Value::as_i64)
-                    .ok_or_else(|| serde::de::Error::custom("Update.update_id must be an i64 integer"))?;
-                let kind = crate::UpdateKind::from_value(value).map_err(serde::de::Error::custom)?;
-                Ok(Self { update_id, kind })
+                #[derive(serde::Deserialize)]
+                #[serde(transparent)]
+                struct Key<'a>(#[serde(borrow)] std::borrow::Cow<'a, str>);
+
+                struct Visitor;
+                impl<'de> serde::de::Visitor<'de> for Visitor {
+                    type Value = Update;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        formatter.write_str("a Telegram update")
+                    }
+
+                    fn visit_map<A: serde::de::MapAccess<'de>>(self, mut map: A) -> Result<Update, A::Error> {
+                        let mut id = None;
+                        let mut first = None;
+                        let mut extra = serde_json::Map::new();
+                        while let Some(Key(key)) = map.next_key::<Key<'de>>()? {
+                            let value = map.next_value::<serde_json::Value>()?;
+                            if key == "update_id" {
+                                id = value.as_i64();
+                            } else if first.as_ref().is_none_or(|(name, _)| name == &key) {
+                                first = Some((key, value));
+                            } else {
+                                extra.insert(key.into_owned(), value);
+                            }
+                        }
+                        let update_id = id.ok_or_else(|| serde::de::Error::custom("Update.update_id must be an i64 integer"))?;
+                        if let Some((key, value)) = first {
+                            if extra.is_empty() && crate::UpdateKind::is_known_key(&key) {
+                                let kind = crate::UpdateKind::decode(&key, value).map_err(serde::de::Error::custom)?;
+                                return Ok(Update { update_id, kind });
+                            }
+                            extra.insert(key.into_owned(), value);
+                        }
+                        extra.insert("update_id".into(), update_id.into());
+                        let kind = crate::UpdateKind::from_value(serde_json::Value::Object(extra)).map_err(serde::de::Error::custom)?;
+                        Ok(Update { update_id, kind })
+                    }
+                }
+                deserializer.deserialize_map(Visitor)
             }
         }
-    };
-    item("Update", definition, body)
+    }
 }
 
 fn update_kind(
@@ -153,7 +194,7 @@ fn update_kind(
         } else {
             quote! { serde_json::from_value }
         };
-        arms.push(quote! { #key => #decode(payload.take()).map(Self::#variant), });
+        arms.push(quote! { #key => #decode(payload).map(Self::#variant), });
     }
     let body = quote! {
         #[derive(Debug, Clone, PartialEq, #equality serde::Serialize)]
@@ -178,9 +219,12 @@ fn update_kind(
                 if matching.next().is_some() {
                     return Ok(Self::Unknown(value));
                 }
-                match key.as_str() {
+                Self::decode(key, payload.take())
+            }
+            fn decode(key: &str, payload: serde_json::Value) -> Result<Self, serde_json::Error> {
+                match key {
                     #(#arms)*
-                    _ => Ok(Self::Unknown(value)),
+                    _ => unreachable!("only known update keys are decoded"),
                 }
             }
         }

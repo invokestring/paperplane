@@ -373,6 +373,16 @@ The `Dispatcher` receives an `Update` from polling, a webhook, or a test. It che
 
 ### Benchmarks
 
+#### Update processing · 1.1.1 vs 1.2.0
+
+With 100 exact text routes, paperplane 1.2.0 processed 100,000 messages in **390 ms instead of 1,354 ms**. The first chart includes JSON parsing, routing and the handler. The second measures a burst of already parsed updates waiting for their turn per chat.
+
+![Time per batch: 2.60× faster with one route and 3.47× with 100 routes. Draining 4,000 queued updates was 29.48× faster in one chat, 32.66× in four chats and 1.32× in 256 chats.](benches/dispatch/dispatch.png)
+
+Medians of five offline runs per version. The two panels have different scales. Neither measures Telegram response time. [Workloads and raw samples](benches/dispatch) · [Reproduce the measurements](benches/README.md#dispatch-120)
+
+#### JSON parsing · library comparison
+
 **JSON → `Update`**. Time to parse one update and drop the resulting object, in microseconds. Lower is better. All three charts use the same scale.
 
 ![Text: paperplane 1.997 µs, teloxide-core 2.288 µs, aiogram 11.595 µs](benches/compare/text.svg)
@@ -420,7 +430,7 @@ uv run --isolated --no-project --python 3.14.10 --with-requirements benches/comp
 
 **Offline tests check what the bot sends.** They cannot prove that a live bot has permission to post in a particular chat or that Telegram will accept a payment. Use a separate test bot for live checks.
 
-**A local benchmark does not measure a conversation.** The charts time a single parse and drop. A production bot also waits for its database, the network and Telegram's rate limits.
+**A local benchmark does not measure a conversation.** A production bot also waits for its database, the network and Telegram's rate limits.
 
 **The API snapshot is versioned.** Unknown update types keep their original JSON. Using a new method with typed arguments requires a crate version that supports it.
 

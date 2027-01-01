@@ -1,0 +1,15 @@
+[package]
+name = "paperplane-batch-timing"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+paperplane-types = { path = "../../crates/paperplane-types" }
+paperplane-client = { path = "../../crates/paperplane-client", default-features = false }
+paperplane-dispatch = { path = "../../crates/paperplane-dispatch" }
+paperplane-test = { path = "../../crates/paperplane-test", default-features = false, features = ["dispatch"] }
+tokio = { version = "1", features = ["rt"] }
+serde_json = "1"

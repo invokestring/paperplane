@@ -176,9 +176,10 @@ Both benchmark sets are part of `cargo xtask ci --full`.
 - Routing and update parsing cost microseconds, while a single request to Telegram
   costs tens of milliseconds. The bottleneck is almost always the network and the
   limits, not the routing.
-- A long list of routes at one level is noticeable: a non-matching update walks all of
-  them. Split the bot into nested routers with a shared filter — a subtree whose
-  filter did not match is skipped entirely.
+- Since 1.2, the router indexes exact text, callback data and case-sensitive
+  command filters. Registration order still decides which handler runs first.
+  Outer event middleware still sees every candidate. For custom filters, group
+  routes under a shared filter to skip an entire subtree on a miss.
 - Heavy work does not belong inside a handler that holds the chat's queue: hand it to
   a background task and leave the handler with the answer to the user.
 - For long operations set a `handler_timeout` and an action indicator

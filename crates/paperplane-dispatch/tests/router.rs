@@ -3,7 +3,7 @@ use std::io;
 use std::sync::{Arc, Mutex};
 
 use paperplane_client::Bot;
-use paperplane_dispatch::filters::{any, regex};
+use paperplane_dispatch::filters::{any, callback_data_eq, command, regex, text_eq};
 use paperplane_dispatch::{
     Captures, Context, Data, Extensions, Filter, FilterOutcome, FilterResult, HandlerResult,
     Rejection, RouteOutcome, Router, Skip,
@@ -75,6 +75,84 @@ async fn routes_try_filters_in_registration_order_and_stop_after_the_first_handl
         RouteOutcome::Handled
     );
     assert_eq!(calls(&context), ["first"]);
+}
+
+#[tokio::test]
+async fn indexed_routes_merge_duplicates_and_custom_filters_in_registration_order() {
+    async fn skip(calls: Data<Calls>) -> HandlerResult {
+        calls.entries.lock().unwrap().push("skip");
+        Err(Skip.into())
+    }
+
+    let context = context("edited_message");
+    let router = Router::new()
+        .edited_message(|_: &Message| false, second)
+        .edited_message(text_eq("secret-key"), second)
+        .edited_message(text_eq("order:42"), skip)
+        .edited_message(any(), skip)
+        .edited_message(text_eq("order:42"), first)
+        .edited_message(any(), second);
+    assert!(!format!("{router:?}").contains("secret-key"));
+    assert_eq!(
+        router.dispatch(context.clone()).await.unwrap(),
+        RouteOutcome::Handled
+    );
+    assert_eq!(calls(&context), ["skip", "skip", "first"]);
+}
+
+#[tokio::test]
+async fn command_index_preserves_custom_prefix_case_mention_and_unicode_whitespace() {
+    let source = context("message");
+    let mut update = source.update().clone();
+    let UpdateKind::Message(message) = &mut update.kind else {
+        unreachable!()
+    };
+    message.text = Some("!foo@BOT\u{2003}arg".into());
+    let mut input = Context::new(source.bot().clone(), update);
+    input.extensions_mut().extend(source.extensions().clone());
+    let router = Router::new()
+        .message(command("start"), second)
+        .message(command("foo"), second)
+        .message(command("foo").prefixes(['!']).bot_username("bot"), first)
+        .message(text_eq("!foo@BOT\u{2003}arg"), second);
+    assert_eq!(
+        router.dispatch(input.clone()).await.unwrap(),
+        RouteOutcome::Handled
+    );
+    assert_eq!(calls(&input), ["first"]);
+    let router = Router::new()
+        .message(
+            command("FOO")
+                .prefixes(['!'])
+                .ignore_case(true)
+                .ignore_mention(true),
+            second,
+        )
+        .message(command("foo").prefixes(['!']).ignore_mention(true), first);
+    router.dispatch(input.clone()).await.unwrap();
+    assert_eq!(calls(&input), ["first", "second"]);
+}
+
+#[tokio::test]
+async fn indexed_callback_data_distinguishes_an_empty_value_from_no_value() {
+    let router = Router::new()
+        .callback_query(callback_data_eq(""), first)
+        .callback_query(callback_data_eq("order"), second);
+    for (data, expected) in [
+        (None, vec![]),
+        (Some(""), vec!["first"]),
+        (Some("order"), vec!["second"]),
+    ] {
+        let source = context("message");
+        let update = serde_json::from_value(json!({
+            "update_id": 1,
+            "callback_query": {"id":"1","from":{"id":1,"first_name":"test","is_bot":false},"chat_instance":"chat","data":data}
+        })).unwrap();
+        let mut input = Context::new(source.bot().clone(), update);
+        input.extensions_mut().extend(source.extensions().clone());
+        router.dispatch(input.clone()).await.unwrap();
+        assert_eq!(calls(&input), expected);
+    }
 }
 
 #[tokio::test]
@@ -244,6 +322,28 @@ async fn filters_borrow_the_original_event_without_cloning_the_dto() {
             .unwrap(),
         RouteOutcome::Handled
     );
+}
+
+#[tokio::test]
+async fn large_filter_futures_keep_their_state_across_suspension() {
+    struct Buffered;
+
+    impl Filter<Message> for Buffered {
+        async fn check(&self, event: &Message, _: &Context) -> FilterResult {
+            let mut buffer = [0; 512];
+            let text = event.text.as_deref().unwrap().as_bytes();
+            buffer[..text.len()].copy_from_slice(text);
+            tokio::task::yield_now().await;
+            Ok((&buffer[..text.len()] == b"order:42").into())
+        }
+    }
+
+    let context = context("message");
+    let router = Router::new()
+        .message(Buffered, first)
+        .message(any(), second);
+    router.dispatch(context.clone()).await.unwrap();
+    assert_eq!(calls(&context), ["first"]);
 }
 
 struct Gate {

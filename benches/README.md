@@ -1,5 +1,38 @@
 # Бенчмарки
 
+## Dispatch 1.2.0
+
+[График](dispatch/dispatch.ru.png) сравнивает `v1.1.1` (`c3c17a1`) и код
+`v1.2.0` до изменения номера версии. Linux x86-64, AMD Ryzen 7 5700X,
+логический CPU 8, Rust 1.101.0, `release`, однопоточный Tokio, без сети.
+
+- `paperplane-batch-timing`: 1 000 сообщений для прогрева, затем 100 000
+  последовательных вызовов `serde_json::from_slice` и `Dispatcher::feed`.
+  Совпадения равномерно распределены по маршрутам `text_eq`. Обработчик
+  проверяет номер сообщения, отправителя и текст через `Ctx<Message>`.
+- `backlog`: 128 событий для прогрева, затем 4 000 вызовов `submit` до
+  ожидания результатов, `Concurrency::per_chat(64)`. Контексты подготовлены
+  заранее, обработчик не делает запросов. Измеряется время от постановки
+  первого события до завершения последнего. Это не задержка одного события.
+
+Для повторения запустите в корне каждой версии с одинаковым каталогом
+`benches/dispatch` из 1.2.0. Для 1.1.1 перед сборкой замените
+`benches/dispatch/Cargo.lock` копией корневого `Cargo.lock` и выполните
+`cargo build --release --manifest-path benches/dispatch/Cargo.toml` без
+`--locked`, чтобы Cargo обновил состав локального стенда.
+
+```sh
+cargo build --locked --release --manifest-path benches/dispatch/Cargo.toml
+taskset -c 8 benches/dispatch/target/release/paperplane-batch-timing 100000
+taskset -c 8 benches/dispatch/target/release/backlog 4000
+```
+
+В [CSV](dispatch) столбцы — число маршрутов или чатов, размер партии,
+наносекунды. Прогоны версий чередовались. `python benches/dispatch/charts.py`
+строит PNG на обоих языках из пяти замеров каждого сценария без прогрева.
+Нужны `rsvg-convert` и шрифты Space Grotesk и Noto Sans. Длина полосы
+пропорциональна медиане времени, множитель — отношение медиан без округления.
+
 ## Сравнение с teloxide и aiogram
 
 [Стенд](compare) сравнивает разбор входящих обновлений без сети.

@@ -35,12 +35,12 @@ arbitrary = "1.5.0"
 axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
 hmac = "0.13.0"
 libfuzzer-sys = "0.4.13"
-paperplane-client = { path = "../crates/paperplane-client", version = "1.1.1", default-features = false }
-paperplane-dispatch = { path = "../crates/paperplane-dispatch", version = "1.1.1" }
-paperplane-macros = { path = "../crates/paperplane-macros", version = "1.1.1" }
+paperplane-client = { path = "../crates/paperplane-client", version = "1.2.0", default-features = false }
+paperplane-dispatch = { path = "../crates/paperplane-dispatch", version = "1.2.0" }
+paperplane-macros = { path = "../crates/paperplane-macros", version = "1.2.0" }
 paperplane-test = { path = "../crates/paperplane-test", default-features = false, features = ["dispatch"] }
-paperplane-types = { path = "../crates/paperplane-types", version = "1.1.1" }
-paperplane-utils = { path = "../crates/paperplane-utils", version = "1.1.1" }
+paperplane-types = { path = "../crates/paperplane-types", version = "1.2.0" }
+paperplane-utils = { path = "../crates/paperplane-utils", version = "1.2.0" }
 serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
 sha2 = "0.11.1"
 tokio = "1.54.1"

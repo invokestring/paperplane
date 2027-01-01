@@ -25,12 +25,13 @@ pub(super) fn heap_deserializer(
         declarations,
         initializers,
         outputs,
+        assignments,
         keys,
         arms,
         sequence,
         wire_fields,
     } = deserializer_fields(mapping, definition, fields)?;
-    let storage = field_storage(&name, &declarations, &initializers, &outputs);
+    let storage = field_storage(&name, &declarations, &initializers, &outputs, &assignments);
     let optional = optional_boxed_deserializer(&name);
     let map_style = if fields.len() > 80 {
         quote! { #[expect(clippy::too_many_lines, reason = "Bot API fields each require typed deserialization")] }
@@ -129,6 +130,7 @@ fn field_storage(
     declarations: &[TokenStream],
     initializers: &[TokenStream],
     outputs: &[TokenStream],
+    assignments: &[TokenStream],
 ) -> TokenStream {
     quote! {
         struct Fields { #(#declarations)* }
@@ -141,7 +143,9 @@ fn field_storage(
             #[inline(never)]
             #[expect(clippy::too_many_lines, reason = "Required fields are checked after recursive parsing has returned")]
             fn finish<E: serde::de::Error>(&mut self) -> Result<Box<#name>, E> {
-                Ok(Box::new(#name { #(#outputs)* }))
+                let mut result = Box::new(#name { #(#outputs)* });
+                #(#assignments)*
+                Ok(result)
             }
             #[inline(never)]
             fn read_map<'de, A, S>(slot: &mut std::cell::OnceCell<S::Value>, map: &mut A, name: &'static str, seed: S) -> Result<(), A::Error>
@@ -168,6 +172,7 @@ struct DeserializerFields {
     declarations: Vec<TokenStream>,
     initializers: Vec<TokenStream>,
     outputs: Vec<TokenStream>,
+    assignments: Vec<TokenStream>,
     keys: Vec<TokenStream>,
     arms: Vec<TokenStream>,
     sequence: Vec<TokenStream>,
@@ -182,6 +187,7 @@ fn deserializer_fields(
     let mut declarations = Vec::new();
     let mut initializers = Vec::new();
     let mut outputs = Vec::new();
+    let mut assignments = Vec::new();
     let mut keys = Vec::new();
     let mut arms = Vec::new();
     let mut sequence = Vec::new();
@@ -191,7 +197,14 @@ fn deserializer_fields(
         let key = format_ident!("F{index}");
         let wire = &field.name;
         let mapped = mapping.field(&definition.name, field, FieldLocation::Object)?;
-        let ty = mapped.ty;
+        let sparse = mapped.shape == FieldShape::Optional
+            && matches!(&field.ty, TypeExpr::Named(target) if !mapping.graph().recursive_edge(&definition.name, target));
+        let ty = if sparse {
+            let inner = mapped.value_ty;
+            quote! { Option<Box<#inner>> }
+        } else {
+            mapped.ty
+        };
         let seed = if field.ty == TypeExpr::Named(definition.name.clone())
             && mapped.shape == FieldShape::Optional
         {
@@ -202,7 +215,22 @@ fn deserializer_fields(
         let value = if mapped.shape == FieldShape::Value {
             quote! { self.#ident.take().ok_or_else(|| serde::de::Error::missing_field(#wire))? }
         } else {
-            quote! { self.#ident.take().unwrap_or_default() }
+            let present = if sparse {
+                quote! { value.map(|item| *item) }
+            } else {
+                quote! { value }
+            };
+            assignments.push(quote! {
+                if let Some(value) = self.#ident.take() {
+                    result.#ident = #present;
+                }
+            });
+            match mapped.shape {
+                FieldShape::Optional => quote! { None },
+                FieldShape::Flag => quote! { false },
+                FieldShape::Sequence => quote! { Vec::new() },
+                FieldShape::Value => unreachable!(),
+            }
         };
         declarations.push(quote! { #ident: std::cell::OnceCell<#ty>, });
         initializers.push(quote! { #ident: std::cell::OnceCell::new(), });
@@ -218,6 +246,7 @@ fn deserializer_fields(
         declarations,
         initializers,
         outputs,
+        assignments,
         keys,
         arms,
         sequence,

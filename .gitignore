@@ -8,4 +8,5 @@
 !.env.example
 /fixtures/updates/recorded/
 /benches/compare/target/
+/benches/dispatch/target/
 /benches/compare/.venv/

@@ -1,14 +1,5 @@
 pub(crate) fn message_event(context: &crate::Context) -> Option<&paperplane_types::Message> {
-    match &context.update().kind {
-        paperplane_types::UpdateKind::Message(event)
-        | paperplane_types::UpdateKind::EditedMessage(event)
-        | paperplane_types::UpdateKind::ChannelPost(event)
-        | paperplane_types::UpdateKind::EditedChannelPost(event)
-        | paperplane_types::UpdateKind::BusinessMessage(event)
-        | paperplane_types::UpdateKind::EditedBusinessMessage(event)
-        | paperplane_types::UpdateKind::GuestMessage(event) => Some(event.as_ref()),
-        _ => None,
-    }
+    message_from_update(context.update())
 }
 impl crate::FromContext for Vec<paperplane_types::PhotoSize> {
     fn from_context(
@@ -76,22 +67,38 @@ impl crate::FromContext for paperplane_types::Audio {
         })
     }
 }
+fn bot_subscription_updated_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::BotSubscriptionUpdated> {
+    match &update.kind {
+        paperplane_types::UpdateKind::Subscription(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::BotSubscriptionUpdated {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::Subscription(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "BotSubscriptionUpdated",
-                }),
+                (bot_subscription_updated_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "BotSubscriptionUpdated",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, bot_subscription_updated_from_update)
+    }
+}
+fn business_connection_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::BusinessConnection> {
+    match &update.kind {
+        paperplane_types::UpdateKind::BusinessConnection(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::BusinessConnection {
@@ -100,16 +107,24 @@ impl crate::FromContext for paperplane_types::BusinessConnection {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::BusinessConnection(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "BusinessConnection",
-                }),
+                (business_connection_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "BusinessConnection",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, business_connection_from_update)
+    }
+}
+fn business_messages_deleted_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::BusinessMessagesDeleted> {
+    match &update.kind {
+        paperplane_types::UpdateKind::DeletedBusinessMessages(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::BusinessMessagesDeleted {
@@ -118,18 +133,24 @@ impl crate::FromContext for paperplane_types::BusinessMessagesDeleted {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::DeletedBusinessMessages(event) => {
-                        Some(event.as_ref())
-                    }
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "BusinessMessagesDeleted",
-                }),
+                (business_messages_deleted_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "BusinessMessagesDeleted",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, business_messages_deleted_from_update)
+    }
+}
+fn callback_query_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::CallbackQuery> {
+    match &update.kind {
+        paperplane_types::UpdateKind::CallbackQuery(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::CallbackQuery {
@@ -138,16 +159,16 @@ impl crate::FromContext for paperplane_types::CallbackQuery {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::CallbackQuery(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "CallbackQuery",
-                }),
+                (callback_query_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "CallbackQuery",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, callback_query_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::ChatBackground {
@@ -180,22 +201,38 @@ impl crate::FromContext for paperplane_types::ChatBoostAdded {
         })
     }
 }
+fn chat_boost_removed_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ChatBoostRemoved> {
+    match &update.kind {
+        paperplane_types::UpdateKind::RemovedChatBoost(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::ChatBoostRemoved {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::RemovedChatBoost(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ChatBoostRemoved",
-                }),
+                (chat_boost_removed_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ChatBoostRemoved",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, chat_boost_removed_from_update)
+    }
+}
+fn chat_boost_updated_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ChatBoostUpdated> {
+    match &update.kind {
+        paperplane_types::UpdateKind::ChatBoost(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::ChatBoostUpdated {
@@ -204,16 +241,24 @@ impl crate::FromContext for paperplane_types::ChatBoostUpdated {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::ChatBoost(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ChatBoostUpdated",
-                }),
+                (chat_boost_updated_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ChatBoostUpdated",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, chat_boost_updated_from_update)
+    }
+}
+fn chat_join_request_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ChatJoinRequest> {
+    match &update.kind {
+        paperplane_types::UpdateKind::ChatJoinRequest(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::ChatJoinRequest {
@@ -222,16 +267,25 @@ impl crate::FromContext for paperplane_types::ChatJoinRequest {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::ChatJoinRequest(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ChatJoinRequest",
-                }),
+                (chat_join_request_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ChatJoinRequest",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, chat_join_request_from_update)
+    }
+}
+fn chat_member_updated_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ChatMemberUpdated> {
+    match &update.kind {
+        paperplane_types::UpdateKind::MyChatMember(event)
+        | paperplane_types::UpdateKind::ChatMember(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::ChatMemberUpdated {
@@ -240,17 +294,16 @@ impl crate::FromContext for paperplane_types::ChatMemberUpdated {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::MyChatMember(event)
-                    | paperplane_types::UpdateKind::ChatMember(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ChatMemberUpdated",
-                }),
+                (chat_member_updated_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ChatMemberUpdated",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, chat_member_updated_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::ChatOwnerChanged {
@@ -345,22 +398,30 @@ impl crate::FromContext for paperplane_types::ChecklistTasksDone {
         })
     }
 }
+fn chosen_inline_result_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ChosenInlineResult> {
+    match &update.kind {
+        paperplane_types::UpdateKind::ChosenInlineResult(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::ChosenInlineResult {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::ChosenInlineResult(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ChosenInlineResult",
-                }),
+                (chosen_inline_result_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ChosenInlineResult",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, chosen_inline_result_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::CommunityChatAdded {
@@ -654,22 +715,28 @@ impl crate::FromContext for paperplane_types::GiveawayWinners {
         })
     }
 }
+fn inline_query_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::InlineQuery> {
+    match &update.kind {
+        paperplane_types::UpdateKind::InlineQuery(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::InlineQuery {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
-            std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::InlineQuery(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
+            std::task::Poll::Ready((inline_query_from_update(context.update())).cloned().ok_or(
+                crate::Rejection::MissingEvent {
                     event: "InlineQuery",
-                }),
-            )
+                },
+            ))
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, inline_query_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::Invoice {
@@ -732,22 +799,30 @@ impl crate::FromContext for paperplane_types::ManagedBotCreated {
         })
     }
 }
+fn managed_bot_updated_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ManagedBotUpdated> {
+    match &update.kind {
+        paperplane_types::UpdateKind::ManagedBot(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::ManagedBotUpdated {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::ManagedBot(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ManagedBotUpdated",
-                }),
+                (managed_bot_updated_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ManagedBotUpdated",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, managed_bot_updated_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::MaybeInaccessibleMessage {
@@ -765,17 +840,32 @@ impl crate::FromContext for paperplane_types::MaybeInaccessibleMessage {
         })
     }
 }
+fn message_from_update(update: &paperplane_types::Update) -> Option<&paperplane_types::Message> {
+    match &update.kind {
+        paperplane_types::UpdateKind::Message(event)
+        | paperplane_types::UpdateKind::EditedMessage(event)
+        | paperplane_types::UpdateKind::ChannelPost(event)
+        | paperplane_types::UpdateKind::EditedChannelPost(event)
+        | paperplane_types::UpdateKind::BusinessMessage(event)
+        | paperplane_types::UpdateKind::EditedBusinessMessage(event)
+        | paperplane_types::UpdateKind::GuestMessage(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::Message {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (message_event(context))
+                (message_from_update(context.update()))
                     .cloned()
                     .ok_or(crate::Rejection::MissingEvent { event: "Message" }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, message_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::MessageAutoDeleteTimerChanged {
@@ -794,24 +884,38 @@ impl crate::FromContext for paperplane_types::MessageAutoDeleteTimerChanged {
         })
     }
 }
+fn message_generation_stopped_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::MessageGenerationStopped> {
+    match &update.kind {
+        paperplane_types::UpdateKind::StoppedMessageGeneration(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::MessageGenerationStopped {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::StoppedMessageGeneration(event) => {
-                        Some(event.as_ref())
-                    }
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "MessageGenerationStopped",
-                }),
+                (message_generation_stopped_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "MessageGenerationStopped",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, message_generation_stopped_from_update)
+    }
+}
+fn message_reaction_count_updated_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::MessageReactionCountUpdated> {
+    match &update.kind {
+        paperplane_types::UpdateKind::MessageReactionCount(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::MessageReactionCountUpdated {
@@ -820,18 +924,24 @@ impl crate::FromContext for paperplane_types::MessageReactionCountUpdated {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::MessageReactionCount(event) => {
-                        Some(event.as_ref())
-                    }
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "MessageReactionCountUpdated",
-                }),
+                (message_reaction_count_updated_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "MessageReactionCountUpdated",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, message_reaction_count_updated_from_update)
+    }
+}
+fn message_reaction_updated_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::MessageReactionUpdated> {
+    match &update.kind {
+        paperplane_types::UpdateKind::MessageReaction(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::MessageReactionUpdated {
@@ -840,16 +950,16 @@ impl crate::FromContext for paperplane_types::MessageReactionUpdated {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::MessageReaction(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "MessageReactionUpdated",
-                }),
+                (message_reaction_updated_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "MessageReactionUpdated",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, message_reaction_updated_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::PaidMediaInfo {
@@ -867,22 +977,30 @@ impl crate::FromContext for paperplane_types::PaidMediaInfo {
         })
     }
 }
+fn paid_media_purchased_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::PaidMediaPurchased> {
+    match &update.kind {
+        paperplane_types::UpdateKind::PurchasedPaidMedia(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::PaidMediaPurchased {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::PurchasedPaidMedia(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "PaidMediaPurchased",
-                }),
+                (paid_media_purchased_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "PaidMediaPurchased",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, paid_media_purchased_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::PaidMessagePriceChanged {
@@ -931,21 +1049,35 @@ impl crate::FromContext for paperplane_types::PassportData {
         })
     }
 }
+fn poll_from_update(update: &paperplane_types::Update) -> Option<&paperplane_types::Poll> {
+    match &update.kind {
+        paperplane_types::UpdateKind::Poll(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::Poll {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                ((match &context.update().kind {
-                    paperplane_types::UpdateKind::Poll(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .or_else(|| message_event(context).and_then(|message| message.poll.as_ref())))
+                ((poll_from_update(context.update()))
+                    .or_else(|| message_event(context).and_then(|message| message.poll.as_ref())))
                 .cloned()
                 .ok_or(crate::Rejection::MissingEvent { event: "Poll" }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, poll_from_update)
+    }
+}
+fn poll_answer_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::PollAnswer> {
+    match &update.kind {
+        paperplane_types::UpdateKind::PollAnswer(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::PollAnswer {
@@ -953,17 +1085,15 @@ impl crate::FromContext for paperplane_types::PollAnswer {
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
-            std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::PollAnswer(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
+            std::task::Poll::Ready((poll_answer_from_update(context.update())).cloned().ok_or(
+                crate::Rejection::MissingEvent {
                     event: "PollAnswer",
-                }),
-            )
+                },
+            ))
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, poll_answer_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::PollOptionAdded {
@@ -996,22 +1126,30 @@ impl crate::FromContext for paperplane_types::PollOptionDeleted {
         })
     }
 }
+fn pre_checkout_query_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::PreCheckoutQuery> {
+    match &update.kind {
+        paperplane_types::UpdateKind::PreCheckoutQuery(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::PreCheckoutQuery {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::PreCheckoutQuery(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "PreCheckoutQuery",
-                }),
+                (pre_checkout_query_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "PreCheckoutQuery",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, pre_checkout_query_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::ProximityAlertTriggered {
@@ -1060,22 +1198,38 @@ impl crate::FromContext for paperplane_types::RichMessage {
         })
     }
 }
+fn shared_widget_query_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::SharedWidgetQuery> {
+    match &update.kind {
+        paperplane_types::UpdateKind::SharedWidgetQuery(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::SharedWidgetQuery {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::SharedWidgetQuery(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "SharedWidgetQuery",
-                }),
+                (shared_widget_query_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "SharedWidgetQuery",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, shared_widget_query_from_update)
+    }
+}
+fn shipping_query_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::ShippingQuery> {
+    match &update.kind {
+        paperplane_types::UpdateKind::ShippingQuery(event) => Some(event.as_ref()),
+        _ => None,
     }
 }
 impl crate::FromContext for paperplane_types::ShippingQuery {
@@ -1084,16 +1238,16 @@ impl crate::FromContext for paperplane_types::ShippingQuery {
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
             std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::ShippingQuery(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
-                    event: "ShippingQuery",
-                }),
+                (shipping_query_from_update(context.update()))
+                    .cloned()
+                    .ok_or(crate::Rejection::MissingEvent {
+                        event: "ShippingQuery",
+                    }),
             )
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, shipping_query_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::Sticker {
@@ -1416,22 +1570,28 @@ impl crate::FromContext for paperplane_types::Widget {
         })
     }
 }
+fn widget_query_from_update(
+    update: &paperplane_types::Update,
+) -> Option<&paperplane_types::WidgetQuery> {
+    match &update.kind {
+        paperplane_types::UpdateKind::WidgetQuery(event) => Some(event.as_ref()),
+        _ => None,
+    }
+}
 impl crate::FromContext for paperplane_types::WidgetQuery {
     fn from_context(
         context: &crate::Context,
     ) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
         std::future::poll_fn(move |_| {
-            std::task::Poll::Ready(
-                (match &context.update().kind {
-                    paperplane_types::UpdateKind::WidgetQuery(event) => Some(event.as_ref()),
-                    _ => None,
-                })
-                .cloned()
-                .ok_or(crate::Rejection::MissingEvent {
+            std::task::Poll::Ready((widget_query_from_update(context.update())).cloned().ok_or(
+                crate::Rejection::MissingEvent {
                     event: "WidgetQuery",
-                }),
-            )
+                },
+            ))
         })
+    }
+    fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+        crate::Ctx::project(context, widget_query_from_update)
     }
 }
 impl crate::FromContext for paperplane_types::WriteAccessAllowed {
