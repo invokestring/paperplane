@@ -1,5 +1,6 @@
 use std::any::type_name;
 use std::error::Error;
+use std::fmt;
 use std::future::Future;
 use std::ops::Deref;
 use std::sync::Arc;
@@ -46,6 +47,11 @@ impl Rejection {
 )]
 pub trait FromContext<Source = Context>: Sized + Send {
     fn from_context(context: &Source) -> impl Future<Output = Result<Self, Rejection>> + Send;
+
+    #[doc(hidden)]
+    fn shared_ctx(_context: &Context) -> Option<Ctx<Self>> {
+        None
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -82,6 +88,10 @@ impl FromContext<LifecycleContext> for Bot {
 impl FromContext for Update {
     fn from_context(context: &Context) -> impl Future<Output = Result<Self, Rejection>> + Send {
         std::future::ready(Ok(context.update().clone()))
+    }
+
+    fn shared_ctx(context: &Context) -> Option<Ctx<Self>> {
+        Ctx::project(context, |update| Some(update))
     }
 }
 
@@ -150,10 +160,27 @@ impl<Source: Sync, T: FromContext<Source>> FromContext<Source> for Result<T, Rej
     }
 }
 
-#[derive(Debug)]
 pub struct Ctx<E> {
     bot: Bot,
-    event: Arc<E>,
+    event: Event<E>,
+}
+
+enum Event<E> {
+    Owned(Arc<E>),
+    Shared {
+        update: Arc<Update>,
+        select: fn(&Update) -> Option<&E>,
+    },
+}
+
+impl<E: fmt::Debug> fmt::Debug for Ctx<E> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("Ctx")
+            .field("bot", &self.bot)
+            .field("event", &**self)
+            .finish()
+    }
 }
 
 impl<E> Ctx<E> {
@@ -161,8 +188,19 @@ impl<E> Ctx<E> {
     pub fn new(bot: Bot, event: E) -> Self {
         Self {
             bot,
-            event: Arc::new(event),
+            event: Event::Owned(Arc::new(event)),
         }
+    }
+
+    pub(crate) fn project(context: &Context, select: fn(&Update) -> Option<&E>) -> Option<Self> {
+        select(context.update())?;
+        Some(Self {
+            bot: context.bot().clone(),
+            event: Event::Shared {
+                update: context.shared_update(),
+                select,
+            },
+        })
     }
 
     pub fn bot(&self) -> &Bot {
@@ -174,7 +212,13 @@ impl<E> Clone for Ctx<E> {
     fn clone(&self) -> Self {
         Self {
             bot: self.bot.clone(),
-            event: Arc::clone(&self.event),
+            event: match &self.event {
+                Event::Owned(event) => Event::Owned(Arc::clone(event)),
+                Event::Shared { update, select } => Event::Shared {
+                    update: Arc::clone(update),
+                    select: *select,
+                },
+            },
         }
     }
 }
@@ -183,12 +227,20 @@ impl<E> Deref for Ctx<E> {
     type Target = E;
 
     fn deref(&self) -> &Self::Target {
-        &self.event
+        match &self.event {
+            Event::Owned(event) => event,
+            Event::Shared { update, select } => {
+                select(update).expect("the selected event belongs to this immutable update")
+            }
+        }
     }
 }
 
 impl<E: FromContext + Sync> FromContext for Ctx<E> {
     async fn from_context(context: &Context) -> Result<Self, Rejection> {
+        if let Some(shared) = E::shared_ctx(context) {
+            return Ok(shared);
+        }
         let event = E::from_context(context).await?;
         Ok(Self::new(context.bot().clone(), event))
     }

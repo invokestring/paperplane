@@ -173,6 +173,21 @@ async fn rejected_update_filters_skip_inner_update_and_all_event_middleware() {
 }
 
 #[tokio::test]
+async fn outer_event_layers_observe_even_indexed_misses_on_descendants() {
+    use paperplane_dispatch::filters::text_eq;
+    let context = context();
+    let child = Router::new()
+        .message(text_eq("miss"), handler)
+        .message(text_eq("message"), handler);
+    let router = Router::new().event_layer(layer("in", "out")).include(child);
+    assert_eq!(
+        router.dispatch(context.clone()).await.unwrap(),
+        RouteOutcome::Handled
+    );
+    assert_eq!(entries(&context), ["in", "out", "in", "handler", "out"]);
+}
+
+#[tokio::test]
 async fn event_outer_runs_per_candidate_but_event_inner_runs_only_after_a_match() {
     let context = context();
     let router = Router::new()

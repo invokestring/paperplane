@@ -9177,30 +9177,30 @@ impl Message {
         struct Fields {
             message_id: std::cell::OnceCell<i64>,
             message_thread_id: std::cell::OnceCell<Option<i64>>,
-            direct_messages_topic: std::cell::OnceCell<Option<crate::DirectMessagesTopic>>,
-            from: std::cell::OnceCell<Option<crate::User>>,
-            sender_chat: std::cell::OnceCell<Option<crate::Chat>>,
+            direct_messages_topic: std::cell::OnceCell<Option<Box<crate::DirectMessagesTopic>>>,
+            from: std::cell::OnceCell<Option<Box<crate::User>>>,
+            sender_chat: std::cell::OnceCell<Option<Box<crate::Chat>>>,
             sender_boost_count: std::cell::OnceCell<Option<i64>>,
-            sender_business_bot: std::cell::OnceCell<Option<crate::User>>,
+            sender_business_bot: std::cell::OnceCell<Option<Box<crate::User>>>,
             sender_tag: std::cell::OnceCell<Option<String>>,
-            receiver_user: std::cell::OnceCell<Option<crate::User>>,
+            receiver_user: std::cell::OnceCell<Option<Box<crate::User>>>,
             ephemeral_message_id: std::cell::OnceCell<Option<i64>>,
             date: std::cell::OnceCell<crate::UnixTime>,
             guest_query_id: std::cell::OnceCell<Option<String>>,
             business_connection_id: std::cell::OnceCell<Option<String>>,
             chat: std::cell::OnceCell<crate::Chat>,
-            forward_origin: std::cell::OnceCell<Option<crate::MessageOrigin>>,
+            forward_origin: std::cell::OnceCell<Option<Box<crate::MessageOrigin>>>,
             is_topic_message: std::cell::OnceCell<bool>,
             is_automatic_forward: std::cell::OnceCell<bool>,
             reply_to_message: std::cell::OnceCell<Option<Box<crate::Message>>>,
-            external_reply: std::cell::OnceCell<Option<crate::ExternalReplyInfo>>,
-            quote: std::cell::OnceCell<Option<crate::TextQuote>>,
-            reply_to_story: std::cell::OnceCell<Option<crate::Story>>,
+            external_reply: std::cell::OnceCell<Option<Box<crate::ExternalReplyInfo>>>,
+            quote: std::cell::OnceCell<Option<Box<crate::TextQuote>>>,
+            reply_to_story: std::cell::OnceCell<Option<Box<crate::Story>>>,
             reply_to_checklist_task_id: std::cell::OnceCell<Option<i64>>,
             reply_to_poll_option_id: std::cell::OnceCell<Option<String>>,
-            via_bot: std::cell::OnceCell<Option<crate::User>>,
-            guest_bot_caller_user: std::cell::OnceCell<Option<crate::User>>,
-            guest_bot_caller_chat: std::cell::OnceCell<Option<crate::Chat>>,
+            via_bot: std::cell::OnceCell<Option<Box<crate::User>>>,
+            guest_bot_caller_user: std::cell::OnceCell<Option<Box<crate::User>>>,
+            guest_bot_caller_chat: std::cell::OnceCell<Option<Box<crate::Chat>>>,
             edit_date: std::cell::OnceCell<Option<crate::UnixTime>>,
             has_protected_content: std::cell::OnceCell<bool>,
             is_from_offline: std::cell::OnceCell<bool>,
@@ -9210,37 +9210,37 @@ impl Message {
             paid_star_count: std::cell::OnceCell<Option<i64>>,
             text: std::cell::OnceCell<Option<String>>,
             entities: std::cell::OnceCell<Vec<crate::MessageEntity>>,
-            link_preview_options: std::cell::OnceCell<Option<crate::LinkPreviewOptions>>,
-            suggested_post_info: std::cell::OnceCell<Option<crate::SuggestedPostInfo>>,
+            link_preview_options: std::cell::OnceCell<Option<Box<crate::LinkPreviewOptions>>>,
+            suggested_post_info: std::cell::OnceCell<Option<Box<crate::SuggestedPostInfo>>>,
             effect_id: std::cell::OnceCell<Option<String>>,
-            rich_message: std::cell::OnceCell<Option<crate::RichMessage>>,
-            animation: std::cell::OnceCell<Option<crate::Animation>>,
-            audio: std::cell::OnceCell<Option<crate::Audio>>,
-            document: std::cell::OnceCell<Option<crate::Document>>,
-            live_photo: std::cell::OnceCell<Option<crate::LivePhoto>>,
-            paid_media: std::cell::OnceCell<Option<crate::PaidMediaInfo>>,
+            rich_message: std::cell::OnceCell<Option<Box<crate::RichMessage>>>,
+            animation: std::cell::OnceCell<Option<Box<crate::Animation>>>,
+            audio: std::cell::OnceCell<Option<Box<crate::Audio>>>,
+            document: std::cell::OnceCell<Option<Box<crate::Document>>>,
+            live_photo: std::cell::OnceCell<Option<Box<crate::LivePhoto>>>,
+            paid_media: std::cell::OnceCell<Option<Box<crate::PaidMediaInfo>>>,
             photo: std::cell::OnceCell<Vec<crate::PhotoSize>>,
-            sticker: std::cell::OnceCell<Option<crate::Sticker>>,
-            story: std::cell::OnceCell<Option<crate::Story>>,
-            video: std::cell::OnceCell<Option<crate::Video>>,
-            video_note: std::cell::OnceCell<Option<crate::VideoNote>>,
-            voice: std::cell::OnceCell<Option<crate::Voice>>,
-            widget: std::cell::OnceCell<Option<crate::Widget>>,
+            sticker: std::cell::OnceCell<Option<Box<crate::Sticker>>>,
+            story: std::cell::OnceCell<Option<Box<crate::Story>>>,
+            video: std::cell::OnceCell<Option<Box<crate::Video>>>,
+            video_note: std::cell::OnceCell<Option<Box<crate::VideoNote>>>,
+            voice: std::cell::OnceCell<Option<Box<crate::Voice>>>,
+            widget: std::cell::OnceCell<Option<Box<crate::Widget>>>,
             caption: std::cell::OnceCell<Option<String>>,
             caption_entities: std::cell::OnceCell<Vec<crate::MessageEntity>>,
             show_caption_above_media: std::cell::OnceCell<bool>,
             has_media_spoiler: std::cell::OnceCell<bool>,
-            checklist: std::cell::OnceCell<Option<crate::Checklist>>,
-            contact: std::cell::OnceCell<Option<crate::Contact>>,
-            dice: std::cell::OnceCell<Option<crate::Dice>>,
-            game: std::cell::OnceCell<Option<crate::Game>>,
-            poll: std::cell::OnceCell<Option<crate::Poll>>,
-            venue: std::cell::OnceCell<Option<crate::Venue>>,
-            location: std::cell::OnceCell<Option<crate::Location>>,
+            checklist: std::cell::OnceCell<Option<Box<crate::Checklist>>>,
+            contact: std::cell::OnceCell<Option<Box<crate::Contact>>>,
+            dice: std::cell::OnceCell<Option<Box<crate::Dice>>>,
+            game: std::cell::OnceCell<Option<Box<crate::Game>>>,
+            poll: std::cell::OnceCell<Option<Box<crate::Poll>>>,
+            venue: std::cell::OnceCell<Option<Box<crate::Venue>>>,
+            location: std::cell::OnceCell<Option<Box<crate::Location>>>,
             new_chat_members: std::cell::OnceCell<Vec<crate::User>>,
-            left_chat_member: std::cell::OnceCell<Option<crate::User>>,
-            chat_owner_left: std::cell::OnceCell<Option<crate::ChatOwnerLeft>>,
-            chat_owner_changed: std::cell::OnceCell<Option<crate::ChatOwnerChanged>>,
+            left_chat_member: std::cell::OnceCell<Option<Box<crate::User>>>,
+            chat_owner_left: std::cell::OnceCell<Option<Box<crate::ChatOwnerLeft>>>,
+            chat_owner_changed: std::cell::OnceCell<Option<Box<crate::ChatOwnerChanged>>>,
             new_chat_title: std::cell::OnceCell<Option<String>>,
             new_chat_photo: std::cell::OnceCell<Vec<crate::PhotoSize>>,
             delete_chat_photo: std::cell::OnceCell<bool>,
@@ -9248,45 +9248,48 @@ impl Message {
             supergroup_chat_created: std::cell::OnceCell<bool>,
             channel_chat_created: std::cell::OnceCell<bool>,
             message_auto_delete_timer_changed:
-                std::cell::OnceCell<Option<crate::MessageAutoDeleteTimerChanged>>,
+                std::cell::OnceCell<Option<Box<crate::MessageAutoDeleteTimerChanged>>>,
             migrate_to_chat_id: std::cell::OnceCell<Option<crate::ChatId>>,
             migrate_from_chat_id: std::cell::OnceCell<Option<crate::ChatId>>,
             pinned_message: std::cell::OnceCell<Option<Box<crate::MaybeInaccessibleMessage>>>,
-            invoice: std::cell::OnceCell<Option<crate::Invoice>>,
-            successful_payment: std::cell::OnceCell<Option<crate::SuccessfulPayment>>,
-            refunded_payment: std::cell::OnceCell<Option<crate::RefundedPayment>>,
-            users_shared: std::cell::OnceCell<Option<crate::UsersShared>>,
-            chat_shared: std::cell::OnceCell<Option<crate::ChatShared>>,
-            gift: std::cell::OnceCell<Option<crate::GiftInfo>>,
-            unique_gift: std::cell::OnceCell<Option<crate::UniqueGiftInfo>>,
-            gift_upgrade_sent: std::cell::OnceCell<Option<crate::GiftInfo>>,
+            invoice: std::cell::OnceCell<Option<Box<crate::Invoice>>>,
+            successful_payment: std::cell::OnceCell<Option<Box<crate::SuccessfulPayment>>>,
+            refunded_payment: std::cell::OnceCell<Option<Box<crate::RefundedPayment>>>,
+            users_shared: std::cell::OnceCell<Option<Box<crate::UsersShared>>>,
+            chat_shared: std::cell::OnceCell<Option<Box<crate::ChatShared>>>,
+            gift: std::cell::OnceCell<Option<Box<crate::GiftInfo>>>,
+            unique_gift: std::cell::OnceCell<Option<Box<crate::UniqueGiftInfo>>>,
+            gift_upgrade_sent: std::cell::OnceCell<Option<Box<crate::GiftInfo>>>,
             connected_website: std::cell::OnceCell<Option<String>>,
-            write_access_allowed: std::cell::OnceCell<Option<crate::WriteAccessAllowed>>,
-            passport_data: std::cell::OnceCell<Option<crate::PassportData>>,
-            proximity_alert_triggered: std::cell::OnceCell<Option<crate::ProximityAlertTriggered>>,
-            boost_added: std::cell::OnceCell<Option<crate::ChatBoostAdded>>,
-            chat_background_set: std::cell::OnceCell<Option<crate::ChatBackground>>,
+            write_access_allowed: std::cell::OnceCell<Option<Box<crate::WriteAccessAllowed>>>,
+            passport_data: std::cell::OnceCell<Option<Box<crate::PassportData>>>,
+            proximity_alert_triggered:
+                std::cell::OnceCell<Option<Box<crate::ProximityAlertTriggered>>>,
+            boost_added: std::cell::OnceCell<Option<Box<crate::ChatBoostAdded>>>,
+            chat_background_set: std::cell::OnceCell<Option<Box<crate::ChatBackground>>>,
             checklist_tasks_done: std::cell::OnceCell<Option<Box<crate::ChecklistTasksDone>>>,
             checklist_tasks_added: std::cell::OnceCell<Option<Box<crate::ChecklistTasksAdded>>>,
-            community_chat_added: std::cell::OnceCell<Option<crate::CommunityChatAdded>>,
-            community_chat_joined: std::cell::OnceCell<Option<crate::CommunityChatJoined>>,
-            community_chat_removed: std::cell::OnceCell<Option<crate::CommunityChatRemoved>>,
+            community_chat_added: std::cell::OnceCell<Option<Box<crate::CommunityChatAdded>>>,
+            community_chat_joined: std::cell::OnceCell<Option<Box<crate::CommunityChatJoined>>>,
+            community_chat_removed: std::cell::OnceCell<Option<Box<crate::CommunityChatRemoved>>>,
             direct_message_price_changed:
-                std::cell::OnceCell<Option<crate::DirectMessagePriceChanged>>,
-            forum_topic_created: std::cell::OnceCell<Option<crate::ForumTopicCreated>>,
-            forum_topic_edited: std::cell::OnceCell<Option<crate::ForumTopicEdited>>,
-            forum_topic_closed: std::cell::OnceCell<Option<crate::ForumTopicClosed>>,
-            forum_topic_reopened: std::cell::OnceCell<Option<crate::ForumTopicReopened>>,
-            general_forum_topic_hidden: std::cell::OnceCell<Option<crate::GeneralForumTopicHidden>>,
+                std::cell::OnceCell<Option<Box<crate::DirectMessagePriceChanged>>>,
+            forum_topic_created: std::cell::OnceCell<Option<Box<crate::ForumTopicCreated>>>,
+            forum_topic_edited: std::cell::OnceCell<Option<Box<crate::ForumTopicEdited>>>,
+            forum_topic_closed: std::cell::OnceCell<Option<Box<crate::ForumTopicClosed>>>,
+            forum_topic_reopened: std::cell::OnceCell<Option<Box<crate::ForumTopicReopened>>>,
+            general_forum_topic_hidden:
+                std::cell::OnceCell<Option<Box<crate::GeneralForumTopicHidden>>>,
             general_forum_topic_unhidden:
-                std::cell::OnceCell<Option<crate::GeneralForumTopicUnhidden>>,
-            giveaway_created: std::cell::OnceCell<Option<crate::GiveawayCreated>>,
-            giveaway: std::cell::OnceCell<Option<crate::Giveaway>>,
-            giveaway_winners: std::cell::OnceCell<Option<crate::GiveawayWinners>>,
+                std::cell::OnceCell<Option<Box<crate::GeneralForumTopicUnhidden>>>,
+            giveaway_created: std::cell::OnceCell<Option<Box<crate::GiveawayCreated>>>,
+            giveaway: std::cell::OnceCell<Option<Box<crate::Giveaway>>>,
+            giveaway_winners: std::cell::OnceCell<Option<Box<crate::GiveawayWinners>>>,
             giveaway_completed: std::cell::OnceCell<Option<Box<crate::GiveawayCompleted>>>,
-            managed_bot_created: std::cell::OnceCell<Option<crate::ManagedBotCreated>>,
-            paid_message_price_changed: std::cell::OnceCell<Option<crate::PaidMessagePriceChanged>>,
-            paid_messages_waived: std::cell::OnceCell<Option<crate::PaidMessagesWaived>>,
+            managed_bot_created: std::cell::OnceCell<Option<Box<crate::ManagedBotCreated>>>,
+            paid_message_price_changed:
+                std::cell::OnceCell<Option<Box<crate::PaidMessagePriceChanged>>>,
+            paid_messages_waived: std::cell::OnceCell<Option<Box<crate::PaidMessagesWaived>>>,
             poll_option_added: std::cell::OnceCell<Option<Box<crate::PollOptionAdded>>>,
             poll_option_deleted: std::cell::OnceCell<Option<Box<crate::PollOptionDeleted>>>,
             suggested_post_approved: std::cell::OnceCell<Option<Box<crate::SuggestedPostApproved>>>,
@@ -9295,14 +9298,14 @@ impl Message {
             suggested_post_declined: std::cell::OnceCell<Option<Box<crate::SuggestedPostDeclined>>>,
             suggested_post_paid: std::cell::OnceCell<Option<Box<crate::SuggestedPostPaid>>>,
             suggested_post_refunded: std::cell::OnceCell<Option<Box<crate::SuggestedPostRefunded>>>,
-            ton_wallet_transfer: std::cell::OnceCell<Option<crate::TonWalletTransfer>>,
-            video_chat_scheduled: std::cell::OnceCell<Option<crate::VideoChatScheduled>>,
-            video_chat_started: std::cell::OnceCell<Option<crate::VideoChatStarted>>,
-            video_chat_ended: std::cell::OnceCell<Option<crate::VideoChatEnded>>,
+            ton_wallet_transfer: std::cell::OnceCell<Option<Box<crate::TonWalletTransfer>>>,
+            video_chat_scheduled: std::cell::OnceCell<Option<Box<crate::VideoChatScheduled>>>,
+            video_chat_started: std::cell::OnceCell<Option<Box<crate::VideoChatStarted>>>,
+            video_chat_ended: std::cell::OnceCell<Option<Box<crate::VideoChatEnded>>>,
             video_chat_participants_invited:
-                std::cell::OnceCell<Option<crate::VideoChatParticipantsInvited>>,
-            web_app_data: std::cell::OnceCell<Option<crate::WebAppData>>,
-            reply_markup: std::cell::OnceCell<Option<crate::InlineKeyboardMarkup>>,
+                std::cell::OnceCell<Option<Box<crate::VideoChatParticipantsInvited>>>,
+            web_app_data: std::cell::OnceCell<Option<Box<crate::WebAppData>>>,
+            reply_markup: std::cell::OnceCell<Option<Box<crate::InlineKeyboardMarkup>>>,
         }
         impl Fields {
             #[inline(never)]
@@ -9443,185 +9446,501 @@ impl Message {
                 reason = "Required fields are checked after recursive parsing has returned"
             )]
             fn finish<E: serde::de::Error>(&mut self) -> Result<Box<Message>, E> {
-                Ok(Box::new(Message {
+                let mut result = Box::new(Message {
                     message_id: self
                         .message_id
                         .take()
                         .ok_or_else(|| serde::de::Error::missing_field("message_id"))?,
-                    message_thread_id: self.message_thread_id.take().unwrap_or_default(),
-                    direct_messages_topic: self.direct_messages_topic.take().unwrap_or_default(),
-                    from: self.from.take().unwrap_or_default(),
-                    sender_chat: self.sender_chat.take().unwrap_or_default(),
-                    sender_boost_count: self.sender_boost_count.take().unwrap_or_default(),
-                    sender_business_bot: self.sender_business_bot.take().unwrap_or_default(),
-                    sender_tag: self.sender_tag.take().unwrap_or_default(),
-                    receiver_user: self.receiver_user.take().unwrap_or_default(),
-                    ephemeral_message_id: self.ephemeral_message_id.take().unwrap_or_default(),
+                    message_thread_id: None,
+                    direct_messages_topic: None,
+                    from: None,
+                    sender_chat: None,
+                    sender_boost_count: None,
+                    sender_business_bot: None,
+                    sender_tag: None,
+                    receiver_user: None,
+                    ephemeral_message_id: None,
                     date: self
                         .date
                         .take()
                         .ok_or_else(|| serde::de::Error::missing_field("date"))?,
-                    guest_query_id: self.guest_query_id.take().unwrap_or_default(),
-                    business_connection_id: self.business_connection_id.take().unwrap_or_default(),
+                    guest_query_id: None,
+                    business_connection_id: None,
                     chat: self
                         .chat
                         .take()
                         .ok_or_else(|| serde::de::Error::missing_field("chat"))?,
-                    forward_origin: self.forward_origin.take().unwrap_or_default(),
-                    is_topic_message: self.is_topic_message.take().unwrap_or_default(),
-                    is_automatic_forward: self.is_automatic_forward.take().unwrap_or_default(),
-                    reply_to_message: self.reply_to_message.take().unwrap_or_default(),
-                    external_reply: self.external_reply.take().unwrap_or_default(),
-                    quote: self.quote.take().unwrap_or_default(),
-                    reply_to_story: self.reply_to_story.take().unwrap_or_default(),
-                    reply_to_checklist_task_id: self
-                        .reply_to_checklist_task_id
-                        .take()
-                        .unwrap_or_default(),
-                    reply_to_poll_option_id: self
-                        .reply_to_poll_option_id
-                        .take()
-                        .unwrap_or_default(),
-                    via_bot: self.via_bot.take().unwrap_or_default(),
-                    guest_bot_caller_user: self.guest_bot_caller_user.take().unwrap_or_default(),
-                    guest_bot_caller_chat: self.guest_bot_caller_chat.take().unwrap_or_default(),
-                    edit_date: self.edit_date.take().unwrap_or_default(),
-                    has_protected_content: self.has_protected_content.take().unwrap_or_default(),
-                    is_from_offline: self.is_from_offline.take().unwrap_or_default(),
-                    is_paid_post: self.is_paid_post.take().unwrap_or_default(),
-                    media_group_id: self.media_group_id.take().unwrap_or_default(),
-                    author_signature: self.author_signature.take().unwrap_or_default(),
-                    paid_star_count: self.paid_star_count.take().unwrap_or_default(),
-                    text: self.text.take().unwrap_or_default(),
-                    entities: self.entities.take().unwrap_or_default(),
-                    link_preview_options: self.link_preview_options.take().unwrap_or_default(),
-                    suggested_post_info: self.suggested_post_info.take().unwrap_or_default(),
-                    effect_id: self.effect_id.take().unwrap_or_default(),
-                    rich_message: self.rich_message.take().unwrap_or_default(),
-                    animation: self.animation.take().unwrap_or_default(),
-                    audio: self.audio.take().unwrap_or_default(),
-                    document: self.document.take().unwrap_or_default(),
-                    live_photo: self.live_photo.take().unwrap_or_default(),
-                    paid_media: self.paid_media.take().unwrap_or_default(),
-                    photo: self.photo.take().unwrap_or_default(),
-                    sticker: self.sticker.take().unwrap_or_default(),
-                    story: self.story.take().unwrap_or_default(),
-                    video: self.video.take().unwrap_or_default(),
-                    video_note: self.video_note.take().unwrap_or_default(),
-                    voice: self.voice.take().unwrap_or_default(),
-                    widget: self.widget.take().unwrap_or_default(),
-                    caption: self.caption.take().unwrap_or_default(),
-                    caption_entities: self.caption_entities.take().unwrap_or_default(),
-                    show_caption_above_media: self
-                        .show_caption_above_media
-                        .take()
-                        .unwrap_or_default(),
-                    has_media_spoiler: self.has_media_spoiler.take().unwrap_or_default(),
-                    checklist: self.checklist.take().unwrap_or_default(),
-                    contact: self.contact.take().unwrap_or_default(),
-                    dice: self.dice.take().unwrap_or_default(),
-                    game: self.game.take().unwrap_or_default(),
-                    poll: self.poll.take().unwrap_or_default(),
-                    venue: self.venue.take().unwrap_or_default(),
-                    location: self.location.take().unwrap_or_default(),
-                    new_chat_members: self.new_chat_members.take().unwrap_or_default(),
-                    left_chat_member: self.left_chat_member.take().unwrap_or_default(),
-                    chat_owner_left: self.chat_owner_left.take().unwrap_or_default(),
-                    chat_owner_changed: self.chat_owner_changed.take().unwrap_or_default(),
-                    new_chat_title: self.new_chat_title.take().unwrap_or_default(),
-                    new_chat_photo: self.new_chat_photo.take().unwrap_or_default(),
-                    delete_chat_photo: self.delete_chat_photo.take().unwrap_or_default(),
-                    group_chat_created: self.group_chat_created.take().unwrap_or_default(),
-                    supergroup_chat_created: self
-                        .supergroup_chat_created
-                        .take()
-                        .unwrap_or_default(),
-                    channel_chat_created: self.channel_chat_created.take().unwrap_or_default(),
-                    message_auto_delete_timer_changed: self
-                        .message_auto_delete_timer_changed
-                        .take()
-                        .unwrap_or_default(),
-                    migrate_to_chat_id: self.migrate_to_chat_id.take().unwrap_or_default(),
-                    migrate_from_chat_id: self.migrate_from_chat_id.take().unwrap_or_default(),
-                    pinned_message: self.pinned_message.take().unwrap_or_default(),
-                    invoice: self.invoice.take().unwrap_or_default(),
-                    successful_payment: self.successful_payment.take().unwrap_or_default(),
-                    refunded_payment: self.refunded_payment.take().unwrap_or_default(),
-                    users_shared: self.users_shared.take().unwrap_or_default(),
-                    chat_shared: self.chat_shared.take().unwrap_or_default(),
-                    gift: self.gift.take().unwrap_or_default(),
-                    unique_gift: self.unique_gift.take().unwrap_or_default(),
-                    gift_upgrade_sent: self.gift_upgrade_sent.take().unwrap_or_default(),
-                    connected_website: self.connected_website.take().unwrap_or_default(),
-                    write_access_allowed: self.write_access_allowed.take().unwrap_or_default(),
-                    passport_data: self.passport_data.take().unwrap_or_default(),
-                    proximity_alert_triggered: self
-                        .proximity_alert_triggered
-                        .take()
-                        .unwrap_or_default(),
-                    boost_added: self.boost_added.take().unwrap_or_default(),
-                    chat_background_set: self.chat_background_set.take().unwrap_or_default(),
-                    checklist_tasks_done: self.checklist_tasks_done.take().unwrap_or_default(),
-                    checklist_tasks_added: self.checklist_tasks_added.take().unwrap_or_default(),
-                    community_chat_added: self.community_chat_added.take().unwrap_or_default(),
-                    community_chat_joined: self.community_chat_joined.take().unwrap_or_default(),
-                    community_chat_removed: self.community_chat_removed.take().unwrap_or_default(),
-                    direct_message_price_changed: self
-                        .direct_message_price_changed
-                        .take()
-                        .unwrap_or_default(),
-                    forum_topic_created: self.forum_topic_created.take().unwrap_or_default(),
-                    forum_topic_edited: self.forum_topic_edited.take().unwrap_or_default(),
-                    forum_topic_closed: self.forum_topic_closed.take().unwrap_or_default(),
-                    forum_topic_reopened: self.forum_topic_reopened.take().unwrap_or_default(),
-                    general_forum_topic_hidden: self
-                        .general_forum_topic_hidden
-                        .take()
-                        .unwrap_or_default(),
-                    general_forum_topic_unhidden: self
-                        .general_forum_topic_unhidden
-                        .take()
-                        .unwrap_or_default(),
-                    giveaway_created: self.giveaway_created.take().unwrap_or_default(),
-                    giveaway: self.giveaway.take().unwrap_or_default(),
-                    giveaway_winners: self.giveaway_winners.take().unwrap_or_default(),
-                    giveaway_completed: self.giveaway_completed.take().unwrap_or_default(),
-                    managed_bot_created: self.managed_bot_created.take().unwrap_or_default(),
-                    paid_message_price_changed: self
-                        .paid_message_price_changed
-                        .take()
-                        .unwrap_or_default(),
-                    paid_messages_waived: self.paid_messages_waived.take().unwrap_or_default(),
-                    poll_option_added: self.poll_option_added.take().unwrap_or_default(),
-                    poll_option_deleted: self.poll_option_deleted.take().unwrap_or_default(),
-                    suggested_post_approved: self
-                        .suggested_post_approved
-                        .take()
-                        .unwrap_or_default(),
-                    suggested_post_approval_failed: self
-                        .suggested_post_approval_failed
-                        .take()
-                        .unwrap_or_default(),
-                    suggested_post_declined: self
-                        .suggested_post_declined
-                        .take()
-                        .unwrap_or_default(),
-                    suggested_post_paid: self.suggested_post_paid.take().unwrap_or_default(),
-                    suggested_post_refunded: self
-                        .suggested_post_refunded
-                        .take()
-                        .unwrap_or_default(),
-                    ton_wallet_transfer: self.ton_wallet_transfer.take().unwrap_or_default(),
-                    video_chat_scheduled: self.video_chat_scheduled.take().unwrap_or_default(),
-                    video_chat_started: self.video_chat_started.take().unwrap_or_default(),
-                    video_chat_ended: self.video_chat_ended.take().unwrap_or_default(),
-                    video_chat_participants_invited: self
-                        .video_chat_participants_invited
-                        .take()
-                        .unwrap_or_default(),
-                    web_app_data: self.web_app_data.take().unwrap_or_default(),
-                    reply_markup: self.reply_markup.take().unwrap_or_default(),
-                }))
+                    forward_origin: None,
+                    is_topic_message: false,
+                    is_automatic_forward: false,
+                    reply_to_message: None,
+                    external_reply: None,
+                    quote: None,
+                    reply_to_story: None,
+                    reply_to_checklist_task_id: None,
+                    reply_to_poll_option_id: None,
+                    via_bot: None,
+                    guest_bot_caller_user: None,
+                    guest_bot_caller_chat: None,
+                    edit_date: None,
+                    has_protected_content: false,
+                    is_from_offline: false,
+                    is_paid_post: false,
+                    media_group_id: None,
+                    author_signature: None,
+                    paid_star_count: None,
+                    text: None,
+                    entities: Vec::new(),
+                    link_preview_options: None,
+                    suggested_post_info: None,
+                    effect_id: None,
+                    rich_message: None,
+                    animation: None,
+                    audio: None,
+                    document: None,
+                    live_photo: None,
+                    paid_media: None,
+                    photo: Vec::new(),
+                    sticker: None,
+                    story: None,
+                    video: None,
+                    video_note: None,
+                    voice: None,
+                    widget: None,
+                    caption: None,
+                    caption_entities: Vec::new(),
+                    show_caption_above_media: false,
+                    has_media_spoiler: false,
+                    checklist: None,
+                    contact: None,
+                    dice: None,
+                    game: None,
+                    poll: None,
+                    venue: None,
+                    location: None,
+                    new_chat_members: Vec::new(),
+                    left_chat_member: None,
+                    chat_owner_left: None,
+                    chat_owner_changed: None,
+                    new_chat_title: None,
+                    new_chat_photo: Vec::new(),
+                    delete_chat_photo: false,
+                    group_chat_created: false,
+                    supergroup_chat_created: false,
+                    channel_chat_created: false,
+                    message_auto_delete_timer_changed: None,
+                    migrate_to_chat_id: None,
+                    migrate_from_chat_id: None,
+                    pinned_message: None,
+                    invoice: None,
+                    successful_payment: None,
+                    refunded_payment: None,
+                    users_shared: None,
+                    chat_shared: None,
+                    gift: None,
+                    unique_gift: None,
+                    gift_upgrade_sent: None,
+                    connected_website: None,
+                    write_access_allowed: None,
+                    passport_data: None,
+                    proximity_alert_triggered: None,
+                    boost_added: None,
+                    chat_background_set: None,
+                    checklist_tasks_done: None,
+                    checklist_tasks_added: None,
+                    community_chat_added: None,
+                    community_chat_joined: None,
+                    community_chat_removed: None,
+                    direct_message_price_changed: None,
+                    forum_topic_created: None,
+                    forum_topic_edited: None,
+                    forum_topic_closed: None,
+                    forum_topic_reopened: None,
+                    general_forum_topic_hidden: None,
+                    general_forum_topic_unhidden: None,
+                    giveaway_created: None,
+                    giveaway: None,
+                    giveaway_winners: None,
+                    giveaway_completed: None,
+                    managed_bot_created: None,
+                    paid_message_price_changed: None,
+                    paid_messages_waived: None,
+                    poll_option_added: None,
+                    poll_option_deleted: None,
+                    suggested_post_approved: None,
+                    suggested_post_approval_failed: None,
+                    suggested_post_declined: None,
+                    suggested_post_paid: None,
+                    suggested_post_refunded: None,
+                    ton_wallet_transfer: None,
+                    video_chat_scheduled: None,
+                    video_chat_started: None,
+                    video_chat_ended: None,
+                    video_chat_participants_invited: None,
+                    web_app_data: None,
+                    reply_markup: None,
+                });
+                if let Some(value) = self.message_thread_id.take() {
+                    result.message_thread_id = value;
+                }
+                if let Some(value) = self.direct_messages_topic.take() {
+                    result.direct_messages_topic = value.map(|item| *item);
+                }
+                if let Some(value) = self.from.take() {
+                    result.from = value.map(|item| *item);
+                }
+                if let Some(value) = self.sender_chat.take() {
+                    result.sender_chat = value.map(|item| *item);
+                }
+                if let Some(value) = self.sender_boost_count.take() {
+                    result.sender_boost_count = value;
+                }
+                if let Some(value) = self.sender_business_bot.take() {
+                    result.sender_business_bot = value.map(|item| *item);
+                }
+                if let Some(value) = self.sender_tag.take() {
+                    result.sender_tag = value;
+                }
+                if let Some(value) = self.receiver_user.take() {
+                    result.receiver_user = value.map(|item| *item);
+                }
+                if let Some(value) = self.ephemeral_message_id.take() {
+                    result.ephemeral_message_id = value;
+                }
+                if let Some(value) = self.guest_query_id.take() {
+                    result.guest_query_id = value;
+                }
+                if let Some(value) = self.business_connection_id.take() {
+                    result.business_connection_id = value;
+                }
+                if let Some(value) = self.forward_origin.take() {
+                    result.forward_origin = value.map(|item| *item);
+                }
+                if let Some(value) = self.is_topic_message.take() {
+                    result.is_topic_message = value;
+                }
+                if let Some(value) = self.is_automatic_forward.take() {
+                    result.is_automatic_forward = value;
+                }
+                if let Some(value) = self.reply_to_message.take() {
+                    result.reply_to_message = value;
+                }
+                if let Some(value) = self.external_reply.take() {
+                    result.external_reply = value.map(|item| *item);
+                }
+                if let Some(value) = self.quote.take() {
+                    result.quote = value.map(|item| *item);
+                }
+                if let Some(value) = self.reply_to_story.take() {
+                    result.reply_to_story = value.map(|item| *item);
+                }
+                if let Some(value) = self.reply_to_checklist_task_id.take() {
+                    result.reply_to_checklist_task_id = value;
+                }
+                if let Some(value) = self.reply_to_poll_option_id.take() {
+                    result.reply_to_poll_option_id = value;
+                }
+                if let Some(value) = self.via_bot.take() {
+                    result.via_bot = value.map(|item| *item);
+                }
+                if let Some(value) = self.guest_bot_caller_user.take() {
+                    result.guest_bot_caller_user = value.map(|item| *item);
+                }
+                if let Some(value) = self.guest_bot_caller_chat.take() {
+                    result.guest_bot_caller_chat = value.map(|item| *item);
+                }
+                if let Some(value) = self.edit_date.take() {
+                    result.edit_date = value;
+                }
+                if let Some(value) = self.has_protected_content.take() {
+                    result.has_protected_content = value;
+                }
+                if let Some(value) = self.is_from_offline.take() {
+                    result.is_from_offline = value;
+                }
+                if let Some(value) = self.is_paid_post.take() {
+                    result.is_paid_post = value;
+                }
+                if let Some(value) = self.media_group_id.take() {
+                    result.media_group_id = value;
+                }
+                if let Some(value) = self.author_signature.take() {
+                    result.author_signature = value;
+                }
+                if let Some(value) = self.paid_star_count.take() {
+                    result.paid_star_count = value;
+                }
+                if let Some(value) = self.text.take() {
+                    result.text = value;
+                }
+                if let Some(value) = self.entities.take() {
+                    result.entities = value;
+                }
+                if let Some(value) = self.link_preview_options.take() {
+                    result.link_preview_options = value.map(|item| *item);
+                }
+                if let Some(value) = self.suggested_post_info.take() {
+                    result.suggested_post_info = value.map(|item| *item);
+                }
+                if let Some(value) = self.effect_id.take() {
+                    result.effect_id = value;
+                }
+                if let Some(value) = self.rich_message.take() {
+                    result.rich_message = value.map(|item| *item);
+                }
+                if let Some(value) = self.animation.take() {
+                    result.animation = value.map(|item| *item);
+                }
+                if let Some(value) = self.audio.take() {
+                    result.audio = value.map(|item| *item);
+                }
+                if let Some(value) = self.document.take() {
+                    result.document = value.map(|item| *item);
+                }
+                if let Some(value) = self.live_photo.take() {
+                    result.live_photo = value.map(|item| *item);
+                }
+                if let Some(value) = self.paid_media.take() {
+                    result.paid_media = value.map(|item| *item);
+                }
+                if let Some(value) = self.photo.take() {
+                    result.photo = value;
+                }
+                if let Some(value) = self.sticker.take() {
+                    result.sticker = value.map(|item| *item);
+                }
+                if let Some(value) = self.story.take() {
+                    result.story = value.map(|item| *item);
+                }
+                if let Some(value) = self.video.take() {
+                    result.video = value.map(|item| *item);
+                }
+                if let Some(value) = self.video_note.take() {
+                    result.video_note = value.map(|item| *item);
+                }
+                if let Some(value) = self.voice.take() {
+                    result.voice = value.map(|item| *item);
+                }
+                if let Some(value) = self.widget.take() {
+                    result.widget = value.map(|item| *item);
+                }
+                if let Some(value) = self.caption.take() {
+                    result.caption = value;
+                }
+                if let Some(value) = self.caption_entities.take() {
+                    result.caption_entities = value;
+                }
+                if let Some(value) = self.show_caption_above_media.take() {
+                    result.show_caption_above_media = value;
+                }
+                if let Some(value) = self.has_media_spoiler.take() {
+                    result.has_media_spoiler = value;
+                }
+                if let Some(value) = self.checklist.take() {
+                    result.checklist = value.map(|item| *item);
+                }
+                if let Some(value) = self.contact.take() {
+                    result.contact = value.map(|item| *item);
+                }
+                if let Some(value) = self.dice.take() {
+                    result.dice = value.map(|item| *item);
+                }
+                if let Some(value) = self.game.take() {
+                    result.game = value.map(|item| *item);
+                }
+                if let Some(value) = self.poll.take() {
+                    result.poll = value.map(|item| *item);
+                }
+                if let Some(value) = self.venue.take() {
+                    result.venue = value.map(|item| *item);
+                }
+                if let Some(value) = self.location.take() {
+                    result.location = value.map(|item| *item);
+                }
+                if let Some(value) = self.new_chat_members.take() {
+                    result.new_chat_members = value;
+                }
+                if let Some(value) = self.left_chat_member.take() {
+                    result.left_chat_member = value.map(|item| *item);
+                }
+                if let Some(value) = self.chat_owner_left.take() {
+                    result.chat_owner_left = value.map(|item| *item);
+                }
+                if let Some(value) = self.chat_owner_changed.take() {
+                    result.chat_owner_changed = value.map(|item| *item);
+                }
+                if let Some(value) = self.new_chat_title.take() {
+                    result.new_chat_title = value;
+                }
+                if let Some(value) = self.new_chat_photo.take() {
+                    result.new_chat_photo = value;
+                }
+                if let Some(value) = self.delete_chat_photo.take() {
+                    result.delete_chat_photo = value;
+                }
+                if let Some(value) = self.group_chat_created.take() {
+                    result.group_chat_created = value;
+                }
+                if let Some(value) = self.supergroup_chat_created.take() {
+                    result.supergroup_chat_created = value;
+                }
+                if let Some(value) = self.channel_chat_created.take() {
+                    result.channel_chat_created = value;
+                }
+                if let Some(value) = self.message_auto_delete_timer_changed.take() {
+                    result.message_auto_delete_timer_changed = value.map(|item| *item);
+                }
+                if let Some(value) = self.migrate_to_chat_id.take() {
+                    result.migrate_to_chat_id = value;
+                }
+                if let Some(value) = self.migrate_from_chat_id.take() {
+                    result.migrate_from_chat_id = value;
+                }
+                if let Some(value) = self.pinned_message.take() {
+                    result.pinned_message = value;
+                }
+                if let Some(value) = self.invoice.take() {
+                    result.invoice = value.map(|item| *item);
+                }
+                if let Some(value) = self.successful_payment.take() {
+                    result.successful_payment = value.map(|item| *item);
+                }
+                if let Some(value) = self.refunded_payment.take() {
+                    result.refunded_payment = value.map(|item| *item);
+                }
+                if let Some(value) = self.users_shared.take() {
+                    result.users_shared = value.map(|item| *item);
+                }
+                if let Some(value) = self.chat_shared.take() {
+                    result.chat_shared = value.map(|item| *item);
+                }
+                if let Some(value) = self.gift.take() {
+                    result.gift = value.map(|item| *item);
+                }
+                if let Some(value) = self.unique_gift.take() {
+                    result.unique_gift = value.map(|item| *item);
+                }
+                if let Some(value) = self.gift_upgrade_sent.take() {
+                    result.gift_upgrade_sent = value.map(|item| *item);
+                }
+                if let Some(value) = self.connected_website.take() {
+                    result.connected_website = value;
+                }
+                if let Some(value) = self.write_access_allowed.take() {
+                    result.write_access_allowed = value.map(|item| *item);
+                }
+                if let Some(value) = self.passport_data.take() {
+                    result.passport_data = value.map(|item| *item);
+                }
+                if let Some(value) = self.proximity_alert_triggered.take() {
+                    result.proximity_alert_triggered = value.map(|item| *item);
+                }
+                if let Some(value) = self.boost_added.take() {
+                    result.boost_added = value.map(|item| *item);
+                }
+                if let Some(value) = self.chat_background_set.take() {
+                    result.chat_background_set = value.map(|item| *item);
+                }
+                if let Some(value) = self.checklist_tasks_done.take() {
+                    result.checklist_tasks_done = value;
+                }
+                if let Some(value) = self.checklist_tasks_added.take() {
+                    result.checklist_tasks_added = value;
+                }
+                if let Some(value) = self.community_chat_added.take() {
+                    result.community_chat_added = value.map(|item| *item);
+                }
+                if let Some(value) = self.community_chat_joined.take() {
+                    result.community_chat_joined = value.map(|item| *item);
+                }
+                if let Some(value) = self.community_chat_removed.take() {
+                    result.community_chat_removed = value.map(|item| *item);
+                }
+                if let Some(value) = self.direct_message_price_changed.take() {
+                    result.direct_message_price_changed = value.map(|item| *item);
+                }
+                if let Some(value) = self.forum_topic_created.take() {
+                    result.forum_topic_created = value.map(|item| *item);
+                }
+                if let Some(value) = self.forum_topic_edited.take() {
+                    result.forum_topic_edited = value.map(|item| *item);
+                }
+                if let Some(value) = self.forum_topic_closed.take() {
+                    result.forum_topic_closed = value.map(|item| *item);
+                }
+                if let Some(value) = self.forum_topic_reopened.take() {
+                    result.forum_topic_reopened = value.map(|item| *item);
+                }
+                if let Some(value) = self.general_forum_topic_hidden.take() {
+                    result.general_forum_topic_hidden = value.map(|item| *item);
+                }
+                if let Some(value) = self.general_forum_topic_unhidden.take() {
+                    result.general_forum_topic_unhidden = value.map(|item| *item);
+                }
+                if let Some(value) = self.giveaway_created.take() {
+                    result.giveaway_created = value.map(|item| *item);
+                }
+                if let Some(value) = self.giveaway.take() {
+                    result.giveaway = value.map(|item| *item);
+                }
+                if let Some(value) = self.giveaway_winners.take() {
+                    result.giveaway_winners = value.map(|item| *item);
+                }
+                if let Some(value) = self.giveaway_completed.take() {
+                    result.giveaway_completed = value;
+                }
+                if let Some(value) = self.managed_bot_created.take() {
+                    result.managed_bot_created = value.map(|item| *item);
+                }
+                if let Some(value) = self.paid_message_price_changed.take() {
+                    result.paid_message_price_changed = value.map(|item| *item);
+                }
+                if let Some(value) = self.paid_messages_waived.take() {
+                    result.paid_messages_waived = value.map(|item| *item);
+                }
+                if let Some(value) = self.poll_option_added.take() {
+                    result.poll_option_added = value;
+                }
+                if let Some(value) = self.poll_option_deleted.take() {
+                    result.poll_option_deleted = value;
+                }
+                if let Some(value) = self.suggested_post_approved.take() {
+                    result.suggested_post_approved = value;
+                }
+                if let Some(value) = self.suggested_post_approval_failed.take() {
+                    result.suggested_post_approval_failed = value;
+                }
+                if let Some(value) = self.suggested_post_declined.take() {
+                    result.suggested_post_declined = value;
+                }
+                if let Some(value) = self.suggested_post_paid.take() {
+                    result.suggested_post_paid = value;
+                }
+                if let Some(value) = self.suggested_post_refunded.take() {
+                    result.suggested_post_refunded = value;
+                }
+                if let Some(value) = self.ton_wallet_transfer.take() {
+                    result.ton_wallet_transfer = value.map(|item| *item);
+                }
+                if let Some(value) = self.video_chat_scheduled.take() {
+                    result.video_chat_scheduled = value.map(|item| *item);
+                }
+                if let Some(value) = self.video_chat_started.take() {
+                    result.video_chat_started = value.map(|item| *item);
+                }
+                if let Some(value) = self.video_chat_ended.take() {
+                    result.video_chat_ended = value.map(|item| *item);
+                }
+                if let Some(value) = self.video_chat_participants_invited.take() {
+                    result.video_chat_participants_invited = value.map(|item| *item);
+                }
+                if let Some(value) = self.web_app_data.take() {
+                    result.web_app_data = value.map(|item| *item);
+                }
+                if let Some(value) = self.reply_markup.take() {
+                    result.reply_markup = value.map(|item| *item);
+                }
+                Ok(result)
             }
             #[inline(never)]
             fn read_map<'de, A, S>(
@@ -9956,7 +10275,7 @@ impl Message {
                                 &mut fields.direct_messages_topic,
                                 &mut map,
                                 "direct_messages_topic",
-                                std::marker::PhantomData::<Option<crate::DirectMessagesTopic>>,
+                                std::marker::PhantomData::<Option<Box<crate::DirectMessagesTopic>>>,
                             )?;
                         }
                         Key::F3 => {
@@ -9964,7 +10283,7 @@ impl Message {
                                 &mut fields.from,
                                 &mut map,
                                 "from",
-                                std::marker::PhantomData::<Option<crate::User>>,
+                                std::marker::PhantomData::<Option<Box<crate::User>>>,
                             )?;
                         }
                         Key::F4 => {
@@ -9972,7 +10291,7 @@ impl Message {
                                 &mut fields.sender_chat,
                                 &mut map,
                                 "sender_chat",
-                                std::marker::PhantomData::<Option<crate::Chat>>,
+                                std::marker::PhantomData::<Option<Box<crate::Chat>>>,
                             )?;
                         }
                         Key::F5 => {
@@ -9988,7 +10307,7 @@ impl Message {
                                 &mut fields.sender_business_bot,
                                 &mut map,
                                 "sender_business_bot",
-                                std::marker::PhantomData::<Option<crate::User>>,
+                                std::marker::PhantomData::<Option<Box<crate::User>>>,
                             )?;
                         }
                         Key::F7 => {
@@ -10004,7 +10323,7 @@ impl Message {
                                 &mut fields.receiver_user,
                                 &mut map,
                                 "receiver_user",
-                                std::marker::PhantomData::<Option<crate::User>>,
+                                std::marker::PhantomData::<Option<Box<crate::User>>>,
                             )?;
                         }
                         Key::F9 => {
@@ -10052,7 +10371,7 @@ impl Message {
                                 &mut fields.forward_origin,
                                 &mut map,
                                 "forward_origin",
-                                std::marker::PhantomData::<Option<crate::MessageOrigin>>,
+                                std::marker::PhantomData::<Option<Box<crate::MessageOrigin>>>,
                             )?;
                         }
                         Key::F15 => {
@@ -10084,7 +10403,7 @@ impl Message {
                                 &mut fields.external_reply,
                                 &mut map,
                                 "external_reply",
-                                std::marker::PhantomData::<Option<crate::ExternalReplyInfo>>,
+                                std::marker::PhantomData::<Option<Box<crate::ExternalReplyInfo>>>,
                             )?;
                         }
                         Key::F19 => {
@@ -10092,7 +10411,7 @@ impl Message {
                                 &mut fields.quote,
                                 &mut map,
                                 "quote",
-                                std::marker::PhantomData::<Option<crate::TextQuote>>,
+                                std::marker::PhantomData::<Option<Box<crate::TextQuote>>>,
                             )?;
                         }
                         Key::F20 => {
@@ -10100,7 +10419,7 @@ impl Message {
                                 &mut fields.reply_to_story,
                                 &mut map,
                                 "reply_to_story",
-                                std::marker::PhantomData::<Option<crate::Story>>,
+                                std::marker::PhantomData::<Option<Box<crate::Story>>>,
                             )?;
                         }
                         Key::F21 => {
@@ -10124,7 +10443,7 @@ impl Message {
                                 &mut fields.via_bot,
                                 &mut map,
                                 "via_bot",
-                                std::marker::PhantomData::<Option<crate::User>>,
+                                std::marker::PhantomData::<Option<Box<crate::User>>>,
                             )?;
                         }
                         Key::F24 => {
@@ -10132,7 +10451,7 @@ impl Message {
                                 &mut fields.guest_bot_caller_user,
                                 &mut map,
                                 "guest_bot_caller_user",
-                                std::marker::PhantomData::<Option<crate::User>>,
+                                std::marker::PhantomData::<Option<Box<crate::User>>>,
                             )?;
                         }
                         Key::F25 => {
@@ -10140,7 +10459,7 @@ impl Message {
                                 &mut fields.guest_bot_caller_chat,
                                 &mut map,
                                 "guest_bot_caller_chat",
-                                std::marker::PhantomData::<Option<crate::Chat>>,
+                                std::marker::PhantomData::<Option<Box<crate::Chat>>>,
                             )?;
                         }
                         Key::F26 => {
@@ -10220,7 +10539,7 @@ impl Message {
                                 &mut fields.link_preview_options,
                                 &mut map,
                                 "link_preview_options",
-                                std::marker::PhantomData::<Option<crate::LinkPreviewOptions>>,
+                                std::marker::PhantomData::<Option<Box<crate::LinkPreviewOptions>>>,
                             )?;
                         }
                         Key::F36 => {
@@ -10228,7 +10547,7 @@ impl Message {
                                 &mut fields.suggested_post_info,
                                 &mut map,
                                 "suggested_post_info",
-                                std::marker::PhantomData::<Option<crate::SuggestedPostInfo>>,
+                                std::marker::PhantomData::<Option<Box<crate::SuggestedPostInfo>>>,
                             )?;
                         }
                         Key::F37 => {
@@ -10244,7 +10563,7 @@ impl Message {
                                 &mut fields.rich_message,
                                 &mut map,
                                 "rich_message",
-                                std::marker::PhantomData::<Option<crate::RichMessage>>,
+                                std::marker::PhantomData::<Option<Box<crate::RichMessage>>>,
                             )?;
                         }
                         Key::F39 => {
@@ -10252,7 +10571,7 @@ impl Message {
                                 &mut fields.animation,
                                 &mut map,
                                 "animation",
-                                std::marker::PhantomData::<Option<crate::Animation>>,
+                                std::marker::PhantomData::<Option<Box<crate::Animation>>>,
                             )?;
                         }
                         Key::F40 => {
@@ -10260,7 +10579,7 @@ impl Message {
                                 &mut fields.audio,
                                 &mut map,
                                 "audio",
-                                std::marker::PhantomData::<Option<crate::Audio>>,
+                                std::marker::PhantomData::<Option<Box<crate::Audio>>>,
                             )?;
                         }
                         Key::F41 => {
@@ -10268,7 +10587,7 @@ impl Message {
                                 &mut fields.document,
                                 &mut map,
                                 "document",
-                                std::marker::PhantomData::<Option<crate::Document>>,
+                                std::marker::PhantomData::<Option<Box<crate::Document>>>,
                             )?;
                         }
                         Key::F42 => {
@@ -10276,7 +10595,7 @@ impl Message {
                                 &mut fields.live_photo,
                                 &mut map,
                                 "live_photo",
-                                std::marker::PhantomData::<Option<crate::LivePhoto>>,
+                                std::marker::PhantomData::<Option<Box<crate::LivePhoto>>>,
                             )?;
                         }
                         Key::F43 => {
@@ -10284,7 +10603,7 @@ impl Message {
                                 &mut fields.paid_media,
                                 &mut map,
                                 "paid_media",
-                                std::marker::PhantomData::<Option<crate::PaidMediaInfo>>,
+                                std::marker::PhantomData::<Option<Box<crate::PaidMediaInfo>>>,
                             )?;
                         }
                         Key::F44 => {
@@ -10300,7 +10619,7 @@ impl Message {
                                 &mut fields.sticker,
                                 &mut map,
                                 "sticker",
-                                std::marker::PhantomData::<Option<crate::Sticker>>,
+                                std::marker::PhantomData::<Option<Box<crate::Sticker>>>,
                             )?;
                         }
                         Key::F46 => {
@@ -10308,7 +10627,7 @@ impl Message {
                                 &mut fields.story,
                                 &mut map,
                                 "story",
-                                std::marker::PhantomData::<Option<crate::Story>>,
+                                std::marker::PhantomData::<Option<Box<crate::Story>>>,
                             )?;
                         }
                         Key::F47 => {
@@ -10316,7 +10635,7 @@ impl Message {
                                 &mut fields.video,
                                 &mut map,
                                 "video",
-                                std::marker::PhantomData::<Option<crate::Video>>,
+                                std::marker::PhantomData::<Option<Box<crate::Video>>>,
                             )?;
                         }
                         Key::F48 => {
@@ -10324,7 +10643,7 @@ impl Message {
                                 &mut fields.video_note,
                                 &mut map,
                                 "video_note",
-                                std::marker::PhantomData::<Option<crate::VideoNote>>,
+                                std::marker::PhantomData::<Option<Box<crate::VideoNote>>>,
                             )?;
                         }
                         Key::F49 => {
@@ -10332,7 +10651,7 @@ impl Message {
                                 &mut fields.voice,
                                 &mut map,
                                 "voice",
-                                std::marker::PhantomData::<Option<crate::Voice>>,
+                                std::marker::PhantomData::<Option<Box<crate::Voice>>>,
                             )?;
                         }
                         Key::F50 => {
@@ -10340,7 +10659,7 @@ impl Message {
                                 &mut fields.widget,
                                 &mut map,
                                 "widget",
-                                std::marker::PhantomData::<Option<crate::Widget>>,
+                                std::marker::PhantomData::<Option<Box<crate::Widget>>>,
                             )?;
                         }
                         Key::F51 => {
@@ -10380,7 +10699,7 @@ impl Message {
                                 &mut fields.checklist,
                                 &mut map,
                                 "checklist",
-                                std::marker::PhantomData::<Option<crate::Checklist>>,
+                                std::marker::PhantomData::<Option<Box<crate::Checklist>>>,
                             )?;
                         }
                         Key::F56 => {
@@ -10388,7 +10707,7 @@ impl Message {
                                 &mut fields.contact,
                                 &mut map,
                                 "contact",
-                                std::marker::PhantomData::<Option<crate::Contact>>,
+                                std::marker::PhantomData::<Option<Box<crate::Contact>>>,
                             )?;
                         }
                         Key::F57 => {
@@ -10396,7 +10715,7 @@ impl Message {
                                 &mut fields.dice,
                                 &mut map,
                                 "dice",
-                                std::marker::PhantomData::<Option<crate::Dice>>,
+                                std::marker::PhantomData::<Option<Box<crate::Dice>>>,
                             )?;
                         }
                         Key::F58 => {
@@ -10404,7 +10723,7 @@ impl Message {
                                 &mut fields.game,
                                 &mut map,
                                 "game",
-                                std::marker::PhantomData::<Option<crate::Game>>,
+                                std::marker::PhantomData::<Option<Box<crate::Game>>>,
                             )?;
                         }
                         Key::F59 => {
@@ -10412,7 +10731,7 @@ impl Message {
                                 &mut fields.poll,
                                 &mut map,
                                 "poll",
-                                std::marker::PhantomData::<Option<crate::Poll>>,
+                                std::marker::PhantomData::<Option<Box<crate::Poll>>>,
                             )?;
                         }
                         Key::F60 => {
@@ -10420,7 +10739,7 @@ impl Message {
                                 &mut fields.venue,
                                 &mut map,
                                 "venue",
-                                std::marker::PhantomData::<Option<crate::Venue>>,
+                                std::marker::PhantomData::<Option<Box<crate::Venue>>>,
                             )?;
                         }
                         Key::F61 => {
@@ -10428,7 +10747,7 @@ impl Message {
                                 &mut fields.location,
                                 &mut map,
                                 "location",
-                                std::marker::PhantomData::<Option<crate::Location>>,
+                                std::marker::PhantomData::<Option<Box<crate::Location>>>,
                             )?;
                         }
                         Key::F62 => {
@@ -10444,7 +10763,7 @@ impl Message {
                                 &mut fields.left_chat_member,
                                 &mut map,
                                 "left_chat_member",
-                                std::marker::PhantomData::<Option<crate::User>>,
+                                std::marker::PhantomData::<Option<Box<crate::User>>>,
                             )?;
                         }
                         Key::F64 => {
@@ -10452,7 +10771,7 @@ impl Message {
                                 &mut fields.chat_owner_left,
                                 &mut map,
                                 "chat_owner_left",
-                                std::marker::PhantomData::<Option<crate::ChatOwnerLeft>>,
+                                std::marker::PhantomData::<Option<Box<crate::ChatOwnerLeft>>>,
                             )?;
                         }
                         Key::F65 => {
@@ -10460,7 +10779,7 @@ impl Message {
                                 &mut fields.chat_owner_changed,
                                 &mut map,
                                 "chat_owner_changed",
-                                std::marker::PhantomData::<Option<crate::ChatOwnerChanged>>,
+                                std::marker::PhantomData::<Option<Box<crate::ChatOwnerChanged>>>,
                             )?;
                         }
                         Key::F66 => {
@@ -10517,7 +10836,7 @@ impl Message {
                                 &mut map,
                                 "message_auto_delete_timer_changed",
                                 std::marker::PhantomData::<
-                                    Option<crate::MessageAutoDeleteTimerChanged>,
+                                    Option<Box<crate::MessageAutoDeleteTimerChanged>>,
                                 >,
                             )?;
                         }
@@ -10552,7 +10871,7 @@ impl Message {
                                 &mut fields.invoice,
                                 &mut map,
                                 "invoice",
-                                std::marker::PhantomData::<Option<crate::Invoice>>,
+                                std::marker::PhantomData::<Option<Box<crate::Invoice>>>,
                             )?;
                         }
                         Key::F77 => {
@@ -10560,7 +10879,7 @@ impl Message {
                                 &mut fields.successful_payment,
                                 &mut map,
                                 "successful_payment",
-                                std::marker::PhantomData::<Option<crate::SuccessfulPayment>>,
+                                std::marker::PhantomData::<Option<Box<crate::SuccessfulPayment>>>,
                             )?;
                         }
                         Key::F78 => {
@@ -10568,7 +10887,7 @@ impl Message {
                                 &mut fields.refunded_payment,
                                 &mut map,
                                 "refunded_payment",
-                                std::marker::PhantomData::<Option<crate::RefundedPayment>>,
+                                std::marker::PhantomData::<Option<Box<crate::RefundedPayment>>>,
                             )?;
                         }
                         Key::F79 => {
@@ -10576,7 +10895,7 @@ impl Message {
                                 &mut fields.users_shared,
                                 &mut map,
                                 "users_shared",
-                                std::marker::PhantomData::<Option<crate::UsersShared>>,
+                                std::marker::PhantomData::<Option<Box<crate::UsersShared>>>,
                             )?;
                         }
                         Key::F80 => {
@@ -10584,7 +10903,7 @@ impl Message {
                                 &mut fields.chat_shared,
                                 &mut map,
                                 "chat_shared",
-                                std::marker::PhantomData::<Option<crate::ChatShared>>,
+                                std::marker::PhantomData::<Option<Box<crate::ChatShared>>>,
                             )?;
                         }
                         Key::F81 => {
@@ -10592,7 +10911,7 @@ impl Message {
                                 &mut fields.gift,
                                 &mut map,
                                 "gift",
-                                std::marker::PhantomData::<Option<crate::GiftInfo>>,
+                                std::marker::PhantomData::<Option<Box<crate::GiftInfo>>>,
                             )?;
                         }
                         Key::F82 => {
@@ -10600,7 +10919,7 @@ impl Message {
                                 &mut fields.unique_gift,
                                 &mut map,
                                 "unique_gift",
-                                std::marker::PhantomData::<Option<crate::UniqueGiftInfo>>,
+                                std::marker::PhantomData::<Option<Box<crate::UniqueGiftInfo>>>,
                             )?;
                         }
                         Key::F83 => {
@@ -10608,7 +10927,7 @@ impl Message {
                                 &mut fields.gift_upgrade_sent,
                                 &mut map,
                                 "gift_upgrade_sent",
-                                std::marker::PhantomData::<Option<crate::GiftInfo>>,
+                                std::marker::PhantomData::<Option<Box<crate::GiftInfo>>>,
                             )?;
                         }
                         Key::F84 => {
@@ -10624,7 +10943,7 @@ impl Message {
                                 &mut fields.write_access_allowed,
                                 &mut map,
                                 "write_access_allowed",
-                                std::marker::PhantomData::<Option<crate::WriteAccessAllowed>>,
+                                std::marker::PhantomData::<Option<Box<crate::WriteAccessAllowed>>>,
                             )?;
                         }
                         Key::F86 => {
@@ -10632,7 +10951,7 @@ impl Message {
                                 &mut fields.passport_data,
                                 &mut map,
                                 "passport_data",
-                                std::marker::PhantomData::<Option<crate::PassportData>>,
+                                std::marker::PhantomData::<Option<Box<crate::PassportData>>>,
                             )?;
                         }
                         Key::F87 => {
@@ -10640,7 +10959,9 @@ impl Message {
                                 &mut fields.proximity_alert_triggered,
                                 &mut map,
                                 "proximity_alert_triggered",
-                                std::marker::PhantomData::<Option<crate::ProximityAlertTriggered>>,
+                                std::marker::PhantomData::<
+                                    Option<Box<crate::ProximityAlertTriggered>>,
+                                >,
                             )?;
                         }
                         Key::F88 => {
@@ -10648,7 +10969,7 @@ impl Message {
                                 &mut fields.boost_added,
                                 &mut map,
                                 "boost_added",
-                                std::marker::PhantomData::<Option<crate::ChatBoostAdded>>,
+                                std::marker::PhantomData::<Option<Box<crate::ChatBoostAdded>>>,
                             )?;
                         }
                         Key::F89 => {
@@ -10656,7 +10977,7 @@ impl Message {
                                 &mut fields.chat_background_set,
                                 &mut map,
                                 "chat_background_set",
-                                std::marker::PhantomData::<Option<crate::ChatBackground>>,
+                                std::marker::PhantomData::<Option<Box<crate::ChatBackground>>>,
                             )?;
                         }
                         Key::F90 => {
@@ -10680,7 +11001,7 @@ impl Message {
                                 &mut fields.community_chat_added,
                                 &mut map,
                                 "community_chat_added",
-                                std::marker::PhantomData::<Option<crate::CommunityChatAdded>>,
+                                std::marker::PhantomData::<Option<Box<crate::CommunityChatAdded>>>,
                             )?;
                         }
                         Key::F93 => {
@@ -10688,7 +11009,7 @@ impl Message {
                                 &mut fields.community_chat_joined,
                                 &mut map,
                                 "community_chat_joined",
-                                std::marker::PhantomData::<Option<crate::CommunityChatJoined>>,
+                                std::marker::PhantomData::<Option<Box<crate::CommunityChatJoined>>>,
                             )?;
                         }
                         Key::F94 => {
@@ -10696,7 +11017,7 @@ impl Message {
                                 &mut fields.community_chat_removed,
                                 &mut map,
                                 "community_chat_removed",
-                                std::marker::PhantomData::<Option<crate::CommunityChatRemoved>>,
+                                std::marker::PhantomData::<Option<Box<crate::CommunityChatRemoved>>>,
                             )?;
                         }
                         Key::F95 => {
@@ -10704,7 +11025,9 @@ impl Message {
                                 &mut fields.direct_message_price_changed,
                                 &mut map,
                                 "direct_message_price_changed",
-                                std::marker::PhantomData::<Option<crate::DirectMessagePriceChanged>>,
+                                std::marker::PhantomData::<
+                                    Option<Box<crate::DirectMessagePriceChanged>>,
+                                >,
                             )?;
                         }
                         Key::F96 => {
@@ -10712,7 +11035,7 @@ impl Message {
                                 &mut fields.forum_topic_created,
                                 &mut map,
                                 "forum_topic_created",
-                                std::marker::PhantomData::<Option<crate::ForumTopicCreated>>,
+                                std::marker::PhantomData::<Option<Box<crate::ForumTopicCreated>>>,
                             )?;
                         }
                         Key::F97 => {
@@ -10720,7 +11043,7 @@ impl Message {
                                 &mut fields.forum_topic_edited,
                                 &mut map,
                                 "forum_topic_edited",
-                                std::marker::PhantomData::<Option<crate::ForumTopicEdited>>,
+                                std::marker::PhantomData::<Option<Box<crate::ForumTopicEdited>>>,
                             )?;
                         }
                         Key::F98 => {
@@ -10728,7 +11051,7 @@ impl Message {
                                 &mut fields.forum_topic_closed,
                                 &mut map,
                                 "forum_topic_closed",
-                                std::marker::PhantomData::<Option<crate::ForumTopicClosed>>,
+                                std::marker::PhantomData::<Option<Box<crate::ForumTopicClosed>>>,
                             )?;
                         }
                         Key::F99 => {
@@ -10736,7 +11059,7 @@ impl Message {
                                 &mut fields.forum_topic_reopened,
                                 &mut map,
                                 "forum_topic_reopened",
-                                std::marker::PhantomData::<Option<crate::ForumTopicReopened>>,
+                                std::marker::PhantomData::<Option<Box<crate::ForumTopicReopened>>>,
                             )?;
                         }
                         Key::F100 => {
@@ -10744,7 +11067,9 @@ impl Message {
                                 &mut fields.general_forum_topic_hidden,
                                 &mut map,
                                 "general_forum_topic_hidden",
-                                std::marker::PhantomData::<Option<crate::GeneralForumTopicHidden>>,
+                                std::marker::PhantomData::<
+                                    Option<Box<crate::GeneralForumTopicHidden>>,
+                                >,
                             )?;
                         }
                         Key::F101 => {
@@ -10752,7 +11077,9 @@ impl Message {
                                 &mut fields.general_forum_topic_unhidden,
                                 &mut map,
                                 "general_forum_topic_unhidden",
-                                std::marker::PhantomData::<Option<crate::GeneralForumTopicUnhidden>>,
+                                std::marker::PhantomData::<
+                                    Option<Box<crate::GeneralForumTopicUnhidden>>,
+                                >,
                             )?;
                         }
                         Key::F102 => {
@@ -10760,7 +11087,7 @@ impl Message {
                                 &mut fields.giveaway_created,
                                 &mut map,
                                 "giveaway_created",
-                                std::marker::PhantomData::<Option<crate::GiveawayCreated>>,
+                                std::marker::PhantomData::<Option<Box<crate::GiveawayCreated>>>,
                             )?;
                         }
                         Key::F103 => {
@@ -10768,7 +11095,7 @@ impl Message {
                                 &mut fields.giveaway,
                                 &mut map,
                                 "giveaway",
-                                std::marker::PhantomData::<Option<crate::Giveaway>>,
+                                std::marker::PhantomData::<Option<Box<crate::Giveaway>>>,
                             )?;
                         }
                         Key::F104 => {
@@ -10776,7 +11103,7 @@ impl Message {
                                 &mut fields.giveaway_winners,
                                 &mut map,
                                 "giveaway_winners",
-                                std::marker::PhantomData::<Option<crate::GiveawayWinners>>,
+                                std::marker::PhantomData::<Option<Box<crate::GiveawayWinners>>>,
                             )?;
                         }
                         Key::F105 => {
@@ -10792,7 +11119,7 @@ impl Message {
                                 &mut fields.managed_bot_created,
                                 &mut map,
                                 "managed_bot_created",
-                                std::marker::PhantomData::<Option<crate::ManagedBotCreated>>,
+                                std::marker::PhantomData::<Option<Box<crate::ManagedBotCreated>>>,
                             )?;
                         }
                         Key::F107 => {
@@ -10800,7 +11127,9 @@ impl Message {
                                 &mut fields.paid_message_price_changed,
                                 &mut map,
                                 "paid_message_price_changed",
-                                std::marker::PhantomData::<Option<crate::PaidMessagePriceChanged>>,
+                                std::marker::PhantomData::<
+                                    Option<Box<crate::PaidMessagePriceChanged>>,
+                                >,
                             )?;
                         }
                         Key::F108 => {
@@ -10808,7 +11137,7 @@ impl Message {
                                 &mut fields.paid_messages_waived,
                                 &mut map,
                                 "paid_messages_waived",
-                                std::marker::PhantomData::<Option<crate::PaidMessagesWaived>>,
+                                std::marker::PhantomData::<Option<Box<crate::PaidMessagesWaived>>>,
                             )?;
                         }
                         Key::F109 => {
@@ -10874,7 +11203,7 @@ impl Message {
                                 &mut fields.ton_wallet_transfer,
                                 &mut map,
                                 "ton_wallet_transfer",
-                                std::marker::PhantomData::<Option<crate::TonWalletTransfer>>,
+                                std::marker::PhantomData::<Option<Box<crate::TonWalletTransfer>>>,
                             )?;
                         }
                         Key::F117 => {
@@ -10882,7 +11211,7 @@ impl Message {
                                 &mut fields.video_chat_scheduled,
                                 &mut map,
                                 "video_chat_scheduled",
-                                std::marker::PhantomData::<Option<crate::VideoChatScheduled>>,
+                                std::marker::PhantomData::<Option<Box<crate::VideoChatScheduled>>>,
                             )?;
                         }
                         Key::F118 => {
@@ -10890,7 +11219,7 @@ impl Message {
                                 &mut fields.video_chat_started,
                                 &mut map,
                                 "video_chat_started",
-                                std::marker::PhantomData::<Option<crate::VideoChatStarted>>,
+                                std::marker::PhantomData::<Option<Box<crate::VideoChatStarted>>>,
                             )?;
                         }
                         Key::F119 => {
@@ -10898,7 +11227,7 @@ impl Message {
                                 &mut fields.video_chat_ended,
                                 &mut map,
                                 "video_chat_ended",
-                                std::marker::PhantomData::<Option<crate::VideoChatEnded>>,
+                                std::marker::PhantomData::<Option<Box<crate::VideoChatEnded>>>,
                             )?;
                         }
                         Key::F120 => {
@@ -10907,7 +11236,7 @@ impl Message {
                                 &mut map,
                                 "video_chat_participants_invited",
                                 std::marker::PhantomData::<
-                                    Option<crate::VideoChatParticipantsInvited>,
+                                    Option<Box<crate::VideoChatParticipantsInvited>>,
                                 >,
                             )?;
                         }
@@ -10916,7 +11245,7 @@ impl Message {
                                 &mut fields.web_app_data,
                                 &mut map,
                                 "web_app_data",
-                                std::marker::PhantomData::<Option<crate::WebAppData>>,
+                                std::marker::PhantomData::<Option<Box<crate::WebAppData>>>,
                             )?;
                         }
                         Key::F122 => {
@@ -10924,7 +11253,7 @@ impl Message {
                                 &mut fields.reply_markup,
                                 &mut map,
                                 "reply_markup",
-                                std::marker::PhantomData::<Option<crate::InlineKeyboardMarkup>>,
+                                std::marker::PhantomData::<Option<Box<crate::InlineKeyboardMarkup>>>,
                             )?;
                         }
                         Key::Unknown => {
@@ -10956,17 +11285,17 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.direct_messages_topic,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::DirectMessagesTopic>>,
+                    std::marker::PhantomData::<Option<Box<crate::DirectMessagesTopic>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.from,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::User>>,
+                    std::marker::PhantomData::<Option<Box<crate::User>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.sender_chat,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Chat>>,
+                    std::marker::PhantomData::<Option<Box<crate::Chat>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.sender_boost_count,
@@ -10976,7 +11305,7 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.sender_business_bot,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::User>>,
+                    std::marker::PhantomData::<Option<Box<crate::User>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.sender_tag,
@@ -10986,7 +11315,7 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.receiver_user,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::User>>,
+                    std::marker::PhantomData::<Option<Box<crate::User>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.ephemeral_message_id,
@@ -11016,7 +11345,7 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.forward_origin,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::MessageOrigin>>,
+                    std::marker::PhantomData::<Option<Box<crate::MessageOrigin>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.is_topic_message,
@@ -11036,17 +11365,17 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.external_reply,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ExternalReplyInfo>>,
+                    std::marker::PhantomData::<Option<Box<crate::ExternalReplyInfo>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.quote,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::TextQuote>>,
+                    std::marker::PhantomData::<Option<Box<crate::TextQuote>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.reply_to_story,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Story>>,
+                    std::marker::PhantomData::<Option<Box<crate::Story>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.reply_to_checklist_task_id,
@@ -11061,17 +11390,17 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.via_bot,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::User>>,
+                    std::marker::PhantomData::<Option<Box<crate::User>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.guest_bot_caller_user,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::User>>,
+                    std::marker::PhantomData::<Option<Box<crate::User>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.guest_bot_caller_chat,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Chat>>,
+                    std::marker::PhantomData::<Option<Box<crate::Chat>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.edit_date,
@@ -11121,12 +11450,12 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.link_preview_options,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::LinkPreviewOptions>>,
+                    std::marker::PhantomData::<Option<Box<crate::LinkPreviewOptions>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.suggested_post_info,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::SuggestedPostInfo>>,
+                    std::marker::PhantomData::<Option<Box<crate::SuggestedPostInfo>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.effect_id,
@@ -11136,32 +11465,32 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.rich_message,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::RichMessage>>,
+                    std::marker::PhantomData::<Option<Box<crate::RichMessage>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.animation,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Animation>>,
+                    std::marker::PhantomData::<Option<Box<crate::Animation>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.audio,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Audio>>,
+                    std::marker::PhantomData::<Option<Box<crate::Audio>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.document,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Document>>,
+                    std::marker::PhantomData::<Option<Box<crate::Document>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.live_photo,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::LivePhoto>>,
+                    std::marker::PhantomData::<Option<Box<crate::LivePhoto>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.paid_media,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::PaidMediaInfo>>,
+                    std::marker::PhantomData::<Option<Box<crate::PaidMediaInfo>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.photo,
@@ -11171,32 +11500,32 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.sticker,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Sticker>>,
+                    std::marker::PhantomData::<Option<Box<crate::Sticker>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.story,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Story>>,
+                    std::marker::PhantomData::<Option<Box<crate::Story>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.video,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Video>>,
+                    std::marker::PhantomData::<Option<Box<crate::Video>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.video_note,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::VideoNote>>,
+                    std::marker::PhantomData::<Option<Box<crate::VideoNote>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.voice,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Voice>>,
+                    std::marker::PhantomData::<Option<Box<crate::Voice>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.widget,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Widget>>,
+                    std::marker::PhantomData::<Option<Box<crate::Widget>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.caption,
@@ -11221,37 +11550,37 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.checklist,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Checklist>>,
+                    std::marker::PhantomData::<Option<Box<crate::Checklist>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.contact,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Contact>>,
+                    std::marker::PhantomData::<Option<Box<crate::Contact>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.dice,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Dice>>,
+                    std::marker::PhantomData::<Option<Box<crate::Dice>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.game,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Game>>,
+                    std::marker::PhantomData::<Option<Box<crate::Game>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.poll,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Poll>>,
+                    std::marker::PhantomData::<Option<Box<crate::Poll>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.venue,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Venue>>,
+                    std::marker::PhantomData::<Option<Box<crate::Venue>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.location,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Location>>,
+                    std::marker::PhantomData::<Option<Box<crate::Location>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.new_chat_members,
@@ -11261,17 +11590,17 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.left_chat_member,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::User>>,
+                    std::marker::PhantomData::<Option<Box<crate::User>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.chat_owner_left,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ChatOwnerLeft>>,
+                    std::marker::PhantomData::<Option<Box<crate::ChatOwnerLeft>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.chat_owner_changed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ChatOwnerChanged>>,
+                    std::marker::PhantomData::<Option<Box<crate::ChatOwnerChanged>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.new_chat_title,
@@ -11306,7 +11635,7 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.message_auto_delete_timer_changed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::MessageAutoDeleteTimerChanged>>,
+                    std::marker::PhantomData::<Option<Box<crate::MessageAutoDeleteTimerChanged>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.migrate_to_chat_id,
@@ -11326,42 +11655,42 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.invoice,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Invoice>>,
+                    std::marker::PhantomData::<Option<Box<crate::Invoice>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.successful_payment,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::SuccessfulPayment>>,
+                    std::marker::PhantomData::<Option<Box<crate::SuccessfulPayment>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.refunded_payment,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::RefundedPayment>>,
+                    std::marker::PhantomData::<Option<Box<crate::RefundedPayment>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.users_shared,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::UsersShared>>,
+                    std::marker::PhantomData::<Option<Box<crate::UsersShared>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.chat_shared,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ChatShared>>,
+                    std::marker::PhantomData::<Option<Box<crate::ChatShared>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.gift,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::GiftInfo>>,
+                    std::marker::PhantomData::<Option<Box<crate::GiftInfo>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.unique_gift,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::UniqueGiftInfo>>,
+                    std::marker::PhantomData::<Option<Box<crate::UniqueGiftInfo>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.gift_upgrade_sent,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::GiftInfo>>,
+                    std::marker::PhantomData::<Option<Box<crate::GiftInfo>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.connected_website,
@@ -11371,27 +11700,27 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.write_access_allowed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::WriteAccessAllowed>>,
+                    std::marker::PhantomData::<Option<Box<crate::WriteAccessAllowed>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.passport_data,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::PassportData>>,
+                    std::marker::PhantomData::<Option<Box<crate::PassportData>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.proximity_alert_triggered,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ProximityAlertTriggered>>,
+                    std::marker::PhantomData::<Option<Box<crate::ProximityAlertTriggered>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.boost_added,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ChatBoostAdded>>,
+                    std::marker::PhantomData::<Option<Box<crate::ChatBoostAdded>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.chat_background_set,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ChatBackground>>,
+                    std::marker::PhantomData::<Option<Box<crate::ChatBackground>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.checklist_tasks_done,
@@ -11406,67 +11735,67 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.community_chat_added,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::CommunityChatAdded>>,
+                    std::marker::PhantomData::<Option<Box<crate::CommunityChatAdded>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.community_chat_joined,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::CommunityChatJoined>>,
+                    std::marker::PhantomData::<Option<Box<crate::CommunityChatJoined>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.community_chat_removed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::CommunityChatRemoved>>,
+                    std::marker::PhantomData::<Option<Box<crate::CommunityChatRemoved>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.direct_message_price_changed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::DirectMessagePriceChanged>>,
+                    std::marker::PhantomData::<Option<Box<crate::DirectMessagePriceChanged>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.forum_topic_created,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ForumTopicCreated>>,
+                    std::marker::PhantomData::<Option<Box<crate::ForumTopicCreated>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.forum_topic_edited,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ForumTopicEdited>>,
+                    std::marker::PhantomData::<Option<Box<crate::ForumTopicEdited>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.forum_topic_closed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ForumTopicClosed>>,
+                    std::marker::PhantomData::<Option<Box<crate::ForumTopicClosed>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.forum_topic_reopened,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ForumTopicReopened>>,
+                    std::marker::PhantomData::<Option<Box<crate::ForumTopicReopened>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.general_forum_topic_hidden,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::GeneralForumTopicHidden>>,
+                    std::marker::PhantomData::<Option<Box<crate::GeneralForumTopicHidden>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.general_forum_topic_unhidden,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::GeneralForumTopicUnhidden>>,
+                    std::marker::PhantomData::<Option<Box<crate::GeneralForumTopicUnhidden>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.giveaway_created,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::GiveawayCreated>>,
+                    std::marker::PhantomData::<Option<Box<crate::GiveawayCreated>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.giveaway,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::Giveaway>>,
+                    std::marker::PhantomData::<Option<Box<crate::Giveaway>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.giveaway_winners,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::GiveawayWinners>>,
+                    std::marker::PhantomData::<Option<Box<crate::GiveawayWinners>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.giveaway_completed,
@@ -11476,17 +11805,17 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.managed_bot_created,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::ManagedBotCreated>>,
+                    std::marker::PhantomData::<Option<Box<crate::ManagedBotCreated>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.paid_message_price_changed,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::PaidMessagePriceChanged>>,
+                    std::marker::PhantomData::<Option<Box<crate::PaidMessagePriceChanged>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.paid_messages_waived,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::PaidMessagesWaived>>,
+                    std::marker::PhantomData::<Option<Box<crate::PaidMessagesWaived>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.poll_option_added,
@@ -11526,37 +11855,37 @@ impl Message {
                 Fields::read_sequence(
                     &mut fields.ton_wallet_transfer,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::TonWalletTransfer>>,
+                    std::marker::PhantomData::<Option<Box<crate::TonWalletTransfer>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.video_chat_scheduled,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::VideoChatScheduled>>,
+                    std::marker::PhantomData::<Option<Box<crate::VideoChatScheduled>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.video_chat_started,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::VideoChatStarted>>,
+                    std::marker::PhantomData::<Option<Box<crate::VideoChatStarted>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.video_chat_ended,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::VideoChatEnded>>,
+                    std::marker::PhantomData::<Option<Box<crate::VideoChatEnded>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.video_chat_participants_invited,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::VideoChatParticipantsInvited>>,
+                    std::marker::PhantomData::<Option<Box<crate::VideoChatParticipantsInvited>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.web_app_data,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::WebAppData>>,
+                    std::marker::PhantomData::<Option<Box<crate::WebAppData>>>,
                 )?;
                 Fields::read_sequence(
                     &mut fields.reply_markup,
                     &mut sequence,
-                    std::marker::PhantomData::<Option<crate::InlineKeyboardMarkup>>,
+                    std::marker::PhantomData::<Option<Box<crate::InlineKeyboardMarkup>>>,
                 )?;
                 fields.finish()
             }
@@ -11703,1070 +12032,188 @@ impl Message {
         reason = "Heap cloning retains every Bot API field without recursive stack temporaries"
     )]
     pub(crate) fn clone_boxed(&self) -> Box<Self> {
-        struct Fields {
-            message_id: std::cell::OnceCell<i64>,
-            message_thread_id: std::cell::OnceCell<Option<i64>>,
-            direct_messages_topic: std::cell::OnceCell<Option<crate::DirectMessagesTopic>>,
-            from: std::cell::OnceCell<Option<crate::User>>,
-            sender_chat: std::cell::OnceCell<Option<crate::Chat>>,
-            sender_boost_count: std::cell::OnceCell<Option<i64>>,
-            sender_business_bot: std::cell::OnceCell<Option<crate::User>>,
-            sender_tag: std::cell::OnceCell<Option<String>>,
-            receiver_user: std::cell::OnceCell<Option<crate::User>>,
-            ephemeral_message_id: std::cell::OnceCell<Option<i64>>,
-            date: std::cell::OnceCell<crate::UnixTime>,
-            guest_query_id: std::cell::OnceCell<Option<String>>,
-            business_connection_id: std::cell::OnceCell<Option<String>>,
-            chat: std::cell::OnceCell<crate::Chat>,
-            forward_origin: std::cell::OnceCell<Option<crate::MessageOrigin>>,
-            is_topic_message: std::cell::OnceCell<bool>,
-            is_automatic_forward: std::cell::OnceCell<bool>,
-            reply_to_message: std::cell::OnceCell<Option<Box<crate::Message>>>,
-            external_reply: std::cell::OnceCell<Option<crate::ExternalReplyInfo>>,
-            quote: std::cell::OnceCell<Option<crate::TextQuote>>,
-            reply_to_story: std::cell::OnceCell<Option<crate::Story>>,
-            reply_to_checklist_task_id: std::cell::OnceCell<Option<i64>>,
-            reply_to_poll_option_id: std::cell::OnceCell<Option<String>>,
-            via_bot: std::cell::OnceCell<Option<crate::User>>,
-            guest_bot_caller_user: std::cell::OnceCell<Option<crate::User>>,
-            guest_bot_caller_chat: std::cell::OnceCell<Option<crate::Chat>>,
-            edit_date: std::cell::OnceCell<Option<crate::UnixTime>>,
-            has_protected_content: std::cell::OnceCell<bool>,
-            is_from_offline: std::cell::OnceCell<bool>,
-            is_paid_post: std::cell::OnceCell<bool>,
-            media_group_id: std::cell::OnceCell<Option<String>>,
-            author_signature: std::cell::OnceCell<Option<String>>,
-            paid_star_count: std::cell::OnceCell<Option<i64>>,
-            text: std::cell::OnceCell<Option<String>>,
-            entities: std::cell::OnceCell<Vec<crate::MessageEntity>>,
-            link_preview_options: std::cell::OnceCell<Option<crate::LinkPreviewOptions>>,
-            suggested_post_info: std::cell::OnceCell<Option<crate::SuggestedPostInfo>>,
-            effect_id: std::cell::OnceCell<Option<String>>,
-            rich_message: std::cell::OnceCell<Option<crate::RichMessage>>,
-            animation: std::cell::OnceCell<Option<crate::Animation>>,
-            audio: std::cell::OnceCell<Option<crate::Audio>>,
-            document: std::cell::OnceCell<Option<crate::Document>>,
-            live_photo: std::cell::OnceCell<Option<crate::LivePhoto>>,
-            paid_media: std::cell::OnceCell<Option<crate::PaidMediaInfo>>,
-            photo: std::cell::OnceCell<Vec<crate::PhotoSize>>,
-            sticker: std::cell::OnceCell<Option<crate::Sticker>>,
-            story: std::cell::OnceCell<Option<crate::Story>>,
-            video: std::cell::OnceCell<Option<crate::Video>>,
-            video_note: std::cell::OnceCell<Option<crate::VideoNote>>,
-            voice: std::cell::OnceCell<Option<crate::Voice>>,
-            widget: std::cell::OnceCell<Option<crate::Widget>>,
-            caption: std::cell::OnceCell<Option<String>>,
-            caption_entities: std::cell::OnceCell<Vec<crate::MessageEntity>>,
-            show_caption_above_media: std::cell::OnceCell<bool>,
-            has_media_spoiler: std::cell::OnceCell<bool>,
-            checklist: std::cell::OnceCell<Option<crate::Checklist>>,
-            contact: std::cell::OnceCell<Option<crate::Contact>>,
-            dice: std::cell::OnceCell<Option<crate::Dice>>,
-            game: std::cell::OnceCell<Option<crate::Game>>,
-            poll: std::cell::OnceCell<Option<crate::Poll>>,
-            venue: std::cell::OnceCell<Option<crate::Venue>>,
-            location: std::cell::OnceCell<Option<crate::Location>>,
-            new_chat_members: std::cell::OnceCell<Vec<crate::User>>,
-            left_chat_member: std::cell::OnceCell<Option<crate::User>>,
-            chat_owner_left: std::cell::OnceCell<Option<crate::ChatOwnerLeft>>,
-            chat_owner_changed: std::cell::OnceCell<Option<crate::ChatOwnerChanged>>,
-            new_chat_title: std::cell::OnceCell<Option<String>>,
-            new_chat_photo: std::cell::OnceCell<Vec<crate::PhotoSize>>,
-            delete_chat_photo: std::cell::OnceCell<bool>,
-            group_chat_created: std::cell::OnceCell<bool>,
-            supergroup_chat_created: std::cell::OnceCell<bool>,
-            channel_chat_created: std::cell::OnceCell<bool>,
-            message_auto_delete_timer_changed:
-                std::cell::OnceCell<Option<crate::MessageAutoDeleteTimerChanged>>,
-            migrate_to_chat_id: std::cell::OnceCell<Option<crate::ChatId>>,
-            migrate_from_chat_id: std::cell::OnceCell<Option<crate::ChatId>>,
-            pinned_message: std::cell::OnceCell<Option<Box<crate::MaybeInaccessibleMessage>>>,
-            invoice: std::cell::OnceCell<Option<crate::Invoice>>,
-            successful_payment: std::cell::OnceCell<Option<crate::SuccessfulPayment>>,
-            refunded_payment: std::cell::OnceCell<Option<crate::RefundedPayment>>,
-            users_shared: std::cell::OnceCell<Option<crate::UsersShared>>,
-            chat_shared: std::cell::OnceCell<Option<crate::ChatShared>>,
-            gift: std::cell::OnceCell<Option<crate::GiftInfo>>,
-            unique_gift: std::cell::OnceCell<Option<crate::UniqueGiftInfo>>,
-            gift_upgrade_sent: std::cell::OnceCell<Option<crate::GiftInfo>>,
-            connected_website: std::cell::OnceCell<Option<String>>,
-            write_access_allowed: std::cell::OnceCell<Option<crate::WriteAccessAllowed>>,
-            passport_data: std::cell::OnceCell<Option<crate::PassportData>>,
-            proximity_alert_triggered: std::cell::OnceCell<Option<crate::ProximityAlertTriggered>>,
-            boost_added: std::cell::OnceCell<Option<crate::ChatBoostAdded>>,
-            chat_background_set: std::cell::OnceCell<Option<crate::ChatBackground>>,
-            checklist_tasks_done: std::cell::OnceCell<Option<Box<crate::ChecklistTasksDone>>>,
-            checklist_tasks_added: std::cell::OnceCell<Option<Box<crate::ChecklistTasksAdded>>>,
-            community_chat_added: std::cell::OnceCell<Option<crate::CommunityChatAdded>>,
-            community_chat_joined: std::cell::OnceCell<Option<crate::CommunityChatJoined>>,
-            community_chat_removed: std::cell::OnceCell<Option<crate::CommunityChatRemoved>>,
-            direct_message_price_changed:
-                std::cell::OnceCell<Option<crate::DirectMessagePriceChanged>>,
-            forum_topic_created: std::cell::OnceCell<Option<crate::ForumTopicCreated>>,
-            forum_topic_edited: std::cell::OnceCell<Option<crate::ForumTopicEdited>>,
-            forum_topic_closed: std::cell::OnceCell<Option<crate::ForumTopicClosed>>,
-            forum_topic_reopened: std::cell::OnceCell<Option<crate::ForumTopicReopened>>,
-            general_forum_topic_hidden: std::cell::OnceCell<Option<crate::GeneralForumTopicHidden>>,
-            general_forum_topic_unhidden:
-                std::cell::OnceCell<Option<crate::GeneralForumTopicUnhidden>>,
-            giveaway_created: std::cell::OnceCell<Option<crate::GiveawayCreated>>,
-            giveaway: std::cell::OnceCell<Option<crate::Giveaway>>,
-            giveaway_winners: std::cell::OnceCell<Option<crate::GiveawayWinners>>,
-            giveaway_completed: std::cell::OnceCell<Option<Box<crate::GiveawayCompleted>>>,
-            managed_bot_created: std::cell::OnceCell<Option<crate::ManagedBotCreated>>,
-            paid_message_price_changed: std::cell::OnceCell<Option<crate::PaidMessagePriceChanged>>,
-            paid_messages_waived: std::cell::OnceCell<Option<crate::PaidMessagesWaived>>,
-            poll_option_added: std::cell::OnceCell<Option<Box<crate::PollOptionAdded>>>,
-            poll_option_deleted: std::cell::OnceCell<Option<Box<crate::PollOptionDeleted>>>,
-            suggested_post_approved: std::cell::OnceCell<Option<Box<crate::SuggestedPostApproved>>>,
-            suggested_post_approval_failed:
-                std::cell::OnceCell<Option<Box<crate::SuggestedPostApprovalFailed>>>,
-            suggested_post_declined: std::cell::OnceCell<Option<Box<crate::SuggestedPostDeclined>>>,
-            suggested_post_paid: std::cell::OnceCell<Option<Box<crate::SuggestedPostPaid>>>,
-            suggested_post_refunded: std::cell::OnceCell<Option<Box<crate::SuggestedPostRefunded>>>,
-            ton_wallet_transfer: std::cell::OnceCell<Option<crate::TonWalletTransfer>>,
-            video_chat_scheduled: std::cell::OnceCell<Option<crate::VideoChatScheduled>>,
-            video_chat_started: std::cell::OnceCell<Option<crate::VideoChatStarted>>,
-            video_chat_ended: std::cell::OnceCell<Option<crate::VideoChatEnded>>,
-            video_chat_participants_invited:
-                std::cell::OnceCell<Option<crate::VideoChatParticipantsInvited>>,
-            web_app_data: std::cell::OnceCell<Option<crate::WebAppData>>,
-            reply_markup: std::cell::OnceCell<Option<crate::InlineKeyboardMarkup>>,
+        struct Children {
+            reply_to_message: Option<Box<crate::Message>>,
+            pinned_message: Option<Box<crate::MaybeInaccessibleMessage>>,
+            checklist_tasks_done: Option<Box<crate::ChecklistTasksDone>>,
+            checklist_tasks_added: Option<Box<crate::ChecklistTasksAdded>>,
+            giveaway_completed: Option<Box<crate::GiveawayCompleted>>,
+            poll_option_added: Option<Box<crate::PollOptionAdded>>,
+            poll_option_deleted: Option<Box<crate::PollOptionDeleted>>,
+            suggested_post_approved: Option<Box<crate::SuggestedPostApproved>>,
+            suggested_post_approval_failed: Option<Box<crate::SuggestedPostApprovalFailed>>,
+            suggested_post_declined: Option<Box<crate::SuggestedPostDeclined>>,
+            suggested_post_paid: Option<Box<crate::SuggestedPostPaid>>,
+            suggested_post_refunded: Option<Box<crate::SuggestedPostRefunded>>,
         }
-        impl Fields {
-            #[inline(never)]
-            #[expect(
-                clippy::too_many_lines,
-                reason = "Wide recursive DTO clone storage is initialized outside the recursive stack frame"
-            )]
-            fn new() -> Box<Self> {
-                Box::new(Self {
-                    message_id: std::cell::OnceCell::new(),
-                    message_thread_id: std::cell::OnceCell::new(),
-                    direct_messages_topic: std::cell::OnceCell::new(),
-                    from: std::cell::OnceCell::new(),
-                    sender_chat: std::cell::OnceCell::new(),
-                    sender_boost_count: std::cell::OnceCell::new(),
-                    sender_business_bot: std::cell::OnceCell::new(),
-                    sender_tag: std::cell::OnceCell::new(),
-                    receiver_user: std::cell::OnceCell::new(),
-                    ephemeral_message_id: std::cell::OnceCell::new(),
-                    date: std::cell::OnceCell::new(),
-                    guest_query_id: std::cell::OnceCell::new(),
-                    business_connection_id: std::cell::OnceCell::new(),
-                    chat: std::cell::OnceCell::new(),
-                    forward_origin: std::cell::OnceCell::new(),
-                    is_topic_message: std::cell::OnceCell::new(),
-                    is_automatic_forward: std::cell::OnceCell::new(),
-                    reply_to_message: std::cell::OnceCell::new(),
-                    external_reply: std::cell::OnceCell::new(),
-                    quote: std::cell::OnceCell::new(),
-                    reply_to_story: std::cell::OnceCell::new(),
-                    reply_to_checklist_task_id: std::cell::OnceCell::new(),
-                    reply_to_poll_option_id: std::cell::OnceCell::new(),
-                    via_bot: std::cell::OnceCell::new(),
-                    guest_bot_caller_user: std::cell::OnceCell::new(),
-                    guest_bot_caller_chat: std::cell::OnceCell::new(),
-                    edit_date: std::cell::OnceCell::new(),
-                    has_protected_content: std::cell::OnceCell::new(),
-                    is_from_offline: std::cell::OnceCell::new(),
-                    is_paid_post: std::cell::OnceCell::new(),
-                    media_group_id: std::cell::OnceCell::new(),
-                    author_signature: std::cell::OnceCell::new(),
-                    paid_star_count: std::cell::OnceCell::new(),
-                    text: std::cell::OnceCell::new(),
-                    entities: std::cell::OnceCell::new(),
-                    link_preview_options: std::cell::OnceCell::new(),
-                    suggested_post_info: std::cell::OnceCell::new(),
-                    effect_id: std::cell::OnceCell::new(),
-                    rich_message: std::cell::OnceCell::new(),
-                    animation: std::cell::OnceCell::new(),
-                    audio: std::cell::OnceCell::new(),
-                    document: std::cell::OnceCell::new(),
-                    live_photo: std::cell::OnceCell::new(),
-                    paid_media: std::cell::OnceCell::new(),
-                    photo: std::cell::OnceCell::new(),
-                    sticker: std::cell::OnceCell::new(),
-                    story: std::cell::OnceCell::new(),
-                    video: std::cell::OnceCell::new(),
-                    video_note: std::cell::OnceCell::new(),
-                    voice: std::cell::OnceCell::new(),
-                    widget: std::cell::OnceCell::new(),
-                    caption: std::cell::OnceCell::new(),
-                    caption_entities: std::cell::OnceCell::new(),
-                    show_caption_above_media: std::cell::OnceCell::new(),
-                    has_media_spoiler: std::cell::OnceCell::new(),
-                    checklist: std::cell::OnceCell::new(),
-                    contact: std::cell::OnceCell::new(),
-                    dice: std::cell::OnceCell::new(),
-                    game: std::cell::OnceCell::new(),
-                    poll: std::cell::OnceCell::new(),
-                    venue: std::cell::OnceCell::new(),
-                    location: std::cell::OnceCell::new(),
-                    new_chat_members: std::cell::OnceCell::new(),
-                    left_chat_member: std::cell::OnceCell::new(),
-                    chat_owner_left: std::cell::OnceCell::new(),
-                    chat_owner_changed: std::cell::OnceCell::new(),
-                    new_chat_title: std::cell::OnceCell::new(),
-                    new_chat_photo: std::cell::OnceCell::new(),
-                    delete_chat_photo: std::cell::OnceCell::new(),
-                    group_chat_created: std::cell::OnceCell::new(),
-                    supergroup_chat_created: std::cell::OnceCell::new(),
-                    channel_chat_created: std::cell::OnceCell::new(),
-                    message_auto_delete_timer_changed: std::cell::OnceCell::new(),
-                    migrate_to_chat_id: std::cell::OnceCell::new(),
-                    migrate_from_chat_id: std::cell::OnceCell::new(),
-                    pinned_message: std::cell::OnceCell::new(),
-                    invoice: std::cell::OnceCell::new(),
-                    successful_payment: std::cell::OnceCell::new(),
-                    refunded_payment: std::cell::OnceCell::new(),
-                    users_shared: std::cell::OnceCell::new(),
-                    chat_shared: std::cell::OnceCell::new(),
-                    gift: std::cell::OnceCell::new(),
-                    unique_gift: std::cell::OnceCell::new(),
-                    gift_upgrade_sent: std::cell::OnceCell::new(),
-                    connected_website: std::cell::OnceCell::new(),
-                    write_access_allowed: std::cell::OnceCell::new(),
-                    passport_data: std::cell::OnceCell::new(),
-                    proximity_alert_triggered: std::cell::OnceCell::new(),
-                    boost_added: std::cell::OnceCell::new(),
-                    chat_background_set: std::cell::OnceCell::new(),
-                    checklist_tasks_done: std::cell::OnceCell::new(),
-                    checklist_tasks_added: std::cell::OnceCell::new(),
-                    community_chat_added: std::cell::OnceCell::new(),
-                    community_chat_joined: std::cell::OnceCell::new(),
-                    community_chat_removed: std::cell::OnceCell::new(),
-                    direct_message_price_changed: std::cell::OnceCell::new(),
-                    forum_topic_created: std::cell::OnceCell::new(),
-                    forum_topic_edited: std::cell::OnceCell::new(),
-                    forum_topic_closed: std::cell::OnceCell::new(),
-                    forum_topic_reopened: std::cell::OnceCell::new(),
-                    general_forum_topic_hidden: std::cell::OnceCell::new(),
-                    general_forum_topic_unhidden: std::cell::OnceCell::new(),
-                    giveaway_created: std::cell::OnceCell::new(),
-                    giveaway: std::cell::OnceCell::new(),
-                    giveaway_winners: std::cell::OnceCell::new(),
-                    giveaway_completed: std::cell::OnceCell::new(),
-                    managed_bot_created: std::cell::OnceCell::new(),
-                    paid_message_price_changed: std::cell::OnceCell::new(),
-                    paid_messages_waived: std::cell::OnceCell::new(),
-                    poll_option_added: std::cell::OnceCell::new(),
-                    poll_option_deleted: std::cell::OnceCell::new(),
-                    suggested_post_approved: std::cell::OnceCell::new(),
-                    suggested_post_approval_failed: std::cell::OnceCell::new(),
-                    suggested_post_declined: std::cell::OnceCell::new(),
-                    suggested_post_paid: std::cell::OnceCell::new(),
-                    suggested_post_refunded: std::cell::OnceCell::new(),
-                    ton_wallet_transfer: std::cell::OnceCell::new(),
-                    video_chat_scheduled: std::cell::OnceCell::new(),
-                    video_chat_started: std::cell::OnceCell::new(),
-                    video_chat_ended: std::cell::OnceCell::new(),
-                    video_chat_participants_invited: std::cell::OnceCell::new(),
-                    web_app_data: std::cell::OnceCell::new(),
-                    reply_markup: std::cell::OnceCell::new(),
-                })
-            }
-            #[inline(never)]
-            fn clone_field<T, F: FnOnce() -> T>(slot: &mut std::cell::OnceCell<T>, clone: F) {
-                *slot = std::cell::OnceCell::from(clone());
-            }
-            #[inline(never)]
-            #[expect(
-                clippy::too_many_lines,
-                reason = "Wide DTO clone fields are moved to the result after recursive cloning has returned"
-            )]
-            fn finish(mut self: Box<Self>) -> Box<Message> {
-                Box::new(Message {
-                    message_id: self
-                        .message_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    message_thread_id: self
-                        .message_thread_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    direct_messages_topic: self
-                        .direct_messages_topic
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    from: self.from.take().expect("every cloned field is initialized"),
-                    sender_chat: self
-                        .sender_chat
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    sender_boost_count: self
-                        .sender_boost_count
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    sender_business_bot: self
-                        .sender_business_bot
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    sender_tag: self
-                        .sender_tag
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    receiver_user: self
-                        .receiver_user
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    ephemeral_message_id: self
-                        .ephemeral_message_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    date: self.date.take().expect("every cloned field is initialized"),
-                    guest_query_id: self
-                        .guest_query_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    business_connection_id: self
-                        .business_connection_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    chat: self.chat.take().expect("every cloned field is initialized"),
-                    forward_origin: self
-                        .forward_origin
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    is_topic_message: self
-                        .is_topic_message
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    is_automatic_forward: self
-                        .is_automatic_forward
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    reply_to_message: self
-                        .reply_to_message
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    external_reply: self
-                        .external_reply
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    quote: self
-                        .quote
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    reply_to_story: self
-                        .reply_to_story
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    reply_to_checklist_task_id: self
-                        .reply_to_checklist_task_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    reply_to_poll_option_id: self
-                        .reply_to_poll_option_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    via_bot: self
-                        .via_bot
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    guest_bot_caller_user: self
-                        .guest_bot_caller_user
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    guest_bot_caller_chat: self
-                        .guest_bot_caller_chat
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    edit_date: self
-                        .edit_date
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    has_protected_content: self
-                        .has_protected_content
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    is_from_offline: self
-                        .is_from_offline
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    is_paid_post: self
-                        .is_paid_post
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    media_group_id: self
-                        .media_group_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    author_signature: self
-                        .author_signature
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    paid_star_count: self
-                        .paid_star_count
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    text: self.text.take().expect("every cloned field is initialized"),
-                    entities: self
-                        .entities
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    link_preview_options: self
-                        .link_preview_options
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    suggested_post_info: self
-                        .suggested_post_info
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    effect_id: self
-                        .effect_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    rich_message: self
-                        .rich_message
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    animation: self
-                        .animation
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    audio: self
-                        .audio
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    document: self
-                        .document
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    live_photo: self
-                        .live_photo
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    paid_media: self
-                        .paid_media
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    photo: self
-                        .photo
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    sticker: self
-                        .sticker
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    story: self
-                        .story
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    video: self
-                        .video
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    video_note: self
-                        .video_note
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    voice: self
-                        .voice
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    widget: self
-                        .widget
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    caption: self
-                        .caption
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    caption_entities: self
-                        .caption_entities
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    show_caption_above_media: self
-                        .show_caption_above_media
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    has_media_spoiler: self
-                        .has_media_spoiler
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    checklist: self
-                        .checklist
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    contact: self
-                        .contact
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    dice: self.dice.take().expect("every cloned field is initialized"),
-                    game: self.game.take().expect("every cloned field is initialized"),
-                    poll: self.poll.take().expect("every cloned field is initialized"),
-                    venue: self
-                        .venue
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    location: self
-                        .location
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    new_chat_members: self
-                        .new_chat_members
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    left_chat_member: self
-                        .left_chat_member
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    chat_owner_left: self
-                        .chat_owner_left
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    chat_owner_changed: self
-                        .chat_owner_changed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    new_chat_title: self
-                        .new_chat_title
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    new_chat_photo: self
-                        .new_chat_photo
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    delete_chat_photo: self
-                        .delete_chat_photo
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    group_chat_created: self
-                        .group_chat_created
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    supergroup_chat_created: self
-                        .supergroup_chat_created
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    channel_chat_created: self
-                        .channel_chat_created
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    message_auto_delete_timer_changed: self
-                        .message_auto_delete_timer_changed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    migrate_to_chat_id: self
-                        .migrate_to_chat_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    migrate_from_chat_id: self
-                        .migrate_from_chat_id
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    pinned_message: self
-                        .pinned_message
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    invoice: self
-                        .invoice
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    successful_payment: self
-                        .successful_payment
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    refunded_payment: self
-                        .refunded_payment
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    users_shared: self
-                        .users_shared
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    chat_shared: self
-                        .chat_shared
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    gift: self.gift.take().expect("every cloned field is initialized"),
-                    unique_gift: self
-                        .unique_gift
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    gift_upgrade_sent: self
-                        .gift_upgrade_sent
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    connected_website: self
-                        .connected_website
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    write_access_allowed: self
-                        .write_access_allowed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    passport_data: self
-                        .passport_data
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    proximity_alert_triggered: self
-                        .proximity_alert_triggered
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    boost_added: self
-                        .boost_added
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    chat_background_set: self
-                        .chat_background_set
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    checklist_tasks_done: self
-                        .checklist_tasks_done
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    checklist_tasks_added: self
-                        .checklist_tasks_added
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    community_chat_added: self
-                        .community_chat_added
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    community_chat_joined: self
-                        .community_chat_joined
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    community_chat_removed: self
-                        .community_chat_removed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    direct_message_price_changed: self
-                        .direct_message_price_changed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    forum_topic_created: self
-                        .forum_topic_created
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    forum_topic_edited: self
-                        .forum_topic_edited
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    forum_topic_closed: self
-                        .forum_topic_closed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    forum_topic_reopened: self
-                        .forum_topic_reopened
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    general_forum_topic_hidden: self
-                        .general_forum_topic_hidden
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    general_forum_topic_unhidden: self
-                        .general_forum_topic_unhidden
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    giveaway_created: self
-                        .giveaway_created
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    giveaway: self
-                        .giveaway
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    giveaway_winners: self
-                        .giveaway_winners
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    giveaway_completed: self
-                        .giveaway_completed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    managed_bot_created: self
-                        .managed_bot_created
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    paid_message_price_changed: self
-                        .paid_message_price_changed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    paid_messages_waived: self
-                        .paid_messages_waived
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    poll_option_added: self
-                        .poll_option_added
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    poll_option_deleted: self
-                        .poll_option_deleted
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    suggested_post_approved: self
-                        .suggested_post_approved
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    suggested_post_approval_failed: self
-                        .suggested_post_approval_failed
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    suggested_post_declined: self
-                        .suggested_post_declined
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    suggested_post_paid: self
-                        .suggested_post_paid
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    suggested_post_refunded: self
-                        .suggested_post_refunded
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    ton_wallet_transfer: self
-                        .ton_wallet_transfer
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    video_chat_scheduled: self
-                        .video_chat_scheduled
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    video_chat_started: self
-                        .video_chat_started
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    video_chat_ended: self
-                        .video_chat_ended
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    video_chat_participants_invited: self
-                        .video_chat_participants_invited
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    web_app_data: self
-                        .web_app_data
-                        .take()
-                        .expect("every cloned field is initialized"),
-                    reply_markup: self
-                        .reply_markup
-                        .take()
-                        .expect("every cloned field is initialized"),
-                })
-            }
+        #[inline(never)]
+        #[expect(
+            clippy::too_many_lines,
+            reason = "Construct the wide DTO once, after all recursive clones have returned"
+        )]
+        fn finish(source: &Message, children: Children) -> Box<Message> {
+            Box::new(Message {
+                message_id: source.message_id,
+                message_thread_id: source.message_thread_id,
+                direct_messages_topic: std::clone::Clone::clone(&source.direct_messages_topic),
+                from: std::clone::Clone::clone(&source.from),
+                sender_chat: std::clone::Clone::clone(&source.sender_chat),
+                sender_boost_count: source.sender_boost_count,
+                sender_business_bot: std::clone::Clone::clone(&source.sender_business_bot),
+                sender_tag: std::clone::Clone::clone(&source.sender_tag),
+                receiver_user: std::clone::Clone::clone(&source.receiver_user),
+                ephemeral_message_id: source.ephemeral_message_id,
+                date: source.date,
+                guest_query_id: std::clone::Clone::clone(&source.guest_query_id),
+                business_connection_id: std::clone::Clone::clone(&source.business_connection_id),
+                chat: std::clone::Clone::clone(&source.chat),
+                forward_origin: std::clone::Clone::clone(&source.forward_origin),
+                is_topic_message: source.is_topic_message,
+                is_automatic_forward: source.is_automatic_forward,
+                reply_to_message: children.reply_to_message,
+                external_reply: std::clone::Clone::clone(&source.external_reply),
+                quote: std::clone::Clone::clone(&source.quote),
+                reply_to_story: std::clone::Clone::clone(&source.reply_to_story),
+                reply_to_checklist_task_id: source.reply_to_checklist_task_id,
+                reply_to_poll_option_id: std::clone::Clone::clone(&source.reply_to_poll_option_id),
+                via_bot: std::clone::Clone::clone(&source.via_bot),
+                guest_bot_caller_user: std::clone::Clone::clone(&source.guest_bot_caller_user),
+                guest_bot_caller_chat: std::clone::Clone::clone(&source.guest_bot_caller_chat),
+                edit_date: source.edit_date,
+                has_protected_content: source.has_protected_content,
+                is_from_offline: source.is_from_offline,
+                is_paid_post: source.is_paid_post,
+                media_group_id: std::clone::Clone::clone(&source.media_group_id),
+                author_signature: std::clone::Clone::clone(&source.author_signature),
+                paid_star_count: source.paid_star_count,
+                text: std::clone::Clone::clone(&source.text),
+                entities: std::clone::Clone::clone(&source.entities),
+                link_preview_options: std::clone::Clone::clone(&source.link_preview_options),
+                suggested_post_info: std::clone::Clone::clone(&source.suggested_post_info),
+                effect_id: std::clone::Clone::clone(&source.effect_id),
+                rich_message: std::clone::Clone::clone(&source.rich_message),
+                animation: std::clone::Clone::clone(&source.animation),
+                audio: std::clone::Clone::clone(&source.audio),
+                document: std::clone::Clone::clone(&source.document),
+                live_photo: std::clone::Clone::clone(&source.live_photo),
+                paid_media: std::clone::Clone::clone(&source.paid_media),
+                photo: std::clone::Clone::clone(&source.photo),
+                sticker: std::clone::Clone::clone(&source.sticker),
+                story: std::clone::Clone::clone(&source.story),
+                video: std::clone::Clone::clone(&source.video),
+                video_note: std::clone::Clone::clone(&source.video_note),
+                voice: std::clone::Clone::clone(&source.voice),
+                widget: std::clone::Clone::clone(&source.widget),
+                caption: std::clone::Clone::clone(&source.caption),
+                caption_entities: std::clone::Clone::clone(&source.caption_entities),
+                show_caption_above_media: source.show_caption_above_media,
+                has_media_spoiler: source.has_media_spoiler,
+                checklist: std::clone::Clone::clone(&source.checklist),
+                contact: std::clone::Clone::clone(&source.contact),
+                dice: std::clone::Clone::clone(&source.dice),
+                game: std::clone::Clone::clone(&source.game),
+                poll: std::clone::Clone::clone(&source.poll),
+                venue: std::clone::Clone::clone(&source.venue),
+                location: std::clone::Clone::clone(&source.location),
+                new_chat_members: std::clone::Clone::clone(&source.new_chat_members),
+                left_chat_member: std::clone::Clone::clone(&source.left_chat_member),
+                chat_owner_left: std::clone::Clone::clone(&source.chat_owner_left),
+                chat_owner_changed: std::clone::Clone::clone(&source.chat_owner_changed),
+                new_chat_title: std::clone::Clone::clone(&source.new_chat_title),
+                new_chat_photo: std::clone::Clone::clone(&source.new_chat_photo),
+                delete_chat_photo: source.delete_chat_photo,
+                group_chat_created: source.group_chat_created,
+                supergroup_chat_created: source.supergroup_chat_created,
+                channel_chat_created: source.channel_chat_created,
+                message_auto_delete_timer_changed: std::clone::Clone::clone(
+                    &source.message_auto_delete_timer_changed,
+                ),
+                migrate_to_chat_id: source.migrate_to_chat_id,
+                migrate_from_chat_id: source.migrate_from_chat_id,
+                pinned_message: children.pinned_message,
+                invoice: std::clone::Clone::clone(&source.invoice),
+                successful_payment: std::clone::Clone::clone(&source.successful_payment),
+                refunded_payment: std::clone::Clone::clone(&source.refunded_payment),
+                users_shared: std::clone::Clone::clone(&source.users_shared),
+                chat_shared: std::clone::Clone::clone(&source.chat_shared),
+                gift: std::clone::Clone::clone(&source.gift),
+                unique_gift: std::clone::Clone::clone(&source.unique_gift),
+                gift_upgrade_sent: std::clone::Clone::clone(&source.gift_upgrade_sent),
+                connected_website: std::clone::Clone::clone(&source.connected_website),
+                write_access_allowed: std::clone::Clone::clone(&source.write_access_allowed),
+                passport_data: std::clone::Clone::clone(&source.passport_data),
+                proximity_alert_triggered: std::clone::Clone::clone(
+                    &source.proximity_alert_triggered,
+                ),
+                boost_added: std::clone::Clone::clone(&source.boost_added),
+                chat_background_set: std::clone::Clone::clone(&source.chat_background_set),
+                checklist_tasks_done: children.checklist_tasks_done,
+                checklist_tasks_added: children.checklist_tasks_added,
+                community_chat_added: std::clone::Clone::clone(&source.community_chat_added),
+                community_chat_joined: std::clone::Clone::clone(&source.community_chat_joined),
+                community_chat_removed: std::clone::Clone::clone(&source.community_chat_removed),
+                direct_message_price_changed: std::clone::Clone::clone(
+                    &source.direct_message_price_changed,
+                ),
+                forum_topic_created: std::clone::Clone::clone(&source.forum_topic_created),
+                forum_topic_edited: std::clone::Clone::clone(&source.forum_topic_edited),
+                forum_topic_closed: std::clone::Clone::clone(&source.forum_topic_closed),
+                forum_topic_reopened: std::clone::Clone::clone(&source.forum_topic_reopened),
+                general_forum_topic_hidden: std::clone::Clone::clone(
+                    &source.general_forum_topic_hidden,
+                ),
+                general_forum_topic_unhidden: std::clone::Clone::clone(
+                    &source.general_forum_topic_unhidden,
+                ),
+                giveaway_created: std::clone::Clone::clone(&source.giveaway_created),
+                giveaway: std::clone::Clone::clone(&source.giveaway),
+                giveaway_winners: std::clone::Clone::clone(&source.giveaway_winners),
+                giveaway_completed: children.giveaway_completed,
+                managed_bot_created: std::clone::Clone::clone(&source.managed_bot_created),
+                paid_message_price_changed: std::clone::Clone::clone(
+                    &source.paid_message_price_changed,
+                ),
+                paid_messages_waived: std::clone::Clone::clone(&source.paid_messages_waived),
+                poll_option_added: children.poll_option_added,
+                poll_option_deleted: children.poll_option_deleted,
+                suggested_post_approved: children.suggested_post_approved,
+                suggested_post_approval_failed: children.suggested_post_approval_failed,
+                suggested_post_declined: children.suggested_post_declined,
+                suggested_post_paid: children.suggested_post_paid,
+                suggested_post_refunded: children.suggested_post_refunded,
+                ton_wallet_transfer: std::clone::Clone::clone(&source.ton_wallet_transfer),
+                video_chat_scheduled: std::clone::Clone::clone(&source.video_chat_scheduled),
+                video_chat_started: std::clone::Clone::clone(&source.video_chat_started),
+                video_chat_ended: std::clone::Clone::clone(&source.video_chat_ended),
+                video_chat_participants_invited: std::clone::Clone::clone(
+                    &source.video_chat_participants_invited,
+                ),
+                web_app_data: std::clone::Clone::clone(&source.web_app_data),
+                reply_markup: std::clone::Clone::clone(&source.reply_markup),
+            })
         }
-        let mut fields = Fields::new();
-        Fields::clone_field(&mut fields.message_id, || self.message_id);
-        Fields::clone_field(&mut fields.message_thread_id, || self.message_thread_id);
-        Fields::clone_field(&mut fields.direct_messages_topic, || {
-            std::clone::Clone::clone(&self.direct_messages_topic)
-        });
-        Fields::clone_field(&mut fields.from, || std::clone::Clone::clone(&self.from));
-        Fields::clone_field(&mut fields.sender_chat, || {
-            std::clone::Clone::clone(&self.sender_chat)
-        });
-        Fields::clone_field(&mut fields.sender_boost_count, || self.sender_boost_count);
-        Fields::clone_field(&mut fields.sender_business_bot, || {
-            std::clone::Clone::clone(&self.sender_business_bot)
-        });
-        Fields::clone_field(&mut fields.sender_tag, || {
-            std::clone::Clone::clone(&self.sender_tag)
-        });
-        Fields::clone_field(&mut fields.receiver_user, || {
-            std::clone::Clone::clone(&self.receiver_user)
-        });
-        Fields::clone_field(&mut fields.ephemeral_message_id, || {
-            self.ephemeral_message_id
-        });
-        Fields::clone_field(&mut fields.date, || self.date);
-        Fields::clone_field(&mut fields.guest_query_id, || {
-            std::clone::Clone::clone(&self.guest_query_id)
-        });
-        Fields::clone_field(&mut fields.business_connection_id, || {
-            std::clone::Clone::clone(&self.business_connection_id)
-        });
-        Fields::clone_field(&mut fields.chat, || std::clone::Clone::clone(&self.chat));
-        Fields::clone_field(&mut fields.forward_origin, || {
-            std::clone::Clone::clone(&self.forward_origin)
-        });
-        Fields::clone_field(&mut fields.is_topic_message, || self.is_topic_message);
-        Fields::clone_field(&mut fields.is_automatic_forward, || {
-            self.is_automatic_forward
-        });
-        Fields::clone_field(&mut fields.reply_to_message, || {
-            self.reply_to_message
-                .as_deref()
-                .map(crate::Message::clone_boxed)
-        });
-        Fields::clone_field(&mut fields.external_reply, || {
-            std::clone::Clone::clone(&self.external_reply)
-        });
-        Fields::clone_field(&mut fields.quote, || std::clone::Clone::clone(&self.quote));
-        Fields::clone_field(&mut fields.reply_to_story, || {
-            std::clone::Clone::clone(&self.reply_to_story)
-        });
-        Fields::clone_field(&mut fields.reply_to_checklist_task_id, || {
-            self.reply_to_checklist_task_id
-        });
-        Fields::clone_field(&mut fields.reply_to_poll_option_id, || {
-            std::clone::Clone::clone(&self.reply_to_poll_option_id)
-        });
-        Fields::clone_field(&mut fields.via_bot, || {
-            std::clone::Clone::clone(&self.via_bot)
-        });
-        Fields::clone_field(&mut fields.guest_bot_caller_user, || {
-            std::clone::Clone::clone(&self.guest_bot_caller_user)
-        });
-        Fields::clone_field(&mut fields.guest_bot_caller_chat, || {
-            std::clone::Clone::clone(&self.guest_bot_caller_chat)
-        });
-        Fields::clone_field(&mut fields.edit_date, || self.edit_date);
-        Fields::clone_field(&mut fields.has_protected_content, || {
-            self.has_protected_content
-        });
-        Fields::clone_field(&mut fields.is_from_offline, || self.is_from_offline);
-        Fields::clone_field(&mut fields.is_paid_post, || self.is_paid_post);
-        Fields::clone_field(&mut fields.media_group_id, || {
-            std::clone::Clone::clone(&self.media_group_id)
-        });
-        Fields::clone_field(&mut fields.author_signature, || {
-            std::clone::Clone::clone(&self.author_signature)
-        });
-        Fields::clone_field(&mut fields.paid_star_count, || self.paid_star_count);
-        Fields::clone_field(&mut fields.text, || std::clone::Clone::clone(&self.text));
-        Fields::clone_field(&mut fields.entities, || {
-            std::clone::Clone::clone(&self.entities)
-        });
-        Fields::clone_field(&mut fields.link_preview_options, || {
-            std::clone::Clone::clone(&self.link_preview_options)
-        });
-        Fields::clone_field(&mut fields.suggested_post_info, || {
-            std::clone::Clone::clone(&self.suggested_post_info)
-        });
-        Fields::clone_field(&mut fields.effect_id, || {
-            std::clone::Clone::clone(&self.effect_id)
-        });
-        Fields::clone_field(&mut fields.rich_message, || {
-            std::clone::Clone::clone(&self.rich_message)
-        });
-        Fields::clone_field(&mut fields.animation, || {
-            std::clone::Clone::clone(&self.animation)
-        });
-        Fields::clone_field(&mut fields.audio, || std::clone::Clone::clone(&self.audio));
-        Fields::clone_field(&mut fields.document, || {
-            std::clone::Clone::clone(&self.document)
-        });
-        Fields::clone_field(&mut fields.live_photo, || {
-            std::clone::Clone::clone(&self.live_photo)
-        });
-        Fields::clone_field(&mut fields.paid_media, || {
-            std::clone::Clone::clone(&self.paid_media)
-        });
-        Fields::clone_field(&mut fields.photo, || std::clone::Clone::clone(&self.photo));
-        Fields::clone_field(&mut fields.sticker, || {
-            std::clone::Clone::clone(&self.sticker)
-        });
-        Fields::clone_field(&mut fields.story, || std::clone::Clone::clone(&self.story));
-        Fields::clone_field(&mut fields.video, || std::clone::Clone::clone(&self.video));
-        Fields::clone_field(&mut fields.video_note, || {
-            std::clone::Clone::clone(&self.video_note)
-        });
-        Fields::clone_field(&mut fields.voice, || std::clone::Clone::clone(&self.voice));
-        Fields::clone_field(&mut fields.widget, || {
-            std::clone::Clone::clone(&self.widget)
-        });
-        Fields::clone_field(&mut fields.caption, || {
-            std::clone::Clone::clone(&self.caption)
-        });
-        Fields::clone_field(&mut fields.caption_entities, || {
-            std::clone::Clone::clone(&self.caption_entities)
-        });
-        Fields::clone_field(&mut fields.show_caption_above_media, || {
-            self.show_caption_above_media
-        });
-        Fields::clone_field(&mut fields.has_media_spoiler, || self.has_media_spoiler);
-        Fields::clone_field(&mut fields.checklist, || {
-            std::clone::Clone::clone(&self.checklist)
-        });
-        Fields::clone_field(&mut fields.contact, || {
-            std::clone::Clone::clone(&self.contact)
-        });
-        Fields::clone_field(&mut fields.dice, || std::clone::Clone::clone(&self.dice));
-        Fields::clone_field(&mut fields.game, || std::clone::Clone::clone(&self.game));
-        Fields::clone_field(&mut fields.poll, || std::clone::Clone::clone(&self.poll));
-        Fields::clone_field(&mut fields.venue, || std::clone::Clone::clone(&self.venue));
-        Fields::clone_field(&mut fields.location, || {
-            std::clone::Clone::clone(&self.location)
-        });
-        Fields::clone_field(&mut fields.new_chat_members, || {
-            std::clone::Clone::clone(&self.new_chat_members)
-        });
-        Fields::clone_field(&mut fields.left_chat_member, || {
-            std::clone::Clone::clone(&self.left_chat_member)
-        });
-        Fields::clone_field(&mut fields.chat_owner_left, || {
-            std::clone::Clone::clone(&self.chat_owner_left)
-        });
-        Fields::clone_field(&mut fields.chat_owner_changed, || {
-            std::clone::Clone::clone(&self.chat_owner_changed)
-        });
-        Fields::clone_field(&mut fields.new_chat_title, || {
-            std::clone::Clone::clone(&self.new_chat_title)
-        });
-        Fields::clone_field(&mut fields.new_chat_photo, || {
-            std::clone::Clone::clone(&self.new_chat_photo)
-        });
-        Fields::clone_field(&mut fields.delete_chat_photo, || self.delete_chat_photo);
-        Fields::clone_field(&mut fields.group_chat_created, || self.group_chat_created);
-        Fields::clone_field(&mut fields.supergroup_chat_created, || {
-            self.supergroup_chat_created
-        });
-        Fields::clone_field(&mut fields.channel_chat_created, || {
-            self.channel_chat_created
-        });
-        Fields::clone_field(&mut fields.message_auto_delete_timer_changed, || {
-            std::clone::Clone::clone(&self.message_auto_delete_timer_changed)
-        });
-        Fields::clone_field(&mut fields.migrate_to_chat_id, || self.migrate_to_chat_id);
-        Fields::clone_field(&mut fields.migrate_from_chat_id, || {
-            self.migrate_from_chat_id
-        });
-        Fields::clone_field(&mut fields.pinned_message, || {
-            std::clone::Clone::clone(&self.pinned_message)
-        });
-        Fields::clone_field(&mut fields.invoice, || {
-            std::clone::Clone::clone(&self.invoice)
-        });
-        Fields::clone_field(&mut fields.successful_payment, || {
-            std::clone::Clone::clone(&self.successful_payment)
-        });
-        Fields::clone_field(&mut fields.refunded_payment, || {
-            std::clone::Clone::clone(&self.refunded_payment)
-        });
-        Fields::clone_field(&mut fields.users_shared, || {
-            std::clone::Clone::clone(&self.users_shared)
-        });
-        Fields::clone_field(&mut fields.chat_shared, || {
-            std::clone::Clone::clone(&self.chat_shared)
-        });
-        Fields::clone_field(&mut fields.gift, || std::clone::Clone::clone(&self.gift));
-        Fields::clone_field(&mut fields.unique_gift, || {
-            std::clone::Clone::clone(&self.unique_gift)
-        });
-        Fields::clone_field(&mut fields.gift_upgrade_sent, || {
-            std::clone::Clone::clone(&self.gift_upgrade_sent)
-        });
-        Fields::clone_field(&mut fields.connected_website, || {
-            std::clone::Clone::clone(&self.connected_website)
-        });
-        Fields::clone_field(&mut fields.write_access_allowed, || {
-            std::clone::Clone::clone(&self.write_access_allowed)
-        });
-        Fields::clone_field(&mut fields.passport_data, || {
-            std::clone::Clone::clone(&self.passport_data)
-        });
-        Fields::clone_field(&mut fields.proximity_alert_triggered, || {
-            std::clone::Clone::clone(&self.proximity_alert_triggered)
-        });
-        Fields::clone_field(&mut fields.boost_added, || {
-            std::clone::Clone::clone(&self.boost_added)
-        });
-        Fields::clone_field(&mut fields.chat_background_set, || {
-            std::clone::Clone::clone(&self.chat_background_set)
-        });
-        Fields::clone_field(&mut fields.checklist_tasks_done, || {
-            std::clone::Clone::clone(&self.checklist_tasks_done)
-        });
-        Fields::clone_field(&mut fields.checklist_tasks_added, || {
-            std::clone::Clone::clone(&self.checklist_tasks_added)
-        });
-        Fields::clone_field(&mut fields.community_chat_added, || {
-            std::clone::Clone::clone(&self.community_chat_added)
-        });
-        Fields::clone_field(&mut fields.community_chat_joined, || {
-            std::clone::Clone::clone(&self.community_chat_joined)
-        });
-        Fields::clone_field(&mut fields.community_chat_removed, || {
-            std::clone::Clone::clone(&self.community_chat_removed)
-        });
-        Fields::clone_field(&mut fields.direct_message_price_changed, || {
-            std::clone::Clone::clone(&self.direct_message_price_changed)
-        });
-        Fields::clone_field(&mut fields.forum_topic_created, || {
-            std::clone::Clone::clone(&self.forum_topic_created)
-        });
-        Fields::clone_field(&mut fields.forum_topic_edited, || {
-            std::clone::Clone::clone(&self.forum_topic_edited)
-        });
-        Fields::clone_field(&mut fields.forum_topic_closed, || {
-            std::clone::Clone::clone(&self.forum_topic_closed)
-        });
-        Fields::clone_field(&mut fields.forum_topic_reopened, || {
-            std::clone::Clone::clone(&self.forum_topic_reopened)
-        });
-        Fields::clone_field(&mut fields.general_forum_topic_hidden, || {
-            std::clone::Clone::clone(&self.general_forum_topic_hidden)
-        });
-        Fields::clone_field(&mut fields.general_forum_topic_unhidden, || {
-            std::clone::Clone::clone(&self.general_forum_topic_unhidden)
-        });
-        Fields::clone_field(&mut fields.giveaway_created, || {
-            std::clone::Clone::clone(&self.giveaway_created)
-        });
-        Fields::clone_field(&mut fields.giveaway, || {
-            std::clone::Clone::clone(&self.giveaway)
-        });
-        Fields::clone_field(&mut fields.giveaway_winners, || {
-            std::clone::Clone::clone(&self.giveaway_winners)
-        });
-        Fields::clone_field(&mut fields.giveaway_completed, || {
-            std::clone::Clone::clone(&self.giveaway_completed)
-        });
-        Fields::clone_field(&mut fields.managed_bot_created, || {
-            std::clone::Clone::clone(&self.managed_bot_created)
-        });
-        Fields::clone_field(&mut fields.paid_message_price_changed, || {
-            std::clone::Clone::clone(&self.paid_message_price_changed)
-        });
-        Fields::clone_field(&mut fields.paid_messages_waived, || {
-            std::clone::Clone::clone(&self.paid_messages_waived)
-        });
-        Fields::clone_field(&mut fields.poll_option_added, || {
-            std::clone::Clone::clone(&self.poll_option_added)
-        });
-        Fields::clone_field(&mut fields.poll_option_deleted, || {
-            std::clone::Clone::clone(&self.poll_option_deleted)
-        });
-        Fields::clone_field(&mut fields.suggested_post_approved, || {
-            std::clone::Clone::clone(&self.suggested_post_approved)
-        });
-        Fields::clone_field(&mut fields.suggested_post_approval_failed, || {
-            std::clone::Clone::clone(&self.suggested_post_approval_failed)
-        });
-        Fields::clone_field(&mut fields.suggested_post_declined, || {
-            std::clone::Clone::clone(&self.suggested_post_declined)
-        });
-        Fields::clone_field(&mut fields.suggested_post_paid, || {
-            std::clone::Clone::clone(&self.suggested_post_paid)
-        });
-        Fields::clone_field(&mut fields.suggested_post_refunded, || {
-            std::clone::Clone::clone(&self.suggested_post_refunded)
-        });
-        Fields::clone_field(&mut fields.ton_wallet_transfer, || {
-            std::clone::Clone::clone(&self.ton_wallet_transfer)
-        });
-        Fields::clone_field(&mut fields.video_chat_scheduled, || {
-            std::clone::Clone::clone(&self.video_chat_scheduled)
-        });
-        Fields::clone_field(&mut fields.video_chat_started, || {
-            std::clone::Clone::clone(&self.video_chat_started)
-        });
-        Fields::clone_field(&mut fields.video_chat_ended, || {
-            std::clone::Clone::clone(&self.video_chat_ended)
-        });
-        Fields::clone_field(&mut fields.video_chat_participants_invited, || {
-            std::clone::Clone::clone(&self.video_chat_participants_invited)
-        });
-        Fields::clone_field(&mut fields.web_app_data, || {
-            std::clone::Clone::clone(&self.web_app_data)
-        });
-        Fields::clone_field(&mut fields.reply_markup, || {
-            std::clone::Clone::clone(&self.reply_markup)
-        });
-        fields.finish()
+        finish(
+            self,
+            Children {
+                reply_to_message: self
+                    .reply_to_message
+                    .as_deref()
+                    .map(crate::Message::clone_boxed),
+                pinned_message: std::clone::Clone::clone(&self.pinned_message),
+                checklist_tasks_done: std::clone::Clone::clone(&self.checklist_tasks_done),
+                checklist_tasks_added: std::clone::Clone::clone(&self.checklist_tasks_added),
+                giveaway_completed: std::clone::Clone::clone(&self.giveaway_completed),
+                poll_option_added: std::clone::Clone::clone(&self.poll_option_added),
+                poll_option_deleted: std::clone::Clone::clone(&self.poll_option_deleted),
+                suggested_post_approved: std::clone::Clone::clone(&self.suggested_post_approved),
+                suggested_post_approval_failed: std::clone::Clone::clone(
+                    &self.suggested_post_approval_failed,
+                ),
+                suggested_post_declined: std::clone::Clone::clone(&self.suggested_post_declined),
+                suggested_post_paid: std::clone::Clone::clone(&self.suggested_post_paid),
+                suggested_post_refunded: std::clone::Clone::clone(&self.suggested_post_refunded),
+            },
+        )
     }
 }
 /// This object represents a service message about a change in auto-delete timer settings.

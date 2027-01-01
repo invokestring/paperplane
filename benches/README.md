@@ -1,5 +1,31 @@
 # Бенчмарки
 
+## Dispatch 1.2.0
+
+На [графике](dispatch/dispatch.ru.png) — медианы пяти прогонов без сети.
+Версии 1.1.1 и 1.2.0 запускали по очереди на одном ядре Ryzen 7 5700X
+(CPU 8, Linux x86-64, Rust 1.101.0, `release`, однопоточный Tokio).
+
+- `paperplane-batch-timing`: после прогрева на 1 000 сообщениях стенд разбирает
+  100 000 сообщений и передаёт их по одному в `Dispatcher::feed`. Маршруты
+  `text_eq` срабатывают по очереди, обработчик проверяет `Ctx<Message>`.
+- `backlog`: после прогрева на 128 событиях стенд ставит в очередь 4 000
+  готовых контекстов и ждёт завершения всех обработчиков (`per_chat(64)`).
+
+Для обеих версий используйте `benches/dispatch` из 1.2.0. В копии 1.1.1
+скопируйте корневой `Cargo.lock` в `benches/dispatch/` и при первой сборке
+опустите `--locked`.
+
+```sh
+cargo build --locked --release --manifest-path benches/dispatch/Cargo.toml
+taskset -c 8 benches/dispatch/target/release/paperplane-batch-timing 100000
+taskset -c 8 benches/dispatch/target/release/backlog 4000
+```
+
+Столбцы [CSV](dispatch): число маршрутов или чатов, размер партии, время
+в наносекундах. `python benches/dispatch/charts.py` исключает прогрев и
+строит оба PNG. Нужны `rsvg-convert` и шрифты Space Grotesk и Noto Sans.
+
 ## Сравнение с teloxide и aiogram
 
 [Стенд](compare) сравнивает разбор входящих обновлений без сети.

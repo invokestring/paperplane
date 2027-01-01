@@ -6,22 +6,24 @@ use std::sync::Arc;
 use paperplane_client::Bot;
 use paperplane_types::{Chat, MaybeInaccessibleMessage, Message, Update, UpdateKind, User};
 
+type TypeMap = HashMap<TypeId, Arc<dyn Any + Send + Sync>>;
+
 #[derive(Clone, Default)]
 pub struct Extensions {
-    values: HashMap<TypeId, Arc<dyn Any + Send + Sync>>,
+    values: Option<Arc<TypeMap>>,
 }
 
 impl Extensions {
     pub fn len(&self) -> usize {
-        self.values.len()
+        self.values.as_ref().map_or(0, |values| values.len())
     }
 
     pub fn is_empty(&self) -> bool {
-        self.values.is_empty()
+        self.len() == 0
     }
 
     pub fn insert<T: Send + Sync + 'static>(&mut self, value: T) -> Option<Arc<T>> {
-        self.values
+        Arc::make_mut(self.values.get_or_insert_with(Arc::default))
             .insert(TypeId::of::<T>(), Arc::new(value))
             .map(|value| {
                 value
@@ -31,7 +33,7 @@ impl Extensions {
     }
 
     pub fn get<T: Send + Sync + 'static>(&self) -> Option<&T> {
-        self.values.get(&TypeId::of::<T>()).map(|value| {
+        self.values.as_ref()?.get(&TypeId::of::<T>()).map(|value| {
             value
                 .downcast_ref()
                 .expect("type map keys match their stored types")
@@ -39,15 +41,24 @@ impl Extensions {
     }
 
     pub fn get_arc<T: Send + Sync + 'static>(&self) -> Option<Arc<T>> {
-        self.values.get(&TypeId::of::<T>()).cloned().map(|value| {
-            value
-                .downcast()
-                .expect("type map keys match their stored types")
-        })
+        self.values
+            .as_ref()?
+            .get(&TypeId::of::<T>())
+            .cloned()
+            .map(|value| {
+                value
+                    .downcast()
+                    .expect("type map keys match their stored types")
+            })
     }
 
     pub fn remove<T: Send + Sync + 'static>(&mut self) -> Option<Arc<T>> {
-        self.values.remove(&TypeId::of::<T>()).map(|value| {
+        let values = self.values.as_mut()?;
+        let key = TypeId::of::<T>();
+        if Arc::get_mut(values).is_none() && !values.contains_key(&key) {
+            return None;
+        }
+        Arc::make_mut(values).remove(&key).map(|value| {
             value
                 .downcast()
                 .expect("type map keys match their stored types")
@@ -55,7 +66,22 @@ impl Extensions {
     }
 
     pub fn extend(&mut self, other: Self) {
-        self.values.extend(other.values);
+        let Some(incoming) = other.values else {
+            return;
+        };
+        let Some(values) = self.values.as_mut() else {
+            self.values = Some(incoming);
+            return;
+        };
+        if !incoming.is_empty() && !Arc::ptr_eq(values, &incoming) {
+            let values = Arc::make_mut(values);
+            match Arc::try_unwrap(incoming) {
+                Ok(owned) => values.extend(owned),
+                Err(shared) => {
+                    values.extend(shared.iter().map(|(&key, value)| (key, Arc::clone(value))));
+                }
+            }
+        }
     }
 }
 
@@ -91,6 +117,10 @@ impl Context {
 
     pub fn update(&self) -> &Update {
         &self.update
+    }
+
+    pub(crate) fn shared_update(&self) -> Arc<Update> {
+        Arc::clone(&self.update)
     }
 
     pub fn sender(&self) -> Option<&User> {

@@ -373,6 +373,16 @@ The `Dispatcher` receives an `Update` from polling, a webhook, or a test. It che
 
 ### Benchmarks
 
+#### Routing and per-chat queues
+
+With 100 `text_eq` routes, processing 100,000 messages from JSON to handler took **390 ms in 1.2.0**, down from 1,354 ms in 1.1.1. The queue benchmark starts with parsed updates.
+
+![Routing was 2.60× faster with one route and 3.47× with 100. Queue speedups for 1, 4 and 256 chats were 29.48×, 32.66× and 1.32×.](benches/dispatch/dispatch.png)
+
+[Method](benches/README.md#dispatch-120) · [Code and measurements](benches/dispatch)
+
+#### JSON parsers
+
 **JSON → `Update`**. Time to parse one update and drop the resulting object, in microseconds. Lower is better. All three charts use the same scale.
 
 ![Text: paperplane 1.997 µs, teloxide-core 2.288 µs, aiogram 11.595 µs](benches/compare/text.svg)
@@ -420,7 +430,7 @@ uv run --isolated --no-project --python 3.14.10 --with-requirements benches/comp
 
 **Offline tests check what the bot sends.** They cannot prove that a live bot has permission to post in a particular chat or that Telegram will accept a payment. Use a separate test bot for live checks.
 
-**A local benchmark does not measure a conversation.** The charts time a single parse and drop. A production bot also waits for its database, the network and Telegram's rate limits.
+**A local benchmark does not measure a conversation.** A production bot also waits for its database, the network and Telegram's rate limits.
 
 **The API snapshot is versioned.** Unknown update types keep their original JSON. Using a new method with typed arguments requires a crate version that supports it.
 

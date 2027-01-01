@@ -1,5 +1,13 @@
 # История изменений
 
+## 1.2.0 — 1 января 2027 · [GitHub](https://github.com/invokestring/paperplane/releases/tag/v1.2.0)
+
+Bot API 10.5, Rust 1.94+. [Бенчмарки](benches/dispatch/dispatch.ru.png)
+
+- Роутер индексирует `text_eq`, `callback_data_eq` и команды с учётом регистра.
+- Диспетчер обрабатывает сообщения занятого чата по порядку без повторного обхода общей очереди.
+- `Ctx<Message>` использует исходное сообщение вместо глубокой копии.
+
 ## 1.1.1 — 31 декабря 2026 · [crates.io](https://crates.io/crates/paperplane-tg/1.1.1)
 
 Патч-релиз ветки 1.1 (Bot API 10.5, Rust 1.94+). Публичный API не менялся.

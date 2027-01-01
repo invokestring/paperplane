@@ -92,7 +92,7 @@ pub(super) async fn handle(failure: TreeFailure) -> Result<RouteOutcome, Handler
     if failure
         .path
         .iter()
-        .all(|router| router.inner.errors.is_empty())
+        .all(|router| router.inner.errors.ordered.is_empty())
     {
         return Err(failure.failure.error);
     }
@@ -105,27 +105,25 @@ pub(super) async fn handle(failure: TreeFailure) -> Result<RouteOutcome, Handler
     for index in (0..failure.path.len()).rev() {
         let router = &failure.path[index];
         let path: Vec<_> = failure.path[..=index].iter().collect();
-        for route in &router.inner.errors {
-            match route.invoke(&context, &path).await {
-                Ok(RouteOutcome::Handled) => return Ok(RouteOutcome::Handled),
-                Ok(RouteOutcome::Unhandled) => {}
-                Err(failure) => {
-                    return Err(match failure.stage {
-                        FailureStage::Filter => ErrorHandlingError::Filter {
-                            event,
-                            source: failure.error,
-                        },
-                        FailureStage::Handler => ErrorHandlingError::Handler {
-                            event,
-                            source: failure.error,
-                        },
-                        FailureStage::Middleware => ErrorHandlingError::Middleware {
-                            event,
-                            source: failure.error,
-                        },
-                    }
-                    .into());
+        match router.inner.errors.invoke_all(&context, &path).await {
+            Ok(RouteOutcome::Handled) => return Ok(RouteOutcome::Handled),
+            Ok(RouteOutcome::Unhandled) => {}
+            Err(failure) => {
+                return Err(match failure.stage {
+                    FailureStage::Filter => ErrorHandlingError::Filter {
+                        event,
+                        source: failure.error,
+                    },
+                    FailureStage::Handler => ErrorHandlingError::Handler {
+                        event,
+                        source: failure.error,
+                    },
+                    FailureStage::Middleware => ErrorHandlingError::Middleware {
+                        event,
+                        source: failure.error,
+                    },
                 }
+                .into());
             }
         }
     }

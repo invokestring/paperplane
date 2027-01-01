@@ -1,7 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
-use std::future::Future;
-use std::pin::Pin;
 use std::sync::Arc;
 
 use paperplane_types::{Update, UpdateKind};
@@ -13,10 +11,12 @@ use crate::{
 
 mod dispatch;
 mod errors;
+mod index;
 mod lifecycle;
 mod pipeline;
 
 pub use errors::{ErrorEvent, ErrorHandlingError};
+use index::Routes;
 pub use lifecycle::LifecycleError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -33,11 +33,11 @@ pub struct Router {
 
 #[derive(Debug, Clone, Default)]
 struct Registrations {
-    routes: BTreeMap<&'static str, Vec<Route>>,
+    routes: BTreeMap<&'static str, Routes>,
     filters: Vec<Arc<dyn ErasedEventFilter>>,
     children: Vec<Arc<Router>>,
-    unknown: Vec<Route>,
-    errors: Vec<Route>,
+    unknown: Routes,
+    errors: Routes,
     startup: Vec<Arc<dyn ErasedLifecycleHandler>>,
     shutdown: Vec<Arc<dyn ErasedLifecycleHandler>>,
     outer_update: Vec<Arc<dyn ErasedMiddleware>>,
@@ -229,9 +229,11 @@ struct TreeFailure {
     routing: ErrorRouting,
 }
 
-type FilterFuture<'a> = Pin<Box<dyn Future<Output = FilterResult> + Send + 'a>>;
+type FilterFuture<'a> = stackfuture::StackFuture<'a, FilterResult, 64>;
 
 trait ErasedEventFilter: fmt::Debug + Send + Sync {
+    fn route_key(&self) -> Option<crate::filters::RouteKey<'_>>;
+
     fn check<'a>(&'a self, context: &'a Context) -> FilterFuture<'a>;
 }
 
@@ -250,13 +252,14 @@ impl<E, F> fmt::Debug for EventFilter<E, F> {
     }
 }
 
-impl<E: Sync, F: Filter<E>> ErasedEventFilter for EventFilter<E, F> {
+impl<E: Sync, F: Filter<E> + 'static> ErasedEventFilter for EventFilter<E, F> {
+    fn route_key(&self) -> Option<crate::filters::RouteKey<'_>> {
+        crate::filters::route_key(&self.filter)
+    }
     fn check<'a>(&'a self, context: &'a Context) -> FilterFuture<'a> {
-        Box::pin(async move {
-            let Some(event) = (self.select)(context) else {
-                return Ok(false.into());
-            };
-            self.filter.check(event, context).await
-        })
+        match (self.select)(context) {
+            Some(event) => FilterFuture::from_or_box(self.filter.check(event, context)),
+            None => FilterFuture::from_or_box(std::future::ready(Ok(false.into()))),
+        }
     }
 }

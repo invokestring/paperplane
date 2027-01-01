@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use heck::ToUpperCamelCase as _;
+use heck::{ToSnakeCase as _, ToUpperCamelCase as _};
 use proc_macro2::TokenStream;
 use quote::quote;
 
@@ -66,15 +66,12 @@ pub fn generate(
         events.entry(name.clone()).or_default().push(variant);
     }
     collect_contents(spec, overrides, &mut extractors)?;
-    let message_variants = events
-        .get("Message")
-        .ok_or_else(|| invalid("Update", "missing message event"))?;
+    if !events.contains_key("Message") {
+        return Err(invalid("Update", "missing message event"));
+    }
     let message = quote! {
         pub(crate) fn message_event(context: &crate::Context) -> Option<&paperplane_types::Message> {
-            match &context.update().kind {
-                #(paperplane_types::UpdateKind::#message_variants(event))|* => Some(event.as_ref()),
-                _ => None,
-            }
+            message_from_update(context.update())
         }
     };
     let implementations = extractors
@@ -164,18 +161,28 @@ fn implementation(
     }
     let contents =
         contents.map(|value| quote! { message_event(context).and_then(|message| #value) });
-    let event = if variants.is_empty() {
-        None
-    } else if extractor.name == "Message" {
-        Some(quote! { message_event(context) })
-    } else {
-        Some(quote! {
-            match &context.update().kind {
-                #(paperplane_types::UpdateKind::#variants(event))|* => Some(event.as_ref()),
-                _ => None,
+    let select = (!variants.is_empty())
+        .then(|| quote::format_ident!("{}_from_update", extractor.name.to_snake_case()));
+    let projection = select.as_ref().map(|select| {
+        quote! {
+            fn #select(update: &paperplane_types::Update) -> Option<&#ty> {
+                match &update.kind {
+                    #(paperplane_types::UpdateKind::#variants(event))|* => Some(event.as_ref()),
+                    _ => None,
+                }
             }
-        })
-    };
+        }
+    });
+    let event = select
+        .as_ref()
+        .map(|select| quote! { #select(context.update()) });
+    let shared = select.map(|select| {
+        quote! {
+            fn shared_ctx(context: &crate::Context) -> Option<crate::Ctx<Self>> {
+                crate::Ctx::project(context, #select)
+            }
+        }
+    });
     let selected = match (event, contents) {
         (Some(event), Some(contents)) => quote! { (#event).or_else(|| #contents) },
         (Some(value), None) | (None, Some(value)) => value,
@@ -194,12 +201,14 @@ fn implementation(
         quote! { crate::Rejection::MissingEvent { event: #event } }
     };
     Ok(quote! {
+        #projection
         impl crate::FromContext for #ty {
             fn from_context(context: &crate::Context) -> impl std::future::Future<Output = Result<Self, crate::Rejection>> + Send {
                 std::future::poll_fn(move |_| {
                     std::task::Poll::Ready((#selected).cloned().ok_or(#missing))
                 })
             }
+            #shared
         }
     })
 }

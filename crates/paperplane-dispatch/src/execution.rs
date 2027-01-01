@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, VecDeque, hash_map::Entry};
 use std::fmt;
 use std::future::Future;
 use std::panic::AssertUnwindSafe;
@@ -242,7 +242,8 @@ impl UpdateExecutor {
                 policy: self.shared.policy,
                 waiting: VecDeque::new(),
                 active: HashMap::new(),
-                keys: HashSet::new(),
+                keys: HashMap::new(),
+                blocked: 0,
                 tasks: JoinSet::new(),
                 counts: Arc::clone(&self.shared.counts),
                 closed: false,
@@ -333,7 +334,8 @@ struct Driver {
     policy: Concurrency,
     waiting: VecDeque<Job>,
     active: HashMap<Id, Flight>,
-    keys: HashSet<QueueKey>,
+    keys: HashMap<QueueKey, VecDeque<Job>>,
+    blocked: usize,
     tasks: JoinSet<DispatchResult>,
     counts: Arc<Counts>,
     closed: bool,
@@ -347,18 +349,21 @@ impl Driver {
     async fn run(mut self, mut receiver: mpsc::UnboundedReceiver<Command>) {
         loop {
             self.schedule();
+            if self.tasks.is_empty() && self.albums.is_empty() {
+                let Some(command) = receiver.recv().await else {
+                    break;
+                };
+                self.receive(command, &mut receiver);
+                continue;
+            }
             let deadline = self.albums.values().map(|album| album.deadline).min();
             tokio::select! {
-                () = sleep_until(deadline.unwrap_or_else(Instant::now)), if deadline.is_some() => {
+                () = async { sleep_until(deadline.expect("the album timer is enabled")).await }, if deadline.is_some() => {
                     self.flush_albums(Some(Instant::now()));
                 }
                 command = receiver.recv() => {
                     let Some(command) = command else { break; };
-                    self.command(command);
-                    for _ in 0..receiver.len() {
-                        let command = receiver.try_recv().expect("only the driver removes queued commands");
-                        self.command(command);
-                    }
+                    self.receive(command, &mut receiver);
                 }
                 result = self.tasks.join_next_with_id(), if !self.tasks.is_empty() => {
                     let result = result.expect("nonempty join set yields a completion");
@@ -371,10 +376,22 @@ impl Driver {
                         }.into())),
                     };
                     let flight = self.active.remove(&id).expect("every spawned update has an active record");
-                    if let Some(key) = flight.key { self.keys.remove(&key); }
                     self.complete(flight.reply, result);
+                    if let Some(key) = flight.key {
+                        self.release(key);
+                    }
                 }
             }
+        }
+    }
+
+    fn receive(&mut self, first: Command, receiver: &mut mpsc::UnboundedReceiver<Command>) {
+        self.command(first);
+        for _ in 0..receiver.len() {
+            let command = receiver
+                .try_recv()
+                .expect("only the driver removes queued commands");
+            self.command(command);
         }
     }
 
@@ -417,6 +434,12 @@ impl Driver {
                         .any(|flight| !flight.abort.is_finished());
                 self.albums.clear();
                 self.waiting.clear();
+                if self.blocked > 0 {
+                    for queue in self.keys.values_mut() {
+                        queue.clear();
+                    }
+                    self.blocked = 0;
+                }
                 for flight in self.active.values() {
                     flight.abort.abort();
                 }
@@ -431,6 +454,15 @@ impl Driver {
             album.parts.retain_mut(|part| !part.reply.forget(id));
             !album.parts.is_empty()
         });
+        if self.blocked > 0 {
+            for queue in self.keys.values_mut() {
+                if let Some(index) = queue.iter_mut().position(|job| job.reply.forget(id)) {
+                    queue.remove(index);
+                    self.blocked -= 1;
+                    return;
+                }
+            }
+        }
         if let Some(index) = self.waiting.iter_mut().position(|job| job.reply.forget(id)) {
             self.waiting.remove(index);
         } else if let Some(flight) = self
@@ -514,7 +546,7 @@ impl Driver {
     }
 
     fn can_start(&self, job: &Job) -> bool {
-        if job.key.is_some_and(|key| self.keys.contains(&key)) {
+        if job.key.is_some_and(|key| self.keys.contains_key(&key)) {
             return false;
         }
         let sequential = matches!(self.policy, Concurrency::Sequential);
@@ -526,34 +558,62 @@ impl Driver {
             })
     }
 
+    fn start(&mut self, job: Job) {
+        let abort = self
+            .tasks
+            .spawn(dispatch_job(self.router.clone(), job.context));
+        self.active.insert(
+            abort.id(),
+            Flight {
+                key: job.key,
+                reply: job.reply,
+                abort,
+            },
+        );
+    }
+
+    fn release(&mut self, key: QueueKey) {
+        let Entry::Occupied(mut entry) = self.keys.entry(key) else {
+            unreachable!("every active keyed task owns a queue");
+        };
+        if let Some(next) = entry.get_mut().pop_front() {
+            self.blocked -= 1;
+            self.start(next);
+        } else {
+            entry.remove();
+        }
+    }
+
     fn schedule(&mut self) {
         while self.active.len() < self.policy.limit() {
-            let next = self.waiting.iter().position(|job| self.can_start(job));
-            let Some(index) = next else {
-                break;
+            let next = if self.media_groups.is_some() {
+                self.waiting
+                    .iter()
+                    .position(|job| self.can_start(job))
+                    .and_then(|index| self.waiting.remove(index))
+            } else {
+                self.waiting.pop_front()
             };
-            let job = self
-                .waiting
-                .remove(index)
-                .expect("selected job exists in the waiting queue");
+            let Some(job) = next else { break };
             if let Some(key) = job.key {
-                self.keys.insert(key);
+                match self.keys.entry(key) {
+                    Entry::Vacant(entry) => {
+                        entry.insert(VecDeque::new());
+                    }
+                    Entry::Occupied(mut entry) => {
+                        entry.get_mut().push_back(job);
+                        self.blocked += 1;
+                        continue;
+                    }
+                }
             }
-            let router = self.router.clone();
-            let abort = self.tasks.spawn(dispatch_job(router, job.context));
-            self.active.insert(
-                abort.id(),
-                Flight {
-                    key: job.key,
-                    reply: job.reply,
-                    abort,
-                },
-            );
+            self.start(job);
         }
         let collected: usize = self.albums.values().map(|album| album.parts.len()).sum();
-        self.counts
-            .pending
-            .store(self.waiting.len() + collected, Ordering::Relaxed);
+        self.counts.pending.store(
+            self.waiting.len() + self.blocked + collected,
+            Ordering::Relaxed,
+        );
         self.counts
             .active
             .store(self.active.len(), Ordering::Relaxed);
@@ -802,6 +862,36 @@ mod tests {
         assert_eq!(second.await.unwrap(), RouteOutcome::Handled);
         assert_eq!(*seen.lock().unwrap(), [2]);
         assert_eq!(executor.pending(), 0);
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn abort_cancels_blocked_jobs_without_starting_them_and_releases_the_key() {
+        let router = Router::new().message(any(), |update: paperplane_types::Update| async move {
+            if update.update_id == 1 {
+                std::future::pending::<()>().await;
+            }
+            Ok(()) as HandlerResult
+        });
+        let executor = UpdateExecutor::new(router, Concurrency::default()).unwrap();
+        let tasks = [
+            executor.submit(part(1)),
+            executor.submit(part(2)),
+            executor.submit(part(3)),
+        ];
+        tokio::task::yield_now().await;
+        assert_eq!((executor.active(), executor.pending()), (1, 2));
+        assert!(executor.abort_all().await.unwrap());
+        for task in tasks {
+            assert!(matches!(
+                task.await.unwrap_err().downcast_ref::<ExecutionError>(),
+                Some(ExecutionError::Cancelled { .. })
+            ));
+        }
+        assert_eq!(
+            executor.submit(part(4)).await.unwrap(),
+            RouteOutcome::Handled
+        );
+        assert_eq!((executor.active_keys(), executor.pending()), (0, 0));
     }
 
     #[tokio::test(start_paused = true)]

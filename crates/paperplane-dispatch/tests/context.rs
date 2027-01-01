@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use paperplane_client::{Bot, GetMe};
 use paperplane_dispatch::{Context, Ctx, Data, Extensions, FromContext, Rejection};
 use paperplane_test::{MockResponse, MockTransport};
-use paperplane_types::{Update, User};
+use paperplane_types::{Message, Update, User};
 use serde_json::json;
 
 const TOKEN: &str = "42:context-secret";
@@ -80,6 +80,24 @@ fn cloned_type_maps_share_values_and_keep_changes_local() {
     copy.remove::<Settings>();
     assert!(copy.is_empty());
     assert_eq!(values.len(), 1);
+}
+
+#[test]
+fn extending_shared_scopes_preserves_both_sources_and_overlay_priority() {
+    let mut defaults = Extensions::default();
+    defaults.insert(1_u32);
+    defaults.insert(2_u64);
+    let mut overrides = Extensions::default();
+    overrides.insert(3_u32);
+    let mut scoped = Extensions::default();
+    scoped.extend(defaults.clone());
+    scoped.extend(overrides.clone());
+    assert_eq!(scoped.get::<u32>(), Some(&3));
+    assert_eq!(scoped.get::<u64>(), Some(&2));
+    assert_eq!(defaults.get::<u32>(), Some(&1));
+    assert_eq!(overrides.get::<u64>(), None);
+    assert_eq!(*scoped.remove::<u32>().unwrap(), 3);
+    assert_eq!(overrides.get::<u32>(), Some(&3));
 }
 
 #[test]
@@ -296,6 +314,32 @@ impl FromContext for CurrentUpdateId {
         tokio::task::yield_now().await;
         Ok(Self(context.update().update_id))
     }
+}
+
+#[tokio::test]
+async fn typed_message_context_shares_the_update_and_outlives_the_source() {
+    let update = serde_json::from_value(json!({
+        "update_id": 17,
+        "edited_message": {
+            "message_id": 3, "date": 1, "chat": {"id": 7, "type": "private"}, "text": "edited"
+        }
+    }))
+    .unwrap();
+    let source = Context::new(bot(MockTransport::new([])), update);
+    let message = Ctx::<Message>::from_context(&source).await.unwrap();
+    let whole = Ctx::<Update>::from_context(&source).await.unwrap();
+    assert!(std::ptr::eq(
+        std::ptr::from_ref(&*message),
+        source.origin_message().unwrap()
+    ));
+    assert!(std::ptr::eq(std::ptr::from_ref(&*whole), source.update()));
+    let copy = message.clone();
+    drop((whole, message, source));
+    assert_eq!(copy.text.as_deref(), Some("edited"));
+    assert!(matches!(
+        Ctx::<Message>::from_context(&context()).await,
+        Err(Rejection::MissingEvent { event: "Message" })
+    ));
 }
 
 #[tokio::test]
